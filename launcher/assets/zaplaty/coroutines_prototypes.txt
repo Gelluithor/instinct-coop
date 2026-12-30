@@ -1,0 +1,3 @@
+# a1d5e7daa1005a80f9661f5e8a5b4650c6f4afaa0647ee498f5c1064825af277
+@402 0
++		if coop_titulky then coop_try("titulky", coop_titulky, self.m_sound_filename) end

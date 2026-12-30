@@ -1,0 +1,12 @@
+target*/
+/src/build/
+/src/lua/engine/
+/host/
+/client*/
+/toolchain/
+__pycache__/
+*.dll
+*.exe
+*.log
+*.png
+!/docs/*.png

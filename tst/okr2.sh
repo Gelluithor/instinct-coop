@@ -1,0 +1,1 @@
+for q in $(seq 60); do sleep .5; grep -aq "OBRAZ pripraven" $T/$I/coop.log && break; done; sleep 1; L=$T/$I/coop.log; echo "$MAPA: $(grep -aoE 'OBRAZ (pripraven|vypnut.*|chyba.*)' $L | sort -u | tr '\n' ' ') pady $(grep -ac '!! ' $L), chyby $(grep -acE 'COOP vybava:|attempt to' $L)"

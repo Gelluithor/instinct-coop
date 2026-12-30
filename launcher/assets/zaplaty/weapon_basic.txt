@@ -1,0 +1,3 @@
+# 96a04ab6967d2a43fd4d1bd7c8c101f791a0aa1ec3415ce0186486d3928aa669
+@225 1
++		if false then -- coop: modely vsech postav, aby cisla modelu sedela u vsech hracu (klient nezna jmeno levelu)

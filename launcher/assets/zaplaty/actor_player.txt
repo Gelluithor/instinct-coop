@@ -1,0 +1,132 @@
+# 58b027bacdeff43a6e49a00d4a2b9caa10cd094677991416785dc979685dc683
+@28 0
++-- coop: vsichni hraci bez ohledu na postavu
++function coop_players()
++	local all = {}
++	for i, c in ipairs({ "actor_player", "actor_player_male1", "actor_player_male2", "actor_player_female", "actor_player_male2_zombie" }) do
++		local t = engine.get_entities_by_classname(c)
++		if type(t) == "table" then for j, pl in pairs(t) do if not coop_c_hraje or coop_c_hraje(pl:get_id()) == 1 then table.insert(all, pl) end end end
++	end
++	return all
++end
++
++-- coop: telo hrace, aby se spoluhraci videli
++COOP_MODEL = "SF_porechenkov"
++function actor_player:coop_add_body()
++	self.m_coop_body = self:add_model(COOP_MODEL, false)
++	local groups = { self:add_bones_group(self.m_coop_body, "nogi"), self:add_bones_group(self.m_coop_body, "upper_model") }
++	self.m_coop_anims = {}
++	for i, name in pairs({ "idle_alert_aimed", "run_aimed_forward", "run_aimed_backward", "idle_alert_sit" }) do
++		self.m_coop_anims[i] = {}
++		for j, g in ipairs(groups) do
++			self.m_coop_anims[i][j] = self:add_animation(self.m_coop_body, name, ANIM_PB_REPEATEDLY, 1, g, 200, 200)
++		end
++	end
++end
++
++function actor_player:coop_animate(dt)
++	if self.m_coop_anims == nil then return end
++	self.m_coop_t = (self.m_coop_t or 0) + dt
++	if self.m_coop_t < 100 then return end
++	local pos = self:get_pos()
++	local which = 1
++	if self.m_coop_pos then
++		local d = utils.vec3_dist_sqrt(pos, self.m_coop_pos)
++		if d > 5*5 then which = 2; if self.m_coop_back then which = 3 end end
++	end
++	if self.m_coop_lezi then which = 4 end
++	self.m_coop_pos = pos
++	self.m_coop_t = 0
++	for j, a in ipairs(self.m_coop_anims[which]) do
++		if self:is_animation_playing(a) == false then self:play_animation(a) end
++	end
++end
++
+@92 0
++	self:coop_add_body()
++	self:hide_model(self.m_coop_body, false)
+@106 0
++-- coop: pri prechodu do dalsi kapitoly je v mape chvili i zastupna postava, kterou hra hned smaze. Vybavu ale dostala
++-- taky a ta pak zustala lezet v pocatku mapy (naboje v podlaze vytahu). Vybava po smazane postave se proto uklidi.
++COOP_VYBAVA = {}
++COOP_VYBAVA_CAS = 0
++function coop_sleduj(kdo, vec)
++	table.insert(COOP_VYBAVA, { kdo:get_id(), vec:get_id() })
++end
++function coop_uklid(dt)
++	if not COOP_VYBAVA[1] then return end
++	COOP_VYBAVA_CAS = COOP_VYBAVA_CAS + dt
++	local zbyva, n, uz = {}, 0, {}
++	for i, v in ipairs(COOP_VYBAVA) do
++		if engine.get_entity_by_id(v[1]) then table.insert(zbyva, v)
++		else
++			local e = engine.get_entity_by_id(v[2])
++			if e and not uz[v[2]] and not (e.get_owner and e:get_owner()) then uz[v[2]] = true; if e.destroy_object then e:destroy_object() else engine.destroy_entity(e) end; n = n + 1 end
++		end
++	end
++	COOP_VYBAVA = zbyva
++	if n > 0 then engine.warning("COOP uklizeno "..tostring(n).." veci po zastupne postave") end
++	-- pozdeji uz jde o skutecne hrace (kdyz odejdou, veci po nich zustanou)
++	if COOP_VYBAVA_CAS > 60000 then COOP_VYBAVA = {} end
++end
++
+@169 0
++					coop_sleduj(self, entity)
+@180 0
++	self:coop_animate(dt)
++	coop_uklid(dt)
++	if self.m_coop_hop then
++		self.m_coop_hop = self.m_coop_hop - dt
++		if self.m_coop_hop <= 0 then self.m_coop_hop = nil; self:set_behavior_move(0, 0, 0, 0, 1, 0) end
++	end
+@271 0
++-- coop: kdo padne, ozije u spoluhrace; mise konci, jen kdyz do 10 s padnou vsichni
++coop_deaths = {}
++function coop_try_revive(me)
++	if coop_padl then local r = coop_padl(me); if r ~= nil then return r end end
++	local players = coop_players()
++	local now = engine.get_game_time()
++	local mate = nil
++	for i, pl in pairs(players) do
++		if pl ~= me and pl:get_health() > 0 then mate = pl end
++	end
++	if mate == nil then return false end
++	coop_deaths[me] = now
++	local alive = 0
++	for i, pl in pairs(players) do
++		local t = coop_deaths[pl]
++		if t == nil or t > now or now - t >= 10000 then alive = alive + 1 end
++	end
++	if alive == 0 then coop_deaths = {}; return false end
++	me:set_health(50)
++	if coop_c_lezi then coop_c_lezi(me:get_id(), 3) end
++	if coop_vedle and coop_c_misto then coop_vedle(me, mate, 1) else mate:send_event(me, EVENT_SET_POS, mate:get_tm()) end
++	-- stojicimu hraci by obraz zustal na miste smrti, poskok ho prepocita
++	me.m_coop_hop = 300
++	me:instant_properties_synchronize()
++	engine.warning("COOP hrac oziven u spoluhrace")
++	return true
++end
++
+@272 0
++	if coop_try_revive(self) then return end
+@310 0
++	self.m_coop_back = (backward == 1)
+@546 0
++	self:coop_add_body()
++	engine.warning("COOP cl on_init")
+@574 0
++	-- coop: vlastni telo nevidim, spoluhracovo ano
++	if self.m_coop_body then
++		local mine = (engine.get_actor_player() == self)
++		local me = engine.get_actor_player()
++		-- spoluhrac stojici primo ve mne by zakryl vyhled
++		local hide = mine or (me ~= nil and utils.vec3_dist_sqrt(self:get_pos(), me:get_pos()) < 45*45)
++		if self:is_model_hidden(self.m_coop_body) ~= hide then self:hide_model(self.m_coop_body, hide) end
++		if self.m_coop_mine ~= mine then
++			self.m_coop_mine = mine
++			self:set_model_gross_cull(self.m_coop_body, false)
++			self:set_model_cast_shadows(self.m_coop_body, not mine)
++			engine.warning("COOP telo hrace: vlastni="..tostring(mine))
++		end
++	end

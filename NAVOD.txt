@@ -1,0 +1,132 @@
+INSTINCT CO-OP - kampaň až pro 4 hráče přes internet
+====================================================
+
+Launcher je po spuštění anglicky. Češtinu zapneš vpravo nahoře, přepne i texty modu ve hře.
+
+Každý hráč potřebuje:
+  - hru Instinct nainstalovanou ze Steamu (spuštěnou aspoň jednou),
+  - tento launcher: Windows = instinct-coop.exe, Linux = instinct-coop
+Všichni musí mít STEJNOU verzi launcheru.
+
+Jak hrát
+  1. Hostitel: vybere kapitolu -> Hostovat -> počká na přípravu -> Zkopírovat kód
+     a pošle ho kamarádům (Discord, zpráva...).
+  2. Ostatní: vloží kód -> Připojit. Počkají.
+  3. Až je v seznamu každý, hostitel dá "Spustit hru". Ostatním se hra spustí sama.
+Router se nenastavuje, není potřeba žádný účet. Kód zůstává hostiteli stejný i příště.
+Kdo kód zná, může se připojit, tak ho nedávej veřejně.
+
+První spuštění trvá několik minut (kopie hry, převod cutscén; na Linuxu i příprava Protonu).
+Launcher v sobě nemá žádné soubory z hry, všechno potřebné si vyrobí z tvojí kopie.
+Původní hra ve Steamu zůstane beze změny, co-op má vlastní složku "Instinct Coop"
+vedle ní. Potřebuje asi 1,5 GB místa navíc. Odinstalace = smazat tu složku.
+
+Windows: při prvním spuštění potvrď okna Windows (zapnutí součásti DirectPlay
+a instalace zvuku OpenAL). Program není podepsaný, SmartScreen může varovat:
+"Další informace" -> "Přesto spustit".
+Linux: je potřeba Steam s nainstalovaným Protonem 11.0 (Knihovna -> Nástroje),
+curl a cabextract. Soubor musí být spustitelný (chmod +x instinct-coop).
+
+Grafika (jen Windows): s kartou AMD hra na ovladači Windows padá, proto se tam sama
+zapne "Mesa" (jednou stáhne 64 MB). Kdyby obraz zlobil, přepni to v launcheru.
+
+Launcher má čtyři karty: Hrát, Nastavení, Klávesy a Mody.
+
+Nastavení (platí jen u tebe)
+  Zorné pole ............ 90 je původní hra, na monitoru 16:9 je přirozených 106.
+                          Když si vybereš víc, vidíš víc do stran.
+  Citlivost při míření .. zvlášť pro míření přes mířidla.
+  Přímý pohyb myši ...... hra nepoužije zrychlení ukazatele ze systému.
+  Titulky ............... rozhovory během hry, tři velikosti nebo vypnuté.
+  Dabing a rozlišení .... český nebo ruský dabing, rozlišení obrazu.
+Klávesy: klikni na akci a zmáčkni novou klávesu. Když ji už používá hra, launcher to napíše.
+Obtížnost (lehká, normální, těžká) vybírá hostitel vedle kapitoly a platí pro všechny.
+
+Ve hře
+  Mise začne, až ji mají načtenou všichni. Do té doby ostatní čekají (nejdéle 2 minuty).
+  Úvodní obrázky: mezerník = další stránka, Enter = přeskočit (přeskočí se všem).
+  Když hráč padne, zůstane na zemi. Zvedneš ho tak, že u něj podržíš E (3 vteřiny).
+  Když to nikdo nestihne do 45 vteřin, vstane sám s 25 zdraví. Mise končí,
+  až leží všichni.
+  Ukládat a načítat může jen hostitel (F5 / F8 nebo nabídka). Ostatní se při načítání
+  sami odpojí a zase vrátí, trvá to asi 10 vteřin. Pokračujete odtud, kde byla hra
+  uložená, i se zbraněmi. Když se vrátí někdo, kdo v uložené hře nebyl, začne
+  aktuální část všem od začátku.
+  Když někomu na chvíli vypadne spojení, zkouší se minutu vrátit sám.
+  Když se někdo připojí během hry, aktuální část začne všem od začátku.
+  Příště pokračujte výběrem kapitoly, kde jste skončili.
+  Hra se navíc sama ukládá zhruba každé 4 minuty, ale jen v klidu. Drží posledních 8
+  takových pozic a tvoje vlastní uložené hry nikdy nemaže.
+
+Přežití (vlny nepřátel)
+  Hostitel ho najde v seznamu kapitol úplně dole. Jde hrát samostatně i ve 2 až 4 hráčích.
+  Začínáte s pistolí, vln přibývá a jsou čím dál těžší, každá desátá má velkého
+  nepřítele. Mezi vlnami je 22 vteřin na posbírání nábojů a lékárniček, leží u značek
+  ZÁSOBY. Po vlnách 1, 3, 5, 7 a 9 přibude nová zbraň. Skóre a rekord se ukážou na konci.
+
+Mody (zapínají se v launcheru, platí od příštího spuštění hry)
+  Jména nad hráči ....... každý si zapíná sám za sebe.
+  Hezčí obraz ........... měkké stíny v koutech, záře lamp, odlesky na podlaze, výstřely
+                          (i cizí) a výbuchy osvítí okolí, hladší hrany a ostřejší textury,
+                          paprsky pod lampami a prach ve vzduchu, hezčí kouř,
+                          oheň a jiskry, barvy podle kapitoly. Každý si
+                          zapíná sám za sebe. F11 ve hře přepíná starý a nový obraz.
+  Moderní HUD ........... malé ukazatele v rozích místo velkých nápisů a fotek a zaostřené
+                          původní menu a nastavení, deník s novým písmem. Každý si zapíná sám za sebe.
+  Lepší střelba ......... plynulý zpětný ráz místo škubnutí, zbraň má váhu (zákluz,
+                          setrvačnost za myší, houpání při chůzi, sklopení při sprintu),
+                          přesnější první rány a značka, když trefíš (červená = zabití).
+                          Obraz si volí každý sám, přesnost a značku určuje hostitel.
+  Směr zásahu ........... červený oblouk ukáže, odkud tě někdo trefil. Každý sám za sebe.
+  Ostatní mody se řídí tím, co má zapnuté hostitel:
+  Kam mám jít ........... H na chvíli ukáže značku ve směru cesty a kolik metrů zbývá.
+                          CÍL je konec kapitoly, OTEVŘÍT je spínač, který otevírá
+                          zamčené dveře v cestě. V Přežití a ve Finále cestu nezná.
+  Zpomalení času ........ Ctrl zpomalí svět asi na třetinu, dalším stiskem ho vrátíš.
+                          Zpomalí se všem najednou a zapnout ho může kdokoliv. Míříš
+                          normálně rychle a hýbeš se rychleji než nepřátelé. Energie
+                          (modrý pruh) je společná, vydrží asi 5 vteřin a sama se dobije.
+  Skok stranou .......... V tě odrazí tam, kam zrovna jdeš (když stojíš, dopředu),
+                          a po dobu letu se zpomalí čas. Ve vzduchu můžeš volně mířit
+                          a střílet, dopadneš do dřepu.
+                          Ostatní tě vidí letět naplocho a po dopadu ležet.
+  Sprint ................ drž Shift při běhu dopředu, dole se ukáže zbývající dech.
+                          Dvakrát rychle Shift (podruhé drž) = taktický sprint: zbraň jde
+                          nahoru, běžíš rychleji, ale dech ubývá víc. Zruší ho střelba,
+                          míření, přebití, skok i skluz.
+  Skluz ................. při sprintu zmáčkni dřep (C).
+  Dvě zbraně ............ potřebuješ mít dvě různé (pistole, HK, AK-47, M4). Q vezme
+                          jednu do levé ruky, další Q ji vymění za jinou a po poslední
+                          ji schová. Levé tlačítko střílí z pravé, pravé z levé.
+                          Každá má vlastní zásobník, R přebije obě.
+  Rychlý úder ........... F udeří zbraní bez přepínání na nůž, i při přebíjení. Nepřítele zarazí.
+  Vyklánění ............. drž klávesu vlevo dole (česky Y, anglicky Z) pro vyklonění
+                          vlevo a X vpravo. Ostatní tě vidí vykloněného.
+  Značky pro kamaráda ... prostřední tlačítko myši označí všem místo, nepřítele nebo
+                          věc, na kterou míříš.
+  Lepší zásahy .......... jiskry a úlomky podle materiálu, silnější reakce nepřátel
+                          a krátké zpomalení po zabití posledního z nich.
+  Statistiky ............ drž Tab: zabití, přesnost, zásahy do hlavy a oživení každého
+                          hráče. Po kapitole se tabulka ukáže sama.
+  Míření přes mířidla ... drž pravé tlačítko (pistole, HK, AK-47, M4).
+  Chytřejší nepřátelé ... vojáci si hlásí, kde jsi, obcházejí tě, kryjí se palbou
+                          a při přebíjení nebo zranění ustupují.
+  Dodělaná hra .......... vrací do hry věci, které vývojáři udělali, ale nepoužili:
+                          další vojáky a nakažené v prázdnějších místech, šípy do
+                          kuše, granáty, hudbu v kapitolách bez hudby a opravené
+                          časy v úvodních textech. Na konci hry čeká Subjekt N:
+                          žebřík ven se odemkne, až ho zabijete. Když po něm nikdo
+                          nestřílí, léčí se. Věci se přidají při vstupu do kapitoly.
+  Střelba kamaráda nezraní .... vypni, když chcete, aby se hráči mohli trefit navzájem.
+  Zvedání kamaráda ............ vypnuté = kdo padne, ožije hned u spoluhráče.
+  Obtížnost podle hráčů ....... ve dvou nepřátelé vydrží 1,5x víc, ve třech 2x,
+                                ve čtyřech 2,5x. Když hraješ sám, nic se nemění.
+  Když sis v nastavení hry dal na Shift nebo Q něco jiného, zůstane to tak
+  a mod použije Alt nebo X. Stejně tak se místo Ctrl použije T a místo V třeba F.
+  Které klávesy platí u tebe, vidíš v launcheru na kartě Klávesy a můžeš si je změnit.
+
+Když něco nejde, pošli soubor coop.log ze složky "Instinct Coop".
+
+Použité součásti: iroh, tokio, egui, Mesa (licence MIT/Apache-2.0), stb_image (public domain),
+písma Oswald a Cantarell (SIL OFL) a DejaVu. Neoficiální projekt fanoušků, práva ke hře Instinct mají její majitelé.
+FFmpeg se podle potřeby stahuje z github.com/eugeneware/ffmpeg-static.

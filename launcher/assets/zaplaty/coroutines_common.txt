@@ -1,0 +1,22 @@
+# 8e1e9b21bf2fea571567479d2eb42dc64cd92e40352482d62073936118236a05
+@40 1
++	-- coop: vybavit vsechny hrace, ne jen posledniho
++	engine.warning("COOP on_level_loaded")
++	COOP_VYBAVA, COOP_VYBAVA_CAS = {}, 0
++	local coop_players = coop_players()
++	if type(coop_players) == "table" then
++		-- coop: v mapach s pevne umistenou postavou se ostatni objevi mimo svet -> k prvnimu hraci
++		-- a nikdo nesmi stat v druhem (coop_pohodli.lua)
++		coop_try("start", coop_rozestav, coop_players)
++		for i, pl in pairs(coop_players) do
++			if pl.init_inventory then pl:init_inventory() end
++			engine.warning("COOP vybaven hrac "..tostring(i).." zdravi "..tostring(pl:get_health()))
++		end
++	end
++	if g_actor_player then g_actor_player:init_inventory() end
+@87 1
++end
++
++-- coop: arena pro preziti (mapu vyrabi launcher)
++coroutines.preziti_gen = utils.inherit(coroutines.levels_common)
++

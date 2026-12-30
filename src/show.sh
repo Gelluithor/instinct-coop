@@ -1,0 +1,1 @@
+for i in ${ALL:-host client}; do echo "== $i"; grep -avE '^[0-9]+    [a-zA-Z0-9_]+\.(dll|exe)\+' /mnt/nvme0n1p1/instinct-coop/$i/coop.log | grep -aE "${1:-SendTo|prijem|zprava|start_level|restart|new_client|svet|ChangeMap|Connected|!!|Started}" | awk '{k=$0;sub(/^[0-9]+ /,"",k);if(c[k]++<3)print}' | cut -c1-170 | head -${2:-70}; done
