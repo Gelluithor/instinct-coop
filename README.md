@@ -64,6 +64,10 @@ Code comments and some file names are in Czech.
 
 To change the patched game scripts, run `INSTINCT_DIR=<game> python3 src/genzaplaty.py zpet`, edit the files in `src/lua/engine` and run it again without `zpet`. That folder is ignored by git on purpose: it holds the original scripts. The test scripts expect the project in `/mnt/nvme0n1p1/instinct-coop`.
 
+## License
+
+Our code is licensed under the [GNU General Public License v3.0](LICENSE): you may use, change and share it, and changed versions you distribute must stay under the same license with their source code. Third-party parts keep their own licenses, listed below. The license does not cover the game itself.
+
 ## Credits
 
 Instinct and all its content belong to their owners. This is a fan project with no connection to them.

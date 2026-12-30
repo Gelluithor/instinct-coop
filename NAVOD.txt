@@ -130,3 +130,4 @@ Když něco nejde, pošli soubor coop.log ze složky "Instinct Coop".
 Použité součásti: iroh, tokio, egui, Mesa (licence MIT/Apache-2.0), stb_image (public domain),
 písma Oswald a Cantarell (SIL OFL) a DejaVu. Neoficiální projekt fanoušků, práva ke hře Instinct mají její majitelé.
 FFmpeg se podle potřeby stahuje z github.com/eugeneware/ffmpeg-static.
+Licence: GNU GPL v3 (LICENSE.txt). Zdrojový kód: https://github.com/Gelluithor/instinct-coop
