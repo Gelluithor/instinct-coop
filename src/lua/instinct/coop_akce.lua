@@ -197,12 +197,12 @@ local function tabulka()
 	local now, lv = engine.get_game_time(), engine.get_level_name()
 	if now < tab_t and tab_t - now < 10000 then return end
 	tab_t = now + 1000
-	if coop_preziti_aktivni and coop_preziti_aktivni() then coop_c_stattab(lv, 0, "{SURVIVAL|PŘEŽITÍ}"); return end
-	local r = coop_c_stattab(lv, 0, "{STATISTICS|STATISTIKY}")
+	if coop_preziti_aktivni and coop_preziti_aktivni() then coop_c_stattab(lv, 0, "{SURVIVAL|PŘEŽITÍ|サバイバル}"); return end
+	local r = coop_c_stattab(lv, 0, "{STATISTICS|STATISTIKY|統計}")
 	if r == 1 then
 		-- nejdriv ukazat minulou kapitolu, pak zacit od nuly
 		tab_ukaz = (tab_ukaz or 0) + 1
-		if tab_ukaz >= 3 then coop_c_stattab(lv, 9, "{PREVIOUS CHAPTER|MINULÁ KAPITOLA}"); coop_c_stattab(lv, -1, ""); tab_ukaz = nil; tab_t = now + 9500 end
+		if tab_ukaz >= 3 then coop_c_stattab(lv, 9, "{PREVIOUS CHAPTER|MINULÁ KAPITOLA|前の章}"); coop_c_stattab(lv, -1, ""); tab_ukaz = nil; tab_t = now + 9500 end
 	elseif r == 2 then coop_c_stattab(lv, -1, "") end
 end
 coop_tabulka = tabulka

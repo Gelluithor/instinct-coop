@@ -3,9 +3,11 @@
 # Pismo polozek je tahove podle loga (v puvodni verzi hry ho menu melo, cesky preklad mel Arial).
 import os,re,sys,gzip,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-EN=sys.argv[1:]==['en'] # python3 src/genmenu.py [en]: nápisy pro anglickou verzi hry
+JA=sys.argv[1:]==['ja'];EN=sys.argv[1:]==['en'] or JA # python3 src/genmenu.py [en|ja]: nápisy anglicky nebo japonsky
 WD={'NOVÁ HRA':'NEW GAME','NAČÍST':'LOAD','NASTAVENÍ':'SETTINGS','AUTOŘI':'CREDITS','POKRAČOVAT':'CONTINUE','ULOŽIT':'SAVE','UKONČIT':'FINISH','KONEC':'EXIT','DÁLE':'NEXT','PŘESKOČIT':'SKIP','PŘEHRÁT':'REPLAY'}
-pre=lambda t,tl=0:t if not EN else 'FINISH' if tl and t=='POKRAČOVAT' else WD[t]
+WJ={'NOVÁ HRA':'ニューゲーム','NAČÍST':'ロード','NASTAVENÍ':'設定','AUTOŘI':'クレジット','POKRAČOVAT':'ゲームに戻る','ULOŽIT':'セーブ','UKONČIT':'ゲームをやめる','KONEC':'終了','DÁLE':'次へ','PŘESKOČIT':'スキップ','PŘEHRÁT':'もう一度'}
+if JA:WD=WJ
+pre=lambda t,tl=0:t if not EN else ('続ける' if JA else 'FINISH') if tl and t=='POKRAČOVAT' else WD[t]
 O='src/build/menu/';os.makedirs(O,exist_ok=True);Q=4;R=np.random.default_rng(7)
 BI=(238,238,232);SE=(172,172,168);CV=(238,44,34);CE=(0,0,0)
 fa=lambda a:Image.fromarray(np.asarray(a,np.float32));ar=lambda i:np.asarray(i,np.float32)
@@ -42,7 +44,16 @@ F={'I':(.0,[[(0,.02),(0,1)]]),'N':(.62,[[(0,1),(0,0),(1,1),(1,.02)]]),'O':(.62,[
 'W':(.92,[[(0,0),(.25,1),(.5,.22),(.75,1),(1,.02)]]),'G':(.64,['~',[(1,.2),(.82,.04),(.5,0),(.14,.12),(0,.36),(0,.64),(.14,.88),(.5,1),(.84,.93),(1,.76)],[(1,.76),(1,.53),(.6,.53)]]),
 'M':(.74,[[(0,1),(0,0),(.5,.62),(1,0),(1,1)]]),'F':(.54,[[(1,0),(0,0),(0,1)],[(0,.5),(.84,.5)]]),'X':(.62,[[(0,0),(1,1)],[(1,.02),(0,1)]]),'Y':(.64,[[(0,0),(.5,.5),(1,.02)],[(.5,.5),(.5,1)]])}
 DI=dict(zip('ÁČÉĚÍŇÓŘŠŤÚÝŽ',('A´','Cˇ','E´','Eˇ','I´','Nˇ','O´','Rˇ','Sˇ','Tˇ','U´','Y´','Zˇ')))
+def napis_ja(s,x,y,h,c,a,stred,opot): # M PLUS Rounded 1c (SIL OFL), kulate konce jako tahove pismo; stejne opotrebeni
+    S=4;M=6;f=ImageFont.truetype('toolchain/pisma/MPLUSRounded1c-Bold.ttf',round(h*1.28*Q*S));mz=h*.10*Q*S;W=sum(f.getlength(k)+mz for k in s)-mz
+    if stred:x-=W/(Q*S)/2
+    i=Image.new('L',(round(W+2*M*Q*S),round((h*1.7+2*M)*Q*S)));d=ImageDraw.Draw(i);px=M*Q*S
+    for k in s:d.text((px,(M+h*1.3)*Q*S+R.normal(0,.006*h*Q*S)),k,font=f,fill=255,anchor='ls');px+=f.getlength(k)+mz
+    m=ar(i.resize((i.width//S,i.height//S),Image.BOX))/255
+    if opot:m=m*np.clip(1.12-opot*np.clip(sum_(*m.shape,9,3)-.52,0,1)*5,.35,1)
+    poloz(m,round((x-M)*Q),round((y-M-h*1.3+h*.05)*Q),c,a);return W/(Q*S)
 def napis(s,x,y,h,c,a=1,stred=0,sil=.155,mez=.40,uz=1.0,opot=.0): # y = ucari
+    if JA:return napis_ja(s,x,y,h,c,a,stred,opot)
     W=sum((F[DI.get(k,k)[0]][0]*h*uz+mez*h) if k!=' ' else .45*h for k in s)-mez*h
     if stred:x-=W/2
     S=8;M=6;i=Image.new('L',(round((W+2*M)*S),round((h*1.45+2*M)*S)));d=ImageDraw.Draw(i);px=M*S;py=(M+h*.45)*S;H=h*S
@@ -118,8 +129,8 @@ for y in(413,447,482):
     hruby(331,y+.5,20,23,BI if y!=413 else SE,.9,1.3,.42)
     if y==482:tvar(329,y-1,25,25,lambda d,W,H:(tah(d,krivka([(26,30),(48,52),(74,76)]),9),tah(d,krivka([(76,24),(50,50),(25,78)]),8)),CV)
 # --- vrstva: 2048x2048 RGBA nasobene pruhlednosti, po kanalech a radky jako rozdil (lepe se zabali)
-K=np.stack([ar(fa(C[...,i]).resize((2048,2048),Image.BOX)) for i in range(4)],2);k=(np.clip(K,0,1)*255+.5).astype(np.uint8);Image.fromarray(k).save(O+('vrstva_en.png' if EN else 'vrstva.png'))
-z=k.transpose(2,0,1).copy();z[:,1:]-=k.transpose(2,0,1)[:,:-1];open('launcher/assets/menu_vrstva'+'_en'*EN+'.bin.gz','wb').write(gzip.compress(z.tobytes(),9,mtime=0))
+K=np.stack([ar(fa(C[...,i]).resize((2048,2048),Image.BOX)) for i in range(4)],2);k=(np.clip(K,0,1)*255+.5).astype(np.uint8);Image.fromarray(k).save(O+('vrstva_ja.png' if JA else 'vrstva_en.png' if EN else 'vrstva.png'))
+z=k.transpose(2,0,1).copy();z[:,1:]-=k.transpose(2,0,1)[:,:-1];open('launcher/assets/menu_vrstva'+('_ja' if JA else '_en'*EN)+'.bin.gz','wb').write(gzip.compress(z.tobytes(),9,mtime=0))
 if EN:sys.exit() # pisma jsou spolecna
 # --- pisma: 16x16 policek, kod 1250, sirky v .size
 def font(n,vaha,cap,uc,h,uz):

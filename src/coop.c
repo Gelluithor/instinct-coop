@@ -52,7 +52,7 @@ LOGSTUB(st_print,log_args,tr_print) LOGSTUB(st_warn,log_args,tr_warn) LOGSTUB(st
 /* varovna okna jen do logu */
 static int SC my_msgbox(H w,const char*t,const char*c,u32 f){L("OKNO [%s] typ %x: %s",c?c:"",f,t?t:"");f&=15;return f==3||f==4?6:f==2?5:f==5?2:1;}
 void video_hooks(u32,void(*)(u32,void*),void*);
-static H SC my_LoadLibraryA(const char*n){H h=LoadLibraryA(n);L("LoadLibrary %s = %x",n,h);
+static H SC my_LoadLibraryA(const char*n){H h=LoadLibraryA(n);L("LoadLibrary %s = %x",n,h);ja_hooks();
   {static int vd;u32 r=(u32)GetModuleHandleA("ds2render.dll");if(r&&!vd){vd=1;video_hooks(r,jmp,(void*)L);}}
   u32 a=(u32)GetModuleHandleA("sv_game.dll"),b=(u32)GetModuleHandleA("cl_game.dll");
   if(a&&a!=sv){sv=a;jmp(sv+0x873d0,(void*)my_purecall);sv_hooks();}

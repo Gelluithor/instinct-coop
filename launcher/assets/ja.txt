@@ -1,0 +1,659 @@
+CONSOLE|<color 250 250 250 255>INSTINCT</color>
+LOADING|ロード中…
+TEST_STRING|テスト文字列
+MAIN_MENU_NEW_GAME|ニューゲーム
+MAIN_MENU_RETURN_TO_GAME|ゲームに戻る
+MAIN_MENU_LOAD_GAME|ロード
+MAIN_MENU_SAVE_GAME|セーブ
+MAIN_MENU_OPTIONS|設定
+MAIN_MENU_CREDITS|クレジット
+MAIN_MENU_QUIT_GAME|ゲームをやめる
+MAIN_MENU_EXIT|終了
+DIFFICULTY_MENU_EASY|イージー
+DIFFICULTY_MENU_NORMAL|ノーマル
+DIFFICULTY_MENU_HARD|ハード
+DIFFICULTY_MENU_BACK|戻る
+LOADING_WINDOW_CAPTION|ロード中…
+SAVE_MENU_SAVE_NAME|セーブ名：
+SAVE_MENU_DELETE|削除
+SAVE_MENU_OK|セーブ
+SAVE_MENU_CANCEL|キャンセル
+SAVE_MENU_COLUMN0_TITLE|名前
+SAVE_MENU_COLUMN1_TITLE|マップ
+SAVE_MENU_COLUMN2_TITLE|日付
+SAVE_MENU_COLUMN3_TITLE|時刻
+SAVE_MENU_BASE_SAVE_NAME|セーブ
+LOAD_MENU_DELETE|削除
+LOAD_MENU_OK|ロード
+LOAD_MENU_CANCEL|キャンセル
+LOAD_MENU_COLUMN0_TITLE|名前
+LOAD_MENU_COLUMN1_TITLE|マップ
+LOAD_MENU_COLUMN2_TITLE|日付
+LOAD_MENU_COLUMN3_TITLE|時刻
+OPTIONS_PAGE_GAME|ゲーム
+OPTIONS_PAGE_VIDEO|映像
+OPTIONS_PAGE_AUDIO|サウンド
+OPTIONS_PAGE_INPUT|操作
+OPTIONS_APPLY|適用
+OPTIONS_OK|OK
+OPTIONS_CANCEL|キャンセル
+OPTIONS_GAME_AUTOSWITCH|武器の自動切り替え
+OPTIONS_GAME_RAGDOLL_COLLISION|死体との接触判定
+OPTIONS_GAME_DYN_SIGHT|動く照準
+OPTIONS_VIDEO_QUALITY|画質
+OPTIONS_VIDEO_QUALITY_LOW|低
+OPTIONS_VIDEO_QUALITY_MEDIUM|中
+OPTIONS_VIDEO_QUALITY_HIGH|高
+OPTIONS_VIDEO_QUALITY_CUSTOM|カスタム
+OPTIONS_VIDEO_RESOLUTION|解像度
+OPTIONS_VIDEO_REFRESHRATE|リフレッシュレート
+OPTIONS_VIDEO_FULLSCREEN|フルスクリーン
+OPTIONS_VIDEO_VSYNC|垂直同期
+OPTIONS_VIDEO_GAMMA|ガンマ
+OPTIONS_VIDEO_VIEWDIST|描画距離
+OPTIONS_VIDEO_ADVANCED|詳細設定
+OPTIONS_VIDEO_COMICS_STYLE|コミック調
+OPTIONS_AUDIO_VOLUME|全体の音量
+OPTIONS_AUDIO_MUSIC_VOLUME|音楽の音量
+OPTIONS_AUDIO_SPEECH_VOLUME|音声の音量
+OPTIONS_INPUT_KEYBOARD|キーボード
+OPTIONS_INPUT_INVERT_MOUSE|マウスの上下反転
+OPTIONS_INPUT_MOUSE_SENS|マウス感度
+OPTIONS_KEYBOARD_DEFAULTS|初期設定
+OPTIONS_KEYBOARD_BACK|戻る
+KEYBOARD_MENU_COLUMN0_TITLE|<color 127 127 127 255>操作</color>
+KEYBOARD_MENU_COLUMN1_TITLE|<color 127 127 127 255>キー</color>
+OPTIONS_ADVANCED_CAPTION|<color 220 0 0 255>映像の詳細設定</color>
+OPTIONS_ADVANCED_OK|OK
+OPTIONS_ADVANCED_CANCEL|キャンセル
+OPTIONS_ADVANCED_TEX_QUALITY|テクスチャの質
+OPTIONS_ADVANCED_TEX_QUALITY_HINT|推奨されるテクスチャの質
+OPTIONS_ADVANCED_TEX_QUALITY_VERY_LOW|最低
+OPTIONS_ADVANCED_TEX_QUALITY_LOW|低
+OPTIONS_ADVANCED_TEX_QUALITY_MEDIUM|中
+OPTIONS_ADVANCED_TEX_QUALITY_HIGH|高
+OPTIONS_ADVANCED_TEX_ANISOTROPY|異方性フィルタ
+OPTIONS_ADVANCED_TEX_FILTERING|テクスチャフィルタ
+OPTIONS_ADVANCED_TEX_FILTERING_BI|バイリニア
+OPTIONS_ADVANCED_TEX_FILTERING_TRI|トライリニア
+OPTIONS_ADVANCED_DETAIL_TEXTURES|細部テクスチャ
+OPTIONS_ADVANCED_DYNAMIC_SHADOWS|動的な影
+OPTIONS_ADVANCED_SHADOWS_QUALITY|影の質
+OPTIONS_ADVANCED_SHADOWS_QUALITY_VERY_LOW|最低
+OPTIONS_ADVANCED_SHADOWS_QUALITY_LOW|低
+OPTIONS_ADVANCED_SHADOWS_QUALITY_MEDIUM|中
+OPTIONS_ADVANCED_SHADOWS_QUALITY_HIGH|高
+OPTIONS_ADVANCED_SHADOWS_BLUR|影をぼかす
+OPTIONS_ADVANCED_DECALS_ON_STATIC|壁や床の弾痕
+OPTIONS_ADVANCED_DECALS_ON_DYNAMIC|動く物の弾痕
+OPTIONS_ADVANCED_DECALS_LIFETIME|弾痕の表示時間
+OPTIONS_ADVANCED_USE_SHADERS|シェーダー
+OPTIONS_ADVANCED_USE_NORMAL_MAPS|法線マップ
+OPTIONS_ADVANCED_USE_HDR|HDR
+OPTIONS_ADVANCED_HDR_QUALITY|HDRの質
+OPTIONS_ADVANCED_HDR_QUALITY_LOW|低
+OPTIONS_ADVANCED_HDR_QUALITY_HIGH|高
+OPTIONS_ADVANCED_USE_DOF|被写界深度
+DEATH_MENU_RESTART_GAME|レベルをやり直す
+DEATH_MENU_LOAD_LAST_GAME|最後のセーブをロード
+DEATH_MENU_LOAD_GAME|ロード
+DEATH_MENU_QUIT_GAME|ゲームをやめる
+DEATH_MENU_QUIT_TO_OS|Windowsに戻る
+MSGBOX_QUIT_TO_OS_TEXT|Windowsに戻りますか？
+MSGBOX_QUIT_TO_OS_YES|はい
+MSGBOX_QUIT_TO_OS_NO|いいえ
+MSGBOX_QUIT_GAME_TEXT|ゲームをやめますか？
+MSGBOX_QUIT_GAME_YES|はい
+MSGBOX_QUIT_GAME_NO|いいえ
+MSGBOX_DELETE_SAVE_TEXT|このセーブを削除しますか？
+MSGBOX_DELETE_SAVE_YES|はい
+MSGBOX_DELETE_SAVE_NO|いいえ
+MSGBOX_REPLACE_SAVE_TEXT|セーブを上書きしますか？
+MSGBOX_REPLACE_SAVE_YES|はい
+MSGBOX_REPLACE_SAVE_NO|いいえ
+MSGBOX_RESTART_LEVEL_TEXT|変更は次回Instinctを\n起動したときに反映されます。
+MSGBOX_RESTART_ENGINE_TEXT|変更は次回Instinctを\n起動したときに反映されます。
+MSGBOX_ASSIGN_TEXT|キーを押してください…
+MSGBOX_ENTER_SAVE_NAME_TEXT|セーブ名
+MSGBOX_SAVE_OPTIONS_TEXT|設定が変更されました。\n変更を保存しますか？
+NOTE_DISALED_CONTROLS|<color 255 255 204 255>注意：ゲーム中は変更できない項目があります。</color>
+MISSION_FAILED_TEST|任務失敗
+GAME_SAVED|セーブしました…
+GAME_PAUSED|ポーズ
+ACCESS_CARD_PICKUP|アクセスカードを入手
+JOURNAL_HINT|「J」キーで日誌を開く
+BIND_UNASSIGNED|-未設定-
+BIND_GROUP_MOVE|<color 214 121 60 255>移動</color>
+BIND_GROUP_WEAPONS|<color 214 121 60 255>武器</color>
+BIND_GROUP_MISC|<color 214 121 60 255>その他</color>
+BIND_ATTACK1|攻撃
+BIND_ATTACK2|サブ攻撃
+BIND_RELOAD|リロード
+BIND_USE|使う
+BIND_MOVE_FORWARD|前進
+BIND_MOVE_BACKWARD|後退
+BIND_MOVE_LEFT|左へ移動
+BIND_MOVE_RIGHT|右へ移動
+BIND_JUMP|ジャンプ
+BIND_CROUCH|しゃがむ
+BIND_SELECT_0|近接武器
+BIND_SELECT_1|ピストル
+BIND_SELECT_2|ショットガン
+BIND_SELECT_3|自動小銃
+BIND_SELECT_4|手榴弾
+BIND_SELECT_5|狙撃銃
+BIND_SELECT_6|特殊武器
+BIND_NEXT_WEAPON|次の武器
+BIND_PREV_WEAPON|前の武器
+BIND_LOOK_UP|上を見る
+BIND_LOOK_DOWN|下を見る
+BIND_LOOK_LEFT|左を見る
+BIND_LOOK_RIGHT|右を見る
+BIND_PAUSE|ポーズ
+BIND_JOURNAL_TOGGLE|日誌
+BIND_JOURNAL_PAGE_NEXT|日誌 ->
+BIND_JOURNAL_PAGE_PREV|日誌 <-
+BIND_QUICKSAVE|クイックセーブ
+BIND_QUICKLOAD|クイックロード
+SCREENSHOT|スクリーンショット
+MISSION_FAILED_DEATH|任務失敗。
+MISSION_FAILED_PORYA_DEATH|任務失敗。ホワイトは死んだ…
+MISSION_FAILED_EMPTY|…
+INTRO_MSG_AITEST1|Intro aitest1
+INTRO_MSG_VAGON|Intro vagon
+INTRO_MSG_TUNNELS|2004年9月8日　16時03分
+INTRO_MSG_TUNNELS_2|R国　ヤンガンド地方
+INTRO_MSG_TUNNELS_3|爆発まで 12時間20分
+INTRO_MSG_ELEV|2004年9月8日　16時45分
+INTRO_MSG_ELEV_2|爆発まで 11時間38分
+INTRO_MSG_LEVEL_DOMNIN|2004年9月8日　17時36分
+INTRO_MSG_LEVEL_DOMNIN_2|爆発まで 10時間47分
+INTRO_MSG_KITCHEN|2004年9月8日　18時50分
+INTRO_MSG_KITCHEN_2|爆発まで 9時間33分
+INTRO_MSG_GEN_ROOM|2004年9月8日　21時55分
+INTRO_MSG_GEN_ROOM_2|爆発まで 6時間28分
+INTRO_MSG_OUT_BEFORE|10時間前…
+INTRO_MSG_OUT_0|3時間後…
+INTRO_MSG_OUT|2004年9月8日　15時30分
+INTRO_MSG_OUT_2|爆発まで 12時間53分
+INTRO_MSG_URBAN|2004年9月8日　16時31分
+INTRO_MSG_URBAN_2|爆発まで 11時間52分
+INTRO_MSG_LEVEL_DOMNIN_FEMALE|2004年9月8日　17時45分
+INTRO_MSG_LEVEL_DOMNIN_FEMALE_2|爆発まで 10時間38分
+INTRO_MSG_VIVARIUM_FEMALE|2004年9月8日　19時11分
+INTRO_MSG_VIVARIUM_FEMALE_2|爆発まで 9時間12分
+INTRO_MSG_LAB_01_0|アローの死まで 3時間…
+INTRO_MSG_LAB_01|2004年9月8日　17時15分
+INTRO_MSG_LAB_01_2|爆発まで 11時間08分
+INTRO_MSG_LAB_02|2004年9月8日　18時24分
+INTRO_MSG_LAB_02_2|爆発まで 9時間59分
+INTRO_MSG_VIVARIUM_0|2時間後…
+INTRO_MSG_VIVARIUM|2004年9月8日　19時40分
+INTRO_MSG_VIVARIUM_2|爆発まで 8時間43分
+INTRO_MSG_STORAGE_0|2時間後…
+INTRO_MSG_STORAGE|2004年9月9日　0時51分
+INTRO_MSG_STORAGE_2|爆発まで 3時間32分
+INTRO_MSG_DARK_GENROOM|2004年9月9日　1時37分
+INTRO_MSG_DARK_GENROOM_2|爆発まで 2時間46分
+INTRO_MSG_DARK_KITCHEN|2004年9月9日　2時10分
+INTRO_MSG_DARK_KITCHEN_2|爆発まで 2時間13分
+INTRO_MSG_SILO|2004年9月9日　3時45分
+INTRO_MSG_SILO_2|爆発まで 38分
+INTRO_MSG_FINAL|2004年9月9日　2時51分
+INTRO_MSG_FINAL_2|爆発まで 1時間32分
+INTRO_MSG_DEAD_8I|
+INTRO_MSG_TUNGUS|1957年10月
+AUTOSAVE_NAME|オートセーブ
+QUICKSAVE_NAME|クイックセーブ
+CREDITS_TEXT|http://www.instinct-game.com
+MAP_NAME_DARK_GENROOM|発電機室 2
+MAP_NAME_DARK_GENROOM_FULL|発電機室 2
+MAP_NAME_DARK_KITCHEN|居住区 2
+MAP_NAME_DARK_KITCHEN_FULL|居住区 2
+MAP_NAME_ELEV_FULL|縦坑
+MAP_NAME_ELEV_PART2|縦坑
+MAP_NAME_FINAL|ファイナル
+MAP_NAME_FINAL_PART_01|ファイナル
+MAP_NAME_FINAL_TAG|ファイナル
+MAP_NAME_GEN_ROOM|発電機室
+MAP_NAME_GEN_ROOM_PART_02|発電機室
+MAP_NAME_GEN_ROOM_TAG|発電機室
+MAP_NAME_KITCHEN|居住区
+MAP_NAME_KITCHEN_FULL|居住区
+MAP_NAME_LAB_01|研究所 1
+MAP_NAME_LAB_01_PART_02|研究所 1
+MAP_NAME_LAB_02|研究所 2
+MAP_NAME_LAB_02_FULL|研究所 2
+MAP_NAME_LEVEL_DOMNIN|地下
+MAP_NAME_LEVEL_DOMNIN_FULL|地下
+MAP_NAME_LEVEL_DOMNIN_FEMALE|地下
+MAP_NAME_LEVEL_DOMNIN_FEMALE_FULL|地下
+MAP_NAME_OUT|基地への道
+MAP_NAME_OUT_PART2|基地への道
+MAP_NAME_SILO|ミサイルサイロ
+MAP_NAME_SILO_FULL|ミサイルサイロ
+MAP_NAME_SILO_FULL_PART2|ミサイルサイロ
+MAP_NAME_STORAGE|倉庫
+MAP_NAME_TUNNELS|トンネル
+MAP_NAME_URBAN|北側入口
+MAP_NAME_URBAN_FULL|北側入口
+MAP_NAME_URBAN_PART2|北側入口
+MAP_NAME_VIVARIUM|飼育施設 2
+MAP_NAME_VIVARIUM_FULL|飼育施設 2
+MAP_NAME_VIVARIUM_FEMALE|飼育施設
+MAP_NAME_VIVARIUM_FEMALE_FULL|飼育施設
+MAP_NAME_PREZITI_GEN|サバイバル
+DIALOG_WHITE|<color 200 200 255 200>- ホワイト：</color>
+DIALOG_EIGHT|<color 200 200 255 200>- エイス：</color>
+DIALOG_ARROW|<color 200 200 255 200>- アロー：</color>
+DIALOG_VOICE|<color 200 200 255 200>- 基地放送：</color>
+DIALOG_PROF|<color 200 200 255 200>- 教授：</color>
+DIALOG_OPER|<color 200 200 255 200>- コーディネーター：</color>
+DIALOG_GENERAL|<color 200 200 255 200>- 将軍：</color>
+DIALOG_SECRETARY|<color 200 200 255 200>- 秘書：</color>
+DIALOG_POSTMAN|<color 200 200 255 200>- 郵便配達員：</color>
+DIALOG_HRUSHEV|<color 200 200 255 200>- フルシチョフ：</color>
+DIALOG_SOLDIER|<color 200 200 255 200>- 兵士：</color>
+DIALOG_MAJOR|<color 200 200 255 200>- 少佐：</color>
+DIALOG_SCIENTIST|<color 200 200 255 200>- 研究助手：</color>
+DIALOG_MANAGER|<color 200 200 255 200>- プロジェクト責任者：</color>
+DIALOG_PROFESSOR|<color 200 200 255 200>- 教授：</color>
+DIALOG_COORDINATOR|<color 200 200 255 200>- コーディネーター：</color>
+DIALOG_GROUP|<color 200 200 255 200>- 部隊：</color>
+DIALOG_APACHE|<color 200 200 255 200>- アパッチ：</color>
+DIALOG_IBLIS|<color 200 200 255 200>- イブリス：</color>
+DIALOG_NEO|<color 200 200 255 200>- シュトローマン：</color>
+DIALOG_CUSTOMER|<color 200 200 255 200>- 客：</color>
+DIALOG_PILOT|<color 200 200 255 200>- パイロット：</color>
+DIALOG_REPORTER|<color 200 200 255 200>- リポーター：</color>
+DIALOG_1_0__1|…エイス、こいつは厄介なことになってるぞ。
+DIALOG_1_0__2|楽しんでこいよ！
+DIALOG_1_0__3|笑えないな。
+DIALOG_1_0__4|落ち着け、考えがある。俺がこの通気口を抜けて、中からゲートを開ける。\n邪魔な奴らはトラックで轢いてくれ。奇襲にはならないが、その方がずっと面白い。
+DIALOG_1_0__5|お前がそう言うならな。
+DIALOG_1_1__1|中に入った。
+DIALOG_1_1__2|了解。気をつけろ。
+DIALOG_2_0__1|くそっ、待ち伏せだ！ いいだろう、後悔させてやる。
+DIALOG_2_0__2|痛い目を見せてやれ！
+DIALOG_3_0__1|ゲートが開かない。
+DIALOG_3_0__2|早く開けてくれ。でなきゃ昼寝するぞ。
+DIALOG_4_0__1|開くぞ！ ホワイト、来い！
+DIALOG_4_0__2|はいはい…
+DIALOG_5_0__1|まさか、こんな歓迎会を用意してくれてるとはな。
+DIALOG_5_0__2|すごいな。荷台に乗れ。「ヴルカン」を使うんだ。
+DIALOG_6_0__1|エイス、たっぷり食らわせてやれ！
+DIALOG_6_0__2|連中、だいぶ弱気になってきたようだな！
+DIALOG_7_0__1|ちっ、閉まってる。
+DIALOG_7_0__2|ここで待ってろ。エンジンは切るなよ。
+DIALOG_8_0__1|よし、動いた！ 行くぞ。
+DIALOG_8_1__1|おい、エイス！ 奴らをぶちのめせ！
+DIALOG_8_1__2|全力でやってるさ。
+DIALOG_9_0__1|見ろ、この列車、どこのだと思う…
+DIALOG_9_0__2|ソ連製だ。
+DIALOG_9_0__3|まったく気に入らん。どうも妙だ。
+DIALOG_9_0__4|こいつが機関車か。列車をどかしてくる。\nトラックから降りるなよ。
+DIALOG_9_0__5|急げよ。
+DIALOG_10_0__1|エイス、無事か？ こっちは持ちこたえてるが、長くはもたない！
+DIALOG_10_0__2|俺のことはいい！ トラックを守れ！
+DIALOG_10_0__3|俺よりトラックの方が大事なんだな。
+DIALOG_10_0__4|もう少し待て、ホワイト。こっちはそろそろ片づく。
+DIALOG_12_0__1|何をもたもたしてる？
+DIALOG_12_0__2|俺が恋しくなったか？
+DIALOG_12_0__3|いいや、こっちはこっちで楽しくやってる！
+DIALOG_12_0__4|乗れ。先は長いぞ。
+DIALOG_13_0__1|アロー、聞こえるか？
+DIALOG_13_0__2|はい、坊やたち！ 元気にしてる？
+DIALOG_13_0__3|東側入口の近くだ。すべて計画どおり進んでる。\nこれから中に入る。そっちは？
+DIALOG_13_0__4|順調そのものよ！ また連絡するわ、手が空いたらね…
+DIALOG_13_0__5|気をつけろよ…
+DIALOG_14_0__1|静かすぎる。
+DIALOG_14_0__2|黙ってろ…
+DIALOG_14_0__3|静かなのは嫌いなんだ。ドアは全部ふさがれてる！ どうする？\nエレベーターを使うのは、たぶん賢くないぞ。
+DIALOG_14_0__4|なら、エレベーターだ。
+DIALOG_14_0__5|その…こんな時に言うのもなんだが、俺は閉所恐怖症なんだ。\nR国の兵隊までいたんじゃ、ますます気分が悪い。
+DIALOG_14_0__6|他に手があるか？
+DIALOG_14_0__7|くそ…わかったよ。だが、お前が先だ。
+DIALOG_14_0__8|おい英雄さん、ちょっと待て…エレベーターの屋根に乗ったらどうだ。\nいい遮蔽物になる。
+DIALOG_14_0__9|名案だ。よし…俺は中でボタンを押す。
+DIALOG_14_0__10|わかった…じゃあ、俺が上だな。
+DIALOG_15_0__1|右を見ろ！ 穴がある！ 通れそうか？
+DIALOG_15_0__2|やってみる！
+DIALOG_16_0__1|なんだこりゃ！
+DIALOG_16_0__2|どうした？
+DIALOG_16_0__3|待て…何かがおかしい。
+DIALOG_16_0__4|今ごろ気づいたのか？
+DIALOG_17_0__1|くそっ！！
+DIALOG_17_0__2|そっちで何が起きてる？
+DIALOG_17_0__3|わからない！ なんてこった、奴らの研究ってのは…群れが見える…くそ！\nこいつら死んでるのに動いてる！ そこらじゅうにいるぞ！
+DIALOG_17_0__4|いったいどうなってるんだ！？
+DIALOG_18_0__1|まずい。問題発生だ。
+DIALOG_18_0__2|何だ？
+DIALOG_18_0__3|エレベーターが止まった。どうやら終点らしい。誰もいない。
+DIALOG_18_0__4|すぐそっちへ行く。俺を撃つなよ。
+DIALOG_18_0__5|どうやって出ろってんだ？ ネズミ捕りの中だぞ。くそっ！
+DIALOG_19_0__1|アロー？ もう着いたか？
+DIALOG_19_0__2|まだよ。もうすぐ。
+DIALOG_19_0__3|あの気味の悪い連中はもう見たか？
+DIALOG_19_0__4|特殊部隊のこと？ あんなの、どうってことないわ。
+DIALOG_19_0__5|違う。もっとひどい。覚悟しておけ。
+DIALOG_19_0__6|どうして怖がらせるのよ？ あなたたち、もう下にいるの？
+DIALOG_19_0__7|そうだといいんだがな！ エレベーターに行かないと…大事な荷物が\n入ってるんだ。ホワイトが閉じ込められた。
+DIALOG_19_0__8|もう！ やっぱりね！ 基地の警備システムよ。リフトのロックを外すには\nコードがいるわ。権限の高い端末を探してみる。場所の見当はついてるの。\nそれまで、あなたの方でも彼を出せるかやってみて。
+DIALOG_20_0__1|なあアロー、どうやら俺がハッカー役らしい。
+DIALOG_20_0__2|「警報！ 不正アクセスを検知。防衛システムを起動しました。\n全職員は直ちに防毒マスクを着用し、この区域から退避してください」
+DIALOG_20_0__3|ちくしょう！ お前、ハッカーの才能ゼロだな！
+DIALOG_20_0__4|ねえ二人とも…ここからじゃ止められない。私の読みが正しければ、\nシステムを切れるのは一番下の部屋だけ。私がコードを見つけるから、\nあなたは制御盤を操作して。でないとガスが止まらないわ！
+DIALOG_20_0__5|時間が足りないかもしれん。急いでくれ！
+DIALOG_20_0__6|わかった、行け。行くんだ！ 早く！
+DIALOG_21_0__1|おいエイス、制御盤はまだ遠いのか？
+DIALOG_21_0__2|もう着いてる。
+DIALOG_21_0__3|ボタンを押せ！ ここから出してくれ！
+DIALOG_21_FAILURE|無線：……アロー…早くその端末を見つけろ！！……
+DIALOG_22_0__1|いや、助かったよ。
+DIALOG_22_0__2|ここの連中は、もてなしが過ぎるな。
+DIALOG_22_1__1|作戦はこうだ。お前は西区画を攻撃する。俺はアローのルートで進み、\n基地の電源を落としてネットワークを潰す。そのあと発電機室で合流だ。\nわかったか？
+DIALOG_22_1__2|ああ。向こうは全部任せろ。幸運を祈る。
+DIALOG_22_1__3|お前もな。
+DIALOG_23_0__1|アロー、応答しろ！
+DIALOG_23_0__2|落ち着いて、ここにいるわ。聞いて…この設計図によると、換気装置を\n止めないとあなたたちは下へ降りられない。警備室へ行って、\n中央制御盤に通じるドアを開けて。
+DIALOG_23_0__3|また通気口かよ。この2時間で3度目だぞ、くそったれ…
+DIALOG_23_0__4|警備室の近くで落ち合いましょう。
+DIALOG_23_0__5|了解。
+DIALOG_24_0__1|アロー、聞こえるか？ どこにいる？
+DIALOG_24_0__2|そんなに急かさないで、あなた。忙しいの。
+DIALOG_25_0__1|なかなか面白い映画ね…
+DIALOG_25_0__2|どうした？
+DIALOG_25_0__3|何でもないわ。着いたわよ。
+DIALOG_25_0__4|俺はもう来てる。
+DIALOG_26_0__1|久しぶりね。
+DIALOG_26_0__2|もう会えないと思ってたって顔だな。行けるか？
+DIALOG_26_0__3|早くここを出ましょう。
+DIALOG_27_0__1|エイス、プロトウイルスを手に入れた。アローを連れて行け。発電機室で会おう。\n話がある。エイス…聞こえたか？
+DIALOG_27_0__2|ああ、わかった。電波が途切れそうだ。
+DIALOG_27_0__3|連絡を絶やすなよ。
+DIALOG_28_0__1|やめろぉぉぉ！ アロー、イリーナ！ 嘘だ！！！
+DIALOG_30_0__1|アロー、聞こえるか？ 答えろ！ くそっ！ ホワイト、どこだ？\nいったい何が起きてる？
+DIALOG_31_0__1|ホワイト、応答しろ！ くそ！ この無線機、役に立たん！
+DIALOG_32_0__1|ホワイト、お前か？ ホワイト！
+DIALOG_33_0__1|計画変更だ。アロー！
+DIALOG_33_0__2|なに？
+DIALOG_33_0__3|君は北側入口から基地に入れ。いいか、遊びは抜きだぞ。
+DIALOG_33_0__4|了解、隊長！ 心配しないで、初めてじゃないんだから。奴らのシステムに\n侵入して、終わったら連絡する。任せておいて。うまくいくわ。
+DIALOG_33_1__1|地図を見る限り、面倒なことになりそうだ。検問所を過ぎたら、\n岩場を左から回り込め。ああ、それと…地雷原がある。
+DIALOG_33_1__2|教えてくれてありがとう。
+DIALOG_34_0__1|アロー、いるか？
+DIALOG_34_0__2|聞こえてるわ、サヴェリエフ。
+DIALOG_34_0__3|いい知らせと悪い知らせがある…
+DIALOG_34_0__4|いい方から。
+DIALOG_34_0__5|解毒剤を手に入れた。
+DIALOG_34_0__6|それは何より。で、悪い方は？
+DIALOG_34_0__7|君も俺も、それを打たなきゃならない。
+DIALOG_34_0__8|最悪。今どこ？
+DIALOG_34_0__9|飼育施設まで降りよう。そっちの通路を爆破してくれ。そこで合流して、\nこの騒ぎを終わらせて、とっととこんな所からおさらばだ。
+DIALOG_34_0__10|その後は？
+DIALOG_34_0__11|その時考えるさ…
+DIALOG_34_0__12|異常なし。行け。
+DIALOG_35_0__1|お客さんが来たわ。すぐドアまで行く。
+DIALOG_35_0__2|だめだ、アロー。俺を待て。
+DIALOG_35_0__3|ちょっと待って。
+DIALOG_35_0__4|戻れ！ 聞こえてるのか？
+DIALOG_36_0__1|何やってるんだ！？ そこから離れろ！
+DIALOG_36_0__2|行って。特殊部隊は私が引き受ける。解毒剤を持って脱出して！
+DIALOG_36_0__3|馬鹿野郎！ さっさとそこから逃げろ！
+DIALOG_37_0__1|ごめんなさい、デートはお預けね。任務をやり遂げて、ホワイト。
+DIALOG_37_0__2|任務なんか知ったことか！ 大事なのは君だけだ！
+DIALOG_38_0__1|やめろぉぉぉ！ アロー、イリーナ！ 嘘だ！！！
+DIALOG_38_1__1|探してた研究所のようだ！ おい、エイス！ 電波が届かない！ くそ！
+DIALOG_38_2__1|私の脚が！ 君は誰だ？ どうやら私とウイルスが狙いのようだな…\nここに来てどれくらい経つ？
+DIALOG_38_2__2|もう十分長居したよ、教授。そいつを渡せ！
+DIALOG_38_2__3|待て、待ってくれ…君は自分が何に首を突っ込んでいるかわかっていない。\n危険が多すぎる。この施設全体が汚染されている。君自身もだ。\n他に仲間はいるのか？
+DIALOG_38_2__4|あと二人、生きているはずだ。そう願いたい。
+DIALOG_38_2__5|ファーストめ、あの愚か者が！ 見たのだろう、虚ろな目をした…あの…怪物を。\n君も6時間足らずでああなる。そうなれば、もう元には戻れん！\nこのウイルスは人間を、心のない哀れな殺人機械に変えるのだ。
+DIALOG_38_2__6|解毒剤はあるのか？
+DIALOG_38_2__7|この容器を開けろ。コードは TC752EFREP だ。
+DIALOG_38_2__8|これだけか！？
+DIALOG_38_2__9|心配するな、もっとやる。さあ、今すぐ自分に打て！
+DIALOG_38_3__1|白状することがある。君に嘘をついた。治療薬はあるかもしれんが、\n今打ったのはそれではない。じきに力が戻ってくるのを感じるだろう。\n力は際限なく湧いてきて、そして…まあ、いずれわかる。\n自分の本能を手放すな。最後に残るのはそれだけだ。
+DIALOG_38_4__1|頼む、聞いてくれ。ここにある解毒剤は10時間しか効かない。感染者は\n何をしようと、もう助からん。だが君に与えたのはプロトウイルスだ。\n体はあの怪物と同じになるが、心は元のまま残る。それを渡したことで、\n私は自分の死刑執行令状に署名したのだ。\n世界中の病を治したかったのに、こんなことになるとは…
+DIALOG_38_4__2|なるほど…
+DIALOG_38_4__3|君は特別な存在だ。血の中に両方のウイルス株を持っている。ワクチンが\n作れれば何百万もの命が救える。だから君は何としても生き延び…\n生きてここを出るのだ。アメリカでは何年も前から同じ研究をしている。\nそこへ行け。世界を救う機会は、これ一度きりだ。
+DIALOG_38_4__4|私の友人に連絡しろ。アメリカにいる科学者で、信用できる男だ。
+DIALOG_38_4__5|さあ急げ。仲間のために解毒剤を持っていけ。24時間もないぞ。\nまだ終わってはいないが、時計は動いている。
+DIALOG_38_5__1|意識を失わないよう気をつけろ。2時間もしないうちに、プロトウイルスで君は\nほとんど誰にも止められなくなる。だからこそ皆が狙うのだ。\nR国も、コーディネーターも…今や全員が君を捜している。
+DIALOG_38_5__2|上等だ。
+DIALOG_38_5__3|だが警告しておく。見た目はゾンビのようになる。\n24時間を過ぎれば後戻りはできない。時間を無駄にするな。
+DIALOG_38_5__4|それだけか？
+DIALOG_38_5__5|コーディネーターは一人ではない。
+DIALOG_38_5__6|それで？
+DIALOG_38_5__7|あの男は決して護衛をつけない。つまり、前もってこうなると知っていたのだ。
+DIALOG_38_5__8|俺たちの中に裏切り者がいたって言うのか！？
+DIALOG_38_5__9|いたか、あるいは今もいるかだ。誰か一人は間違いなくファーストの手先だ。
+DIALOG_38_5__10|そいつは何者だ？
+DIALOG_38_5__11|同志ファースト、またの名をコーディネーター。\n本名ミハイル・イワノヴィチ・コズロフ。プロトウイルスのためなら\n地の果てまでも行く男だ。君を手に入れるためにな。
+DIALOG_38_5__12|わかった。もう出る時間だ。行こう。
+DIALOG_38_5__13|私は行かん…もう感染している。解毒剤は仲間のために取っておけ。\nこの老いぼれには、もったいない。
+DIALOG_39_0__1|水位が危険域に近づいています。直ちに油圧コンプレッサーを起動してください。
+DIALOG_40_0__1|水門のロックが解除されました。
+DIALOG_41_0__1|ホワイト。聞こえるかね、ホワイト？
+DIALOG_41_0__2|誰だ、貴様は？
+DIALOG_41_0__3|商売人だよ。私は君の欲しい物を持ち、君は私の欲しい物を持っている。
+DIALOG_41_0__4|お前に何が出せる？ 俺が欲しかったものは、もうどこにもない。
+DIALOG_41_0__5|では、彼女は死んだのか。残念だ。いずれにせよ、君に選択の余地はない。\n話をしようじゃないか、ホワイト。
+DIALOG_41_0__6|直接会ってやる。
+DIALOG_41_0__7|いい子だ！ ミサイルサイロへ来たまえ。そこでまた連絡する。
+DIALOG_42_0__1|今ここで全部終わらせてやる。あのクズには何の機会も与えない。\n地獄で朽ち果てろ！
+COMICS_01_SUB_01|なんでまた一人なんだ？ 女ってのは呪いだ！ どいつもこいつも同じだ…
+COMICS_01_SUB_02|アローが欲しいのは自由、か。
+COMICS_01_SUB_02a|もう、どうにでもなれ！
+COMICS_01_SUB_03|軍に残ってりゃよかった…エイスはどこだ？ なんでここにいない？
+COMICS_01_SUB_04|くそっ！ 何もかもくそくらえだ！ 俺の人生は終わりだ！
+COMICS_02_SUB_01|アルファチームに、エイスとホワイトを待ってから直ちに出発しろと伝えろ。\nすぐに手配だ！
+COMICS_02_SUB_02|閣下、ホワイトとエイスが到着しました。
+COMICS_02_SUB_03|通せ。これからする話に、君を巻き込みたくはない。\nもう帰っていいぞ。奥さんによろしくな。
+COMICS_02_SUB_04|やあ、諸君。ずいぶん深刻な顔だな。君たち二人に重要な任務がある。
+COMICS_02_SUB_05|行き先はR国だ。そこの、まさに要塞といえる場所にヴォスク教授がいる。\n侵入して、連れ出せ。それだけだ。
+COMICS_02_SUB_06|警備システムの侵入役としてイリーナを同行させる。二人とも知っているはずだ。
+COMICS_02_SUB_07|指揮官はエイスだ。わかったか？
+COMICS_02_SUB_08|はい、閣下。ひとつだけ質問が…
+COMICS_02_SUB_09|ちょっと待て…
+COMICS_02_SUB_10|将軍、抵抗は予想されますか？
+COMICS_02_SUB_11|楽な任務にはならんぞ、エイス。
+COMICS_02_SUB_12|将軍、アローなしでもやれます！
+COMICS_02_SUB_13|人選はもう承認済みだ。命令を実行しろ。
+COMICS_03_SUB_01|いったい何だ、これは？
+COMICS_03_SUB_02|少佐、積み荷の準備ができました。
+COMICS_03_SUB_03|よし。慎重にな。箱に入れて車両まで運べ。
+COMICS_03_SUB_04|了解しました。
+COMICS_03_SUB_05|やけに重いな。
+COMICS_03_SUB_06|容器の周囲に強い電磁場があります。\nそれに…生体反応も。
+COMICS_03_SUB_07|10分ごとにオシロスコープの記録を取れ。
+COMICS_03_SUB_08|ついに西側を追い越す力を手に入れたぞ！ 奴らを滅ぼしてやる！\n地球上から消し去ってやるのだ！
+COMICS_03_SUB_09|すべてを解き明かせ。何もかもだ。キューバの古い基地を使え。
+COMICS_03_SUB_10|この研究の責任は君にある。わかるな？ しくじれば、私がこの手で殺す。
+COMICS_04_SUB_01|ファースト殿、よろしいでしょうか？
+COMICS_04_SUB_02|座れ。報告しろ。
+COMICS_04_SUB_03|「キューバ4」計画の全データを解析していますが、量が多すぎます。\nとても処理しきれません。
+COMICS_04_SUB_04|計算能力さえ増やせれば、研究は飛躍的に進むのですが。
+COMICS_04_SUB_05|機械は何台必要だ？
+COMICS_04_SUB_06|少なくともスーパーコンピューターが3台。アメリカには9台以上あり、\n技術の差は圧倒的です。
+COMICS_04_SUB_06a|わかった。明日の党会議で話し合おう。\n状況が変わるまでは、今あるもので続けろ。
+COMICS_04_SUB_07|失敗ばかりではないか！ アメリカの馬鹿どもは何十年も先を行っている！\nヤロウソフ・フフの理論はでたらめだった！ とんだ時間の無駄だ！
+COMICS_04_SUB_08|将校が話しているときは立て！
+COMICS_04_SUB_09|私は…我々は…新しい…
+COMICS_04_SUB_10|「我々」とは何だ？ 「私」とは何だ！？…何を持ってきたというんだ！！\n教授、私の足を引っ張る気だな！ この責任は取ってもらうぞ！
+COMICS_05_SUB_01|解決は近い。突然変異は確認されていません。\nウイルスは数秒で、文字どおり自滅しています。
+COMICS_05_SUB_02|最後にもう一度だけ試し、それからプロトウイルスの新しい培養に入ろう。\nもちろん、資金が足りればの話だが。
+COMICS_05_SUB_03|ファーストさん、計画が中止になるというのは本当ですか？ なぜです！？\n西側の研究所はずっと先へ進み、グリーンランドも危うくなっています。
+COMICS_05_SUB_04|国防総省の計画には無限の資金があります。後れを取るわけにはいきません！
+COMICS_05_SUB_05|頼れる国が…友人がいる。心配はいらない。
+COMICS_05_SUB_06|では、続けていいのですね？
+COMICS_05_SUB_07|他に道はない。
+COMICS_06_SUB_01|アルファ隊！ 突入して、その教授とやらを引きずり出す。それだけだ。
+COMICS_06_SUB_02|無線は14チャンネル。何かあったら必ずまとまって動け。何があってもだ。
+COMICS_06_SUB_03|ホワイト、アロー、俺が第1班。トール、アパッチ、シュトローマンが第2班。\nわかったな？
+COMICS_06_SUB_04|よく聞け！ 第1班が教授を連れ出し、第2班が基地を爆破する。\nヘリの回収はオメガ地点だ。いいな？
+COMICS_06_SUB_05|了解！
+COMICS_06_SUB_06|よし。降下15分前！ 武器と無線と、それからおむつを確認しておけ。
+COMICS_06_SUB_06a|まずい！ 警報、警報！
+COMICS_06_SUB_06b|本部！ メーデー！ 急速に高度が落ちている。
+COMICS_06_SUB_06c|着陸できるか！？
+COMICS_06_SUB_06d|やってみる！
+COMICS_06_SUB_07|動け、動け！ 機体から出ろ。早くしろ、急げ！！！
+COMICS_06_SUB_08|イリーナ、こっちだ！
+COMICS_06_SUB_09|ここよ…
+COMICS_06_SUB_10|伏せろ！ 爆発するぞ！
+COMICS_06_SUB_11|トールが投げ出された…死んだよ。
+COMICS_06_SUB_12|機長は死んだ。副操縦士も長くはもたない。
+COMICS_06_SUB_13|移動しないと！
+COMICS_06_SUB_14|ホワイト、アロー、シュトローマンは俺と来い。アパッチ、イブリス、\n負傷したパイロットをオメガへ運んで、無線で応援を呼べ。
+COMICS_06_SUB_15|しかし、隊長…
+COMICS_06_SUB_16|口答えするな！ すぐにやれ！
+COMICS_06_SUB_17|ここはどこ…
+COMICS_06_SUB_18|くそっ！ 待ち伏せだ！
+COMICS_06_SUB_19|よし、しのいだようだ。ここを離れるぞ！
+COMICS_06_SUB_20|ホワイト、行くぞ。
+COMICS_06_SUB_21|すまない、戦友…
+COMICS_06_SUB_22|アパッチと連絡がつかない…どうやら俺たち三人だけだ。
+COMICS_06_SUB_23|基地へ行くしかない。このトラックを頂こう。
+COMICS_06_SUB_24|よし、気を抜くな。トラックの横の二人は俺がやる。
+COMICS_06_SUB_25|岩のそばの男は私がもらうわ。
+COMICS_06_SUB_26|片づいた。行くぞ。
+COMICS_06_SUB_27|アロー、来いよ！ 君の好きな口径だろ？
+COMICS_06_SUB_28|あらあら。気に入ったわ。
+COMICS_06_SUB_29|ホワイト、飛ばせ！ 全員は相手にしきれないぞ！
+COMICS_07_SUB_01|よくやった、みんな！ 帰ってこられてよかった。もう戻れないかと思ったぞ。
+COMICS_07_SUB_02|硬い肉だな…象を食う方がまだ楽だぞ。
+COMICS_07_SUB_03|焼き方を知らないからさ。暖炉を使うんだよ。\nそのうち見せてやる、楽しみにしてろ。
+COMICS_07_SUB_04|坊やたち、何の話？ ちょっと目を離したらもう喧嘩？\n酔ってるの？
+COMICS_07_SUB_05|故郷の女の子たちを思い出してただけさ…お前もだろ、ホワイト？
+COMICS_07_SUB_06|ちょっと！ 私がここにいるのよ！ その串焼き、冷める前に食べたら？\n考えただけでよだれが出そう。
+COMICS_08_SUB_01|ずっと愛してくれる？
+COMICS_08_SUB_02|最低ね！
+COMICS_08_SUB_03|アロー、話をしよう。悪かった…
+COMICS_08_SUB_04|話はもう全部聞いたわ、サヴェリエフ。二度とかけてこないで。
+COMICS_10_SUB_01|計画は失敗した。今こそ君の力がいる、エイス。\nプロトウイルスを手に入れてきてくれ。
+COMICS_10_SUB_02|ウイルス？
+COMICS_10_SUB_03|長年の研究の成果だ。血液を通して感染する。
+COMICS_10_SUB_04|血液から？
+COMICS_10_SUB_05|そうだ…噛み傷、切り傷、擦り傷ひとつで十分、すぐに変化が始まる。\n血流に入れば、ウイルスは人を怪物に変える。殺人機械にな。
+COMICS_10_SUB_06|奴らが何体いるかは見当もつかん。それと、私の手下と例の国の特殊部隊も\nそこらじゅうにいる。まあ、君の敵ではないだろう。
+COMICS_10_SUB_07|研究所に入り、研究資料を見つけろ。それ以上に大事なのはプロトウイルスだ。
+COMICS_10_SUB_08|ウイルスを届ければ報酬を出す、エイス。\n夢にも思わなかったほどの金持ちになれるぞ。
+COMICS_10_SUB_09|あとは好きなように生きるがいい…
+COMICS_11_SUB_01|正気の沙汰ではない！ もう完全に手に負えなくなっている！
+COMICS_11_SUB_02|まあまあ、考え方が違いますよ、教授。核爆弾は街を滅ぼせるが、\n原子力は同じ街を何十年も照らせる。
+COMICS_11_SUB_03|天然痘だってなくせるとは誰も思わなかった。だが今や、この世から消えた。
+COMICS_11_SUB_04|天然痘の話でごまかすな！ 病気の治療など、どうでもいいくせに！\n研究は破棄する！
+COMICS_11_SUB_05|結構。だが他の国の研究はどうします？\n連中はこの大量破壊兵器を、もうすぐ解き放てるところまで来ている。
+COMICS_11_SUB_06|強力な兵器は、攻めるより守るときにこそ役に立つ。\nここで成功すれば、この国に血が流れるのを防げるのです。
+COMICS_11_SUB_07|あなたが必要です、教授。この国の運命はあなた次第だ。\nよくお考えください。私はもう行かねば…
+COMICS_12_SUB_01|実験開始。慎重にな！
+COMICS_12_SUB_02|おめでとう。今度はずっといい出来だ。
+COMICS_12_SUB_03|もしもし。
+COMICS_12_SUB_04|何だ、ファースト？
+COMICS_12_SUB_05|いい知らせです。いよいよ終わりが見えてきました！
+COMICS_12_SUB_06|わかった。では契約はそのままだ。
+COMICS_12_SUB_07|…9名の被験者を、それぞれ異なるウイルス株に感染させました。\n成功したのは
+COMICS_12_SUB_08|ふむ、他のゾンビとたいして変わらんな。少し大きいくらいか…
+COMICS_12_SUB_09|ファーストさん、手がつけられません！
+COMICS_12_SUB_10|殺せ。
+COMICS_12_SUB_11|無理です！ 体がすぐに再生してしまいます！
+COMICS_12_SUB_12|ファースト？ 何か言うことは？
+COMICS_12_SUB_13|ええ。並外れた力を持ち、食べ物も水もなしに生きられます。\nそれがすべてを物語っているかと。
+COMICS_12_SUB_14|…しかも、触れもせずに炭素を含む物体を破壊できます。\nだからこそ、この特別な独房に閉じ込めているのです。
+COMICS_12_SUB_15|今日見せてもらったものは素晴らしかった、ファースト。逐一報告してくれ。
+COMICS_12_SUB_16|ファーストさん！？
+COMICS_12_SUB_17|ああ、教授か。死ぬほど驚きましたよ…
+COMICS_12_SUB_18|お前！ この泥棒め！ 警備員！
+COMICS_12_SUB_19|近寄るな、馬鹿が。あんたにはアレルギーがあってね。
+COMICS_12_SUB_20|ずっと殺してやりたかったが、どのみちもう死んだも同然だな。
+COMICS_13_SUB_01|ホワイト！？
+COMICS_13_SUB_02|落ち着け、エイス！ 俺は大丈夫だ。全部説明する。
+COMICS_13_SUB_03|動くな！ 説明はいらん。アローはどこだ？
+COMICS_13_SUB_04|死んだ！ 助けられなかった…聞いてくれ、俺の血の中にプロトウイルスがある。
+COMICS_13_SUB_05|ほう、そうか？ そいつはいい。じっとしてろ！ 俺はそのプロトウイルスが要るんだ。
+COMICS_13_SUB_06|お前だったのか？ この野郎！
+COMICS_13_SUB_07|落ち着けよ、ホワイト！ ただの商売だ。お前だって同じことをしたさ。
+COMICS_13_SUB_08|ふざけるな！
+COMICS_13_SUB_09|まあ楽にしろよ！ ひどい顔だぞ！ 俺の方は、そろそろ報酬を頂く時間だ…
+COMICS_13_SUB_10|何だ、どうした！？ お前、何を…？ …くそっ！ 頭が！…
+COMICS_14_SUB_01|ホワイト？ 聞こえるかね、ホワイト？
+COMICS_14_SUB_02|誰だ、お前は？
+COMICS_14_SUB_03|君の未来だよ。取引をしたい。君は私の欲しい物を持ち、\n私は君の欲しい物を持っている。
+COMICS_14_SUB_04|お前に何が出せる？ 俺が欲しかったものは、もうどこにもない。
+COMICS_14_SUB_05|では、彼女は死んだのか。残念だ。いずれにせよ、君に選択の余地はない。\n話をしようじゃないか、ホワイト。
+COMICS_14_SUB_06|直接会ってやる。
+COMICS_14_SUB_07|いい子だ！ ミサイルサイロへ来たまえ。そこでまた連絡する。
+COMICS_14_SUB_08|全部償わせてやる。この人間のクズめ、必ず償わせてやるぞ！
+COMICS_16_SUB_01|あと数分で、お前らクズどもは跡形もなく消える。
+COMICS_16_SUB_02|落ち着け、ホワイト。私は欲張りではない。君の貴重な血を数滴もらえればいい。
+COMICS_16_SUB_03|素晴らしい！ 実に助かったよ、ホワイト。まもなく基地も証拠もすべて消える。\nうまくいったものだ。さあ、これが報酬だ。
+COMICS_16_SUB_04|待て、このけだもの…
+COMICS_16_SUB_05|アローの仇だ、この野郎！
+COMICS_17_SUB_01|ホワイト、こちらは待機中だ。聞こえるか？ ホワイト？
+COMICS_17_SUB_02|ソウル当局は、木曜日の衛星写真に写った異常な雲について、\nR国ヤンガンドで起きた大規模な爆発によるものと確認しました…
+COMICS_17_SUB_03|…中国当局は有力な証拠があるとしたうえで、きのこ雲の範囲は\n4平方キロメートル以上に及んだと発表しています。
+ANIM_SCENE_ELEV01_SUB_01|静かすぎる。
+ANIM_SCENE_ELEV01_SUB_02|黙ってろ…
+ANIM_SCENE_ELEV01_SUB_03|静かなのは嫌いなんだ。ドアは全部ふさがれてる！ どうする？
+ANIM_SCENE_ELEV01_SUB_04|なら、エレベーターだ。
+ANIM_SCENE_ELEV01_SUB_05|その…こんな時に言うのもなんだが、俺は閉所恐怖症なんだ。
+ANIM_SCENE_ELEV01_SUB_06|他に手があるか？
+ANIM_SCENE_ELEV01_SUB_07|くそ…わかったよ。だが、お前が先だ。
+ANIM_SCENE_ELEV01_SUB_08|おい英雄さん、ちょっと待て…エレベーターの屋根に乗ったらどうだ。
+ANIM_SCENE_ELEV01_SUB_09|いい遮蔽物になる。
+ANIM_SCENE_ELEV01_SUB_10|名案だ。よし…俺は中でボタンを押す。
+ANIM_SCENE_ELEV01_SUB_11|わかった…じゃあ、俺が上だな。
+ANIM_SCENE_LAB02_SUB_01|私の脚が！ 君は誰だ？
+ANIM_SCENE_LAB02_SUB_02|どうやら私とウイルスが狙いのようだな…ここに来てどれくらい経つ？
+ANIM_SCENE_LAB02_SUB_03|もう十分長居したよ、教授。そいつを渡せ！
+ANIM_SCENE_LAB02_SUB_04|待て、待ってくれ…君は自分が何に首を突っ込んでいるか\nわかっていない。危険が多すぎる。
+ANIM_SCENE_LAB02_SUB_05|この施設全体が汚染されている。君自身もだ。
+ANIM_SCENE_LAB02_SUB_06|他に仲間はいるのか？
+ANIM_SCENE_LAB02_SUB_07|あと二人、生きているはずだ。そう願いたい。
+ANIM_SCENE_LAB02_SUB_08|ファーストめ、あの愚か者が！ 見たのだろう、虚ろな目をした…あの…怪物を。
+ANIM_SCENE_LAB02_SUB_09|君も6時間足らずでああなる。そうなれば、もう元には戻れん！
+ANIM_SCENE_LAB02_SUB_10|このウイルスは人間を、心のない哀れな殺人機械に変えるのだ。
+ANIM_SCENE_LAB02_SUB_11|解毒剤はあるのか？
+ANIM_SCENE_LAB02_SUB_12|この容器を開けろ。コードは TC752EFREP だ。
+ANIM_SCENE_LAB02_SUB_13|これだけか！？
+ANIM_SCENE_LAB02_SUB_14|心配するな、もっとやる。さあ、今すぐ自分に打て！
+ANIM_SCENE_LAB02_SUB_15|白状することがある。君に嘘をついた。
+ANIM_SCENE_LAB02_SUB_16|治療薬はあるかもしれんが、今打ったのはそれではない。
+ANIM_SCENE_LAB02_SUB_17|じきに力が戻ってくるのを感じるだろう。
+ANIM_SCENE_LAB02_SUB_18|力は際限なく湧いてきて、そして…まあ、いずれわかる。
+ANIM_SCENE_LAB02_SUB_19|自分の本能を手放すな。最後に残るのはそれだけだ。
+ANIM_SCENE_LAB02_SUB_20|頼む、聞いてくれ。ここにある解毒剤は10時間しか効かない。
+ANIM_SCENE_LAB02_SUB_21|感染者は何をしようと、もう助からん。
+ANIM_SCENE_LAB02_SUB_22|だが君に与えたのはプロトウイルスだ。
+ANIM_SCENE_LAB02_SUB_23|体はあの怪物と同じになるが、心は元のまま残る。
+ANIM_SCENE_LAB02_SUB_24|それを渡したことで、私は自分の死刑執行令状に署名したのだ。
+ANIM_SCENE_LAB02_SUB_25|世界中の病を治したかったのに、こんなことになるとは…
+ANIM_SCENE_LAB02_SUB_26|なるほど…
+ANIM_SCENE_LAB02_SUB_27|君は特別な存在だ。血の中に両方のウイルス株を持っている。
+ANIM_SCENE_LAB02_SUB_28|ワクチンが作れれば、何百万もの命が救える。
+ANIM_SCENE_LAB02_SUB_29|だから君は何としても生き延び…生きてここを出るのだ。
+ANIM_SCENE_LAB02_SUB_30|アメリカでは何年も前から同じ研究をしている。
+ANIM_SCENE_LAB02_SUB_31|そこへ行け。世界を救う機会は、これ一度きりだ。
+ANIM_SCENE_LAB02_SUB_32|私の友人に連絡しろ。アメリカにいる科学者で、信用できる男だ。
+ANIM_SCENE_LAB02_SUB_33|さあ急げ。仲間のために解毒剤を持っていけ。24時間もないぞ。
+ANIM_SCENE_LAB02_SUB_34|まだ終わってはいないが、時計は動いている。
+ANIM_SCENE_LAB02_SUB_35|意識を失わないよう気をつけろ。
+ANIM_SCENE_LAB02_SUB_36|2時間もしないうちに、君はほとんど誰にも止められなくなる。
+ANIM_SCENE_LAB02_SUB_37|だからこそ皆が狙うのだ。
+ANIM_SCENE_LAB02_SUB_38|各国も、コーディネーターも…今や全員が君を捜している。
+ANIM_SCENE_LAB02_SUB_39|上等だ。
+ANIM_SCENE_LAB02_SUB_40|だが警告しておく。見た目はゾンビのようになる。
+ANIM_SCENE_LAB02_SUB_41|24時間を過ぎれば後戻りはできない。時間を無駄にするな。
+ANIM_SCENE_LAB02_SUB_42|それだけか？
+ANIM_SCENE_LAB02_SUB_43|コーディネーターは一人ではない。
+ANIM_SCENE_LAB02_SUB_44|それで？
+ANIM_SCENE_LAB02_SUB_45|あの男は決して護衛をつけない。つまり、こうなると知っていたのだ。
+ANIM_SCENE_LAB02_SUB_46|俺たちの中に裏切り者がいたって言うのか！？
+ANIM_SCENE_LAB02_SUB_47|いたか、あるいは今もいるかだ。誰か一人は間違いなくファーストの手先だ。
+ANIM_SCENE_LAB02_SUB_48|そいつは何者だ？
+ANIM_SCENE_LAB02_SUB_49|同志ファースト、またの名をコーディネーター。\n本名ミハイル・イワノヴィチ・コズロフ。
+ANIM_SCENE_LAB02_SUB_50|プロトウイルスのためなら地の果てまでも行く男だ。\n君を手に入れるためにな。
+ANIM_SCENE_LAB02_SUB_51|わかった。もう出る時間だ。行こう。
+ANIM_SCENE_LAB02_SUB_52|私は行かん…もう感染している。
+ANIM_SCENE_LAB02_SUB_53|解毒剤は仲間のために取っておけ。この老いぼれには、もったいない。

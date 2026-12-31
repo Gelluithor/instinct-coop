@@ -72,7 +72,7 @@ local function cesta(self, now)
 	local m = COOP_CILE[lv]
 	if not m then
 		self.m_coop_ce = nil
-		coop_c_atext(id, 0, 22, coop_preziti_aktivni and coop_preziti_aktivni() and " \n{Just survive here|Tady jen přežij}" or " \n{I do not know the way here|Tady cestu neznám}")
+		coop_c_atext(id, 0, 22, coop_preziti_aktivni and coop_preziti_aktivni() and " \n{Just survive here|Tady jen přežij|ここでは生き残るだけだ}" or " \n{I do not know the way here|Tady cestu neznám|ここでは道がわからない}")
 		return
 	end
 	local dv = zamcene(m)
@@ -81,7 +81,7 @@ local function cesta(self, now)
 		local me, ce, kt, x, y, z = coop_c_cesta(m[1], id, c[1], c[2], c[3])
 		if me >= 0 and (not nej or ce < nej[2]) then nej = { me, ce, kt, x, y, z, 7 } end
 	end
-	if not nej then self.m_coop_ce = nil; coop_c_atext(id, 0, 22, " \n{I do not know the way from here|Cestu odsud neznám}"); return end
+	if not nej then self.m_coop_ce = nil; coop_c_atext(id, 0, 22, " \n{I do not know the way from here|Cestu odsud neznám|ここからの道がわからない}"); return end
 	-- v ceste jsou zamcene dvere: nejdriv k tomu, co je otevira
 	local byl = {}
 	for k = 1, 4 do

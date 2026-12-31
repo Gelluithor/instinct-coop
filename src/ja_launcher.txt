@@ -1,0 +1,213 @@
+1. Tunnels (start of the game)|1. トンネル（最初から）
+2. Elevator|2. 縦坑
+2. Elevator, part 2|2. 縦坑 その2
+3. Domnin|3. 地下
+4. Kitchen|4. 居住区
+5. Generator Room|5. 発電機室
+5. Generator Room, part 2|5. 発電機室 その2
+6. Outside|6. 基地への道
+6. Outside, part 2|6. 基地への道 その2
+7. City|7. 北側入口
+7. City, part 2|7. 北側入口 その2
+8. Domnin (Strela)|8. 地下（アロー）
+9. Vivarium (Strela)|9. 飼育施設（アロー）
+10. Laboratory 1|10. 研究所1
+10. Laboratory 1, part 2|10. 研究所1 その2
+11. Laboratory 2|11. 研究所2
+12. Vivarium|12. 飼育施設2
+13. Storage|13. 倉庫
+14. Dark Generator Room|14. 暗い発電機室
+15. Dark Kitchen|15. 暗い居住区
+16. Finale|16. ファイナル
+17. Silo|17. ミサイルサイロ
+17. Silo, part 2|17. ミサイルサイロ その2
+SURVIVAL: enemy waves (Generator Room)|サバイバル：敵のウェーブ（発電機室）
+Code for your friends: {id}|友達に送るコード：{id}
+Starting the game…|ゲームを起動しています…
+The game is running, letting the other players in.|ゲームが起動しました。他のプレイヤーを参加させます。
+The game has ended.|ゲームが終了しました。
+ERROR: The game could not connect to the host. Close it and press Join again.|エラー：ホストに接続できませんでした。ゲームを閉じて、もう一度「参加」を押してください。
+Ready: {d}|準備完了：{d}
+Usage: instinct-coop [prepare / host <map> / join <code> <name>]|
+ERROR: {e:#}|エラー：{e:#}
+network: {e}|ネットワーク：{e}
+Direct connection, ping {rtt} ms|直接接続、応答 {rtt} ms
+Connected through a relay server, ping {rtt} ms|中継サーバー経由で接続、応答 {rtt} ms
+{name} joined|{name} が参加しました
+{n} left|{n} が退出しました
+Connection closed: {e}|接続が終了しました：{e}
+The code is not valid. Copy the whole code from the host.|コードが正しくありません。ホストのコードを全部コピーしてください。
+Looking for the host…|ホストを探しています…
+The host does not answer. Are they hosting right now?|ホストが応答しません。相手は今ホスト中ですか？
+Cannot connect to the host. Does one of you have an older version of the launcher? ({e})|ホストに接続できません。どちらかのランチャーが古いバージョンではありませんか？（{e}）
+Connected. Waiting for the host to start the game…|接続しました。ホストがゲームを始めるのを待っています…
+The host closed the connection.|ホストが接続を終了しました。
+The game is full ({MAX_PLAYERS} players at most).|満員です（最大{MAX_PLAYERS}人）。
+Port {port} is in use. Is the game already running? ({e})|ポート{port}は使用中です。ゲームがすでに起動していませんか？（{e}）
+The connection to the host has ended.|ホストとの接続が終了しました。
+Names above players|プレイヤー名の表示
+Affects only you.|自分だけに適用。
+Better graphics|グラフィック強化
+Soft shadows, light shafts, reflections, nicer smoke and fire, colours. Affects only you, F11 toggles it in the game.|柔らかい影、光の筋、反射、煙と炎、色調。自分だけに適用。ゲーム中はF11で切り替え。
+Modern HUD|モダンなHUD
+Small indicators in the corners and a sharper menu. Affects only you.|画面隅の小さな表示と鮮明なメニュー。自分だけに適用。
+Better gunplay|射撃の改良
+Smooth recoil, weapons with weight, a hit marker.|滑らかな反動、武器の重み、ヒットマーカー。
+Slow motion|スローモーション
+Slows the whole world down for everyone. The energy is shared and recharges.|全員の時間が遅くなります。エネルギーは共有で、自然に回復します。
+Dive|飛び込み
+Launches you the way you are moving and slows time down. You can shoot in the air.|移動方向へ跳び、時間が遅くなります。空中でも撃てます。
+Sprint|ダッシュ
+Hold the key while running forward. Double tap = tactical sprint with the weapon raised.|前進中にキーを長押し。素早く2回押すと武器を上げて全力疾走。
+Slide|スライディング
+Press crouch (C) while running.|ダッシュ中にしゃがみ（C）を押す。
+Dual wield|二丁持ち
+Takes another weapon you own into the left hand (pistol, HK, AK-47, M4). The right mouse button fires it.|持っている別の武器を左手に構えます（ピストル、HK、AK-47、M4）。右クリックで発射。
+Quick melee|素早い打撃
+Hits with the weapon, even while reloading. It stops the enemy for a moment.|武器で殴ります。リロード中も可能。敵が一瞬ひるみます。
+Leaning|リーン
+Look around a corner without stepping out.|体を出さずに角の先をのぞきます。
+Pings|マーカー
+Shows everyone the place, enemy or item you are aiming at.|狙っている場所、敵、アイテムを全員に知らせます。
+Better impacts|着弾の強化
+Sparks and debris from walls, stronger enemy reactions and a short slowdown after the last one.|壁の火花と破片、敵の大きな反応、最後の敵を倒した瞬間の短いスロー。
+Statistics|統計
+A table while you hold the key. It also appears after every chapter.|キーを押している間、表を表示。各章の終わりにも表示されます。
+Where to go|道案内
+A key shows the way to the chapter goal, or to the switch that opens a locked door.|キーを押すと章の目標、または閉じたドアを開けるスイッチへの方向を表示。
+Hit direction|被弾方向
+A red arc shows where you were hit from. Affects only you.|撃たれた方向を赤い弧で表示。自分だけに適用。
+Autosave|オートセーブ
+Saves about every 4 minutes when it is calm and keeps the last 8 positions.|戦闘がないとき約4分ごとに保存し、最新の8件を残します。
+Aim down sights|照準器で狙う
+Hold the right mouse button. Pistol, HK, AK-47 and M4.|右クリックを長押し。ピストル、HK、AK-47、M4。
+Smarter enemies|賢い敵
+Soldiers call out your position, flank you and fall back to reload.|兵士が位置を伝え合い、回り込み、リロード時に後退します。
+Finished game|ゲームの完成版
+Cut enemies, crossbow bolts, grenades, music and the final fight.|未収録だった敵、クロスボウの矢、手榴弾、音楽、最終決戦。
+No friendly fire|味方への誤射なし
+Turn it off if you want players to be able to hurt each other.|オフにするとプレイヤー同士でダメージを与えられます。
+Reviving|仲間の救助
+A downed player stays on the ground. Hold E to help them up. Off = they come back on their own.|倒れた仲間はEの長押しで助け起こします。オフにすると自動で復活します。
+Difficulty by player count|人数に応じた難易度
+Enemies take 1.5x more with two players, 2x with three, 2.5x with four.|敵の耐久力が2人で1.5倍、3人で2倍、4人で2.5倍になります。
+Player|プレイヤー
+Left-hand weapon|左手の武器
+Ping|マーカー
+Lean left|左へリーン
+Lean right|右へリーン
+Shift|Shift
+Ctrl|Ctrl
+Alt|Alt
+Space|スペース
+Tab|Tab
+Caps Lock|Caps Lock
+Middle mouse button|マウス中央ボタン
+Mouse 4|マウス4
+Mouse 5|マウス5
+jump|ジャンプ
+use|使う
+reload|リロード
+crouch|しゃがむ
+journal|日誌
+fire|射撃
+pause|ポーズ
+quick save|クイックセーブ
+quick load|クイックロード
+walking|移動
+weapon selection|武器の選択
+something in the game|ゲーム内の別の操作
+copying {r}|コピー中：{r}
+Sharpening the menu from your copy of the game…|お持ちのゲームのメニュー画像を鮮明にしています…
+The menu stays original: {e:#}|メニューは元のままです：{e:#}
+Cannot patch the game script {f}. Try Verify integrity of game files in Steam.|ゲームのスクリプト {f} を変更できません。Steamで「ゲームファイルの整合性を確認」を試してください。
+Reading maps from your copy of the game…|お持ちのゲームからマップを読み込んでいます…
+{what} will not work: {e:#}|{what}は使えません：{e:#}
+The way to the goal|目標への道案内
+Lamp light on smoke|煙に当たるランプの光
+Subtitles|字幕
+This installation has no dubbing in your language, keeping the original.|このゲームにはその言語の吹き替えがないため、元の音声のままにします。
+Downloading a replacement graphics driver (64 MB)…|代わりのグラフィックドライバーをダウンロードしています（64 MB）…
+The downloaded graphics library has a different checksum, I will not use it.|ダウンロードしたグラフィックライブラリのチェックサムが違うため、使用しません。
+Unpacking the replacement graphics driver…|代わりのグラフィックドライバーを展開しています…
+unpacking the graphics library: {e}|グラフィックライブラリの展開：{e}
+The graphics library is missing from the archive.|アーカイブにグラフィックライブラリがありません。
+Graphics: Mesa (bypasses the AMD driver).|グラフィック：Mesa（AMDドライバーを使いません）。
+The program curl is missing|curl が見つかりません
+Download failed: {url}|ダウンロードに失敗しました：{url}
+Downloading a video converter (30 MB)…|動画変換ツールをダウンロードしています（30 MB）…
+The downloaded converter has a different checksum, I will not use it.|ダウンロードした変換ツールのチェックサムが違うため、使用しません。
+Converting cutscenes {n}/{total}|カットシーンを変換しています {n}/{total}
+Video conversion failed: {e}|動画の変換に失敗しました：{e}
+Instinct was not found. Install it in Steam or enter its folder by hand.|Instinctが見つかりません。Steamでインストールするか、フォルダーを手動で入力してください。
+Game: {g}|ゲーム：{g}
+missing {f}|{f} がありません
+This version of the game differs from the one the mod was made for (file {f}). Try Verify integrity of game files in Steam.|このゲームのバージョンはMODの対象と異なります（ファイル {f}）。Steamで「ゲームファイルの整合性を確認」を試してください。
+Preparing a copy of the game…|ゲームのコピーを準備しています…
+Cannot prepare the weapon models. Try Verify integrity of game files in Steam.|武器モデルを準備できません。Steamで「ゲームファイルの整合性を確認」を試してください。
+Cannot prepare the Survival map. Try Verify integrity of game files in Steam.|サバイバルのマップを準備できません。Steamで「ゲームファイルの整合性を確認」を試してください。
+Turning on the Windows feature “DirectPlay” (the game needs it). Please confirm the Windows prompt.|ゲームに必要なWindowsの機能「DirectPlay」を有効にします。Windowsの確認画面で許可してください。
+DirectPlay could not be turned on (code {c:?}). Turn it on by hand: Turn Windows features on or off → Legacy Components → DirectPlay.|DirectPlayを有効にできませんでした（コード {c:?}）。手動で有効にしてください：Windowsの機能の有効化または無効化 → レガシ コンポーネント → DirectPlay
+Installing OpenAL (game sound). Please confirm the Windows prompt.|OpenAL（ゲームの音声）をインストールします。Windowsの確認画面で許可してください。
+Sound (OpenAL) could not be installed{e}. Install it from https://openal.org/downloads/ (oalinst.zip) and try again.|音声（OpenAL）をインストールできませんでした{e}。https://openal.org/downloads/ （oalinst.zip）からインストールして、もう一度お試しください。
+Proton was not found. Install Proton 11.0 in Steam (Library → Tools).|Protonが見つかりません。Steamで Proton 11.0 をインストールしてください（ライブラリ → ツール）。
+Creating the Proton environment…|Proton環境を作成しています…
+Installing DirectPlay and OpenAL (about 110 MB to download)…|DirectPlayとOpenALをインストールしています（ダウンロード約110 MB）…
+The program cabextract is missing. Install it with your package manager and try again.|cabextract が見つかりません。パッケージマネージャーでインストールして、もう一度お試しください。
+Installing DirectPlay/OpenAL failed, details: {p}|DirectPlay/OpenALのインストールに失敗しました。詳細：{p}
+Resolution:|解像度：
+as set in the game|ゲームの設定に従う
+Field of view:|視野角：
+90 = the original game. On a wide monitor (16:9) 106 looks natural. Zoom while aiming stays the same.|90 = 元のゲーム。ワイド画面（16:9）では106が自然です。狙うときのズームは変わりません。
+Aiming sensitivity:|狙うときの感度：
+Only while aiming down sights. Set the normal sensitivity in the game.|照準器で狙うときだけ。通常の感度はゲーム内で設定します。
+Mouse:|マウス：
+Raw mouse input, no system acceleration|マウスの直接入力（システムの加速なし）
+Subtitles:|字幕：
+off|オフ
+small|小
+medium|中
+large|大
+Dubbing:|音声：
+Same as the game|ゲームと同じ
+Russian (original)|ロシア語（オリジナル）
+Graphics:|グラフィック：
+Mesa (for AMD cards)|Mesa（AMDカード用）
+Windows driver|Windowsドライバー
+All of this affects only you.|これらはすべて自分だけに適用されます。
+This key cannot be used here, try another one.|このキーはここでは使えません。別のキーを試してください。
+press a key…|キーを押してください…
+none|なし
+bottom left (Z or Y)|左下（Z または Y）
+default|初期設定
+also used for: {g}|他でも使用中：{g}
+Click a button and press a new key, Esc cancels. The mouse wheel button and side buttons work too.\nOther keys (walking, firing, reloading) are set in the game.|ボタンをクリックして新しいキーを押します。Escで取り消し。マウスのホイールボタンやサイドボタンも使えます。\nその他のキー（移動、射撃、リロード）はゲーム内で設定します。
+The campaign for up to 4 players over the internet.|最大4人でインターネット越しにキャンペーンをプレイ。
+Play|プレイ
+Settings|設定
+Keys|キー
+Mods|MOD
+Mods that affect only you say so. The host decides about all the others.|自分だけに適用されるMODにはその旨の記載があります。それ以外はホストが決めます。
+Your name:|あなたの名前：
+Host a game|ゲームをホストする
+chapter|章
+Difficulty:|難易度：
+easy|イージー
+normal|ノーマル
+hard|ハード
+applies to everyone, including Survival waves|全員に適用（サバイバルのウェーブも含む）
+Host|ホスト
+Join a friend|友達のゲームに参加する
+paste the code from the host here|ホストのコードをここに貼り付け
+Join|参加
+Instinct was not found. Enter the folder that contains instinct.exe:|Instinctが見つかりません。instinct.exe のあるフォルダーを入力してください：
+Send this code to your friends:|このコードを友達に送ってください：
+Copy code|コードをコピー
+Players: {n} of 4|プレイヤー：{n}／4
+Start the game|ゲームを始める
+Wait until everyone has joined, then start the game.|全員が参加してからゲームを始めてください。
+direct|直接
+through a relay server|中継サーバー経由
+Cutscenes: Space = next page, Enter = skip all.|カットシーン：スペース = 次のページ、Enter = すべて飛ばす。
+Disconnect|切断
+Preparing the Japanese font…|日本語フォントを準備しています…

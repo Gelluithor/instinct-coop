@@ -25,6 +25,7 @@ static u32 ts_e;static struct{int us;float t,gt,c[3],m[3][3],b[3][3];}ts_r[1500]
 #include "nacteni.c"
 #include "zpomal.c"
 #include "obraz.c"
+#include "ja.c"
 #include "hud.c"
 #include "strelba.c"
 #include "skok.c"

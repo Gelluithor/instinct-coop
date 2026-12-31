@@ -136,7 +136,7 @@ fn block(p: &[[u8; 4]; 16], o: &mut Vec<u8>) {
     let mut ix = best.1; if c.0 < c.1 { c = (c.1, c.0); for i in &mut ix { *i = [1, 0, 3, 2][*i]; } } else if c.0 == c.1 { ix = [0; 16]; }
     o.extend(c.0.to_le_bytes()); o.extend(c.1.to_le_bytes()); o.extend(ix.iter().enumerate().fold(0u32, |a, (i, v)| a | (*v as u32) << (2 * i)).to_le_bytes());
 }
-fn dds(mut p: Vec<u8>, mut s: usize) -> Vec<u8> {
+pub fn dds(mut p: Vec<u8>, mut s: usize) -> Vec<u8> {
     let levels = s.ilog2() + 1; let mut o = b"DDS ".to_vec(); let mut h = [0u32; 31]; h[0] = 124; h[1] = 0xa1007; h[2] = s as u32; h[3] = s as u32; h[4] = (s * s) as u32; h[6] = levels; h[18] = 32; h[19] = 4; h[20] = u32::from_le_bytes(*b"DXT5"); h[26] = 0x401008; for v in h { o.extend(v.to_le_bytes()); }
     loop {
         let rows: Vec<usize> = (0..s.div_ceil(4)).collect(); let n = std::thread::available_parallelism().map_or(1, |n| n.get()).clamp(1, 4); let (p2, s2) = (&p, s);
@@ -146,9 +146,9 @@ fn dds(mut p: Vec<u8>, mut s: usize) -> Vec<u8> {
     }
 }
 /// Hotova textura ui_01.dds z baliku textur hry.
-pub fn make(pak: &Path, en: bool) -> Result<Vec<u8>> { let t = crate::ruce::from_pak(pak, &["ui_01.tga".into()])?; Ok(dds(paint(&t[0], &layer(en)?)?, 2048)) }
-fn layer(en: bool) -> Result<Vec<u8>> {
-    let mut l = vec![]; flate2::read::GzDecoder::new(if en { &include_bytes!("../assets/menu_vrstva_en.bin.gz")[..] } else { &include_bytes!("../assets/menu_vrstva.bin.gz")[..] }).read_to_end(&mut l)?;
+pub fn make(pak: &Path, lang: u8) -> Result<Vec<u8>> { let t = crate::ruce::from_pak(pak, &["ui_01.tga".into()])?; Ok(dds(paint(&t[0], &layer(lang)?)?, 2048)) }
+fn layer(lang: u8) -> Result<Vec<u8>> {
+    let mut l = vec![]; flate2::read::GzDecoder::new(match lang { 0 => &include_bytes!("../assets/menu_vrstva_en.bin.gz")[..], 1 => &include_bytes!("../assets/menu_vrstva.bin.gz")[..], _ => &include_bytes!("../assets/menu_vrstva_ja.bin.gz")[..] }).read_to_end(&mut l)?;
     for c in l.chunks_mut(2048 * 2048) { for i in 2048..c.len() { c[i] = c[i].wrapping_add(c[i - 2048]); } } Ok(l)
 }
 #[cfg(test)]
@@ -156,6 +156,6 @@ mod tests {
     /// INSTINCT_DIR = hra, INSTINCT_VZOR = slozka, kam se ulozi vysledek k prohlednuti
     #[test] fn menu() {
         let (Some(g), Some(v)) = (std::env::var_os("INSTINCT_DIR"), std::env::var_os("INSTINCT_VZOR")) else { return };
-        let t = std::time::Instant::now(); let d = super::make(&std::path::Path::new(&g).join("gameres/localization/textures/loc_textures.pak"), false).unwrap(); println!("menu {:?}", t.elapsed()); assert_eq!(d.len(), 5592560); std::fs::write(std::path::Path::new(&v).join("ui_01.dds"), d).unwrap();
+        let t = std::time::Instant::now(); let d = super::make(&std::path::Path::new(&g).join("gameres/localization/textures/loc_textures.pak"), 1).unwrap(); println!("menu {:?}", t.elapsed()); assert_eq!(d.len(), 5592560); std::fs::write(std::path::Path::new(&v).join("ui_01.dds"), d).unwrap();
     }
 }

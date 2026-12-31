@@ -13,8 +13,8 @@ static int hd_zap(void){static int v=-1;if(v<0)v=opt("hud");return v;}
 static void(SC*hC)(float,float,float,float),(SC*hT)(float,float),(SC*hV)(float,float),(SC*hB)(u32),(SC*hE)(void);
 static float hS; /* 1 = jeden bod pri vysce 1080 */
 static void hd_q(float x,float y,float w,float h){float t=(511.5f)/512;hT(t,t);hV(x,y);hT(t,t);hV(x+w,y);hT(t,t);hV(x+w,y+h);hT(t,t);hV(x,y+h);}
-static float hd_zn(int k,float x,float y,float m,int kr){for(int i=0;i<(int)(sizeof(hf_)/sizeof(*hf_));i++)if(hf_[i].k==k){if(kr){float a=x+hf_[i].ox*m,b=y+hf_[i].oy*m,w=hf_[i].w*m,h=hf_[i].h*m,u=hf_[i].x/512.f,v=hf_[i].y/512.f,p=hf_[i].w/512.f,q=hf_[i].h/512.f;
-    hT(u,v);hV(a,b);hT(u+p,v);hV(a+w,b);hT(u+p,v+q);hV(a+w,b+h);hT(u,v+q);hV(a,b+h);}return hf_[i].a*m;}return 0;}
+static float hd_zn(int k,float x,float y,float m,int kr){if(k<0x2e80)for(int i=0;i<(int)(sizeof(hf_)/sizeof(*hf_));i++)if(hf_[i].k==k){if(kr){float a=x+hf_[i].ox*m,b=y+hf_[i].oy*m,w=hf_[i].w*m,h=hf_[i].h*m,u=hf_[i].x/512.f,v=hf_[i].y/512.f,p=hf_[i].w/512.f,q=hf_[i].h/512.f;
+    hT(u,v);hV(a,b);hT(u+p,v);hV(a+w,b);hT(u+p,v+q);hV(a+w,b+h);hT(u,v+q);hV(a,b+h);}return hf_[i].a*m;}return k>=0x2000?jp_zn(k,x,y,m*HF_M,kr):0;}
 /* velikost = vyska velkych pismen; vraci sirku; zar 1 = zarovnat doprava */
 static float hd_text(const char*s,int vel,float x,float y,float v,float mez,int zar,const float*c,float a){float m=v/(vel?HF_V:HF_M),w=0;for(int f=zar?0:1;f<3;f++){float p=x;if(f==1){hC(0,0,0,a*.55f);p+=1.6f*hS;}if(f==2)hC(c[0],c[1],c[2],a);
     for(const u8*q=(const u8*)s;*q;){int k=*q++;if(k>=0xe0&&*q&&q[1]){k=(k&15)<<12|(*q&63)<<6|(q[1]&63);q+=2;}else if(k>=0xc0&&*q)k=(k&31)<<6|(*q++&63);p+=hd_zn(k+(vel?0x1000:0),p,y+(f==1?1.6f*hS:0),m,f>0)+mez;}if(!f){w=p-x-mez;x-=w;}else w=p-x-mez;}return w;}
@@ -24,7 +24,7 @@ static void hd_atlas(void){static u8 a[512*512];int j=0;for(int i=0;i<(int)sizeo
   void(SC*tp)(u32,u32,int)=glp("glTexParameteri");void(SC*pi)(u32,int)=glp("glPixelStorei");((void(SC*)(int,u32*))glp("glGenTextures"))(1,&hd_tex);((void(SC*)(u32,u32))glp("glBindTexture"))(0xde1,hd_tex);
   pi(0xcf5,1);pi(0xcf2,0);pi(0xcf3,0);pi(0xcf4,0);tp(0xde1,0x2801,0x2703);tp(0xde1,0x2800,0x2601);tp(0xde1,0x2802,0x812f);tp(0xde1,0x2803,0x812f);tp(0xde1,0x813d,3);tp(0xde1,0x8191,1);
   ((void(SC*)(u32,int,int,int,int,int,u32,u32,const void*))glp("glTexImage2D"))(0xde1,0,0x803c,512,512,0,0x1906,0x1401,a);}
-static const char*hd_zbran(int i){switch(i){case 0:return T_("CROWBAR","P\xc3\x81\xc4\x8cIDLO");case 2:return"MOSSBERG";case 4:return"AK-47";case 6:return T_("MINIGUN","ROTA\xc4\x8cN\xc3\x8d KULOMET");case 8:return T_("KNIFE","N\xc5\xae\xc5\xbd");case 9:return T_("POISON","JED");case 10:return"BERETTA";case 11:return T_("GRENADE","GRAN\xc3\x81T");case 12:return"HK G36";case 13:return T_("CROSSBOW","KU\xc5\xa0""E");case 14:return"VINTOREZ";case 15:return"M4";}return 0;}
+static const char*hd_zbran(int i){switch(i){case 0:return T_("CROWBAR","P\xc3\x81\xc4\x8cIDLO","バール");case 2:return"MOSSBERG";case 4:return"AK-47";case 6:return T_("MINIGUN","ROTA\xc4\x8cN\xc3\x8d KULOMET","ミニガン");case 8:return T_("KNIFE","N\xc5\xae\xc5\xbd","ナイフ");case 9:return T_("POISON","JED","毒");case 10:return"BERETTA";case 11:return T_("GRENADE","GRAN\xc3\x81T","手榴弾");case 12:return"HK G36";case 13:return T_("CROSSBOW","KU\xc5\xa0""E","クロスボウ");case 14:return"VINTOREZ";case 15:return"M4";}return 0;}
 static void hd_stin(float x,float y,float w,float h,float a0,float a1){float t=511.5f/512;hC(0,0,0,a0);hT(t,t);hV(x,y+h);hC(0,0,0,0);hV(x,y);hC(0,0,0,0);hV(x+w,y);hC(0,0,0,a1);hV(x+w,y+h);}
 static void hd_uk(int ik,int v,float*d,float x,float y,const float*c,float dt){char b[8];static const float bi[3]={.96f,.97f,.95f};float s=hS,f=zf(v/100.f,0,1);if(*d<v)*d=v;else *d+=(v-*d)*zf(dt*3.5f,0,1);
   hC(0,0,0,.5f);hd_zn(ik,x+1.5f*s,y-24*s+1.5f*s,24*s/48,1);hC(c[0],c[1],c[2],.95f);hd_zn(ik,x,y-24*s,24*s/48,1);hd_cis(b,v);hd_text(b,1,x+34*s,y,25*s,0,0,v<=25&&ik==1?c:bi,.96f);
@@ -37,7 +37,7 @@ static void hd_vykresli(float W,float Hh){u32 t=GetTickCount();float dt=zf((t-hd
   if(hd_p.m&HD_VES&&hd_p.ves>0)hd_uk(2,hd_p.ves,&hd_dv,L_+168*s,Y,mo,dt);
   if(hd_p.m&HD_NAB){char b[12];float x=R;if(hd_p.m&HD_VSE){hd_cis(b,hd_p.vse);x-=hd_text(b,1,x,Y+15*s,20*s,0,1,se,.92f);x-=9*s;x-=hd_text("/",1,x,Y+15*s,20*s,0,1,se,.5f);x-=9*s;}hd_cis(b,hd_p.nab);hd_text(b,1,x,Y+15*s,38*s,0,1,hd_p.nab==0?cv:hd_p.nab<=5&&(hd_p.zbr==4||hd_p.zbr==12||hd_p.zbr==15||hd_p.zbr==10||hd_p.zbr==6)?zl:bi,.97f);}
   if(hd_p.m&HD_ZBR){const char*n=hd_zbran(hd_p.zbr);if(n)hd_text(n,0,R,hd_p.m&HD_NAB?Y-38*s:Y+15*s,(hd_p.m&HD_NAB?13:18)*s,1.6f*s,1,se,.9f);}
-  if(hd_p.m&HD_DEN){float a=(t%1600)/1600.f;a=.6f+.4f*(a<.5f?a*2:2-a*2);hC(.98f,.86f,.5f,a);hd_zn(3,L_,40*s,24*s/48,1);hd_text(T_("NEW JOURNAL ENTRY","NOV\xc3\x9d Z\xc3\x81ZNAM V DEN\xc3\x8dKU"),0,L_+32*s,58*s,13*s,1.2f*s,0,se,a);}
+  if(hd_p.m&HD_DEN){float a=(t%1600)/1600.f;a=.6f+.4f*(a<.5f?a*2:2-a*2);hC(.98f,.86f,.5f,a);hd_zn(3,L_,40*s,24*s/48,1);hd_text(T_("NEW JOURNAL ENTRY","NOV\xc3\x9d Z\xc3\x81ZNAM V DEN\xc3\x8dKU","日誌に新しい記録"),0,L_+32*s,58*s,13*s,1.2f*s,0,se,a);}
   if(hd_zpr[0]){float a=zf((t-hd_z0)/250.f,0,1)*zf(1-((int)(t-hd_z1)-60)/350.f,0,1)*zf((3800-(int)(t-hd_z0))/600.f,0,1);if(a>0){if(hd_zpms){float w=hd_text(hd_zpr,0,0,-99*s,17*s,.6f*s,0,bi,0);hd_text(hd_zpr,0,(W-w)/2,Hh*.6f,17*s,.6f*s,0,bi,a*.95f);}else hd_text(hd_zpr,0,L_,96*s,15*s,.6f*s,0,bi,a*.95f);}else if(t-hd_z1>420)hd_zpr[0]=0;}
   if(hd_p.m&HD_ZAM){int g=(int)(6*s+.5f),d=(int)(8*s+.5f),w=(int)(2*s+.5f);if(w<1)w=1;float x=(float)(int)(W/2)-w/2,y=(float)(int)(Hh/2)-w/2;for(int f=0;f<2;f++){float o=f?0:1;if(f)hC(1,1,1,.88f);else hC(0,0,0,.45f);hd_q(x-g-d-o,y-o,d+2*o,w+2*o);hd_q(x+w+g-o,y-o,d+2*o,w+2*o);hd_q(x-o,y-g-d-o,w+2*o,d+2*o);hd_q(x-o,y+w+g-o,w+2*o,d+2*o);}}
   hE();}
@@ -68,7 +68,7 @@ static void __attribute__((fastcall)) hci_c(u32 e,u32 x,u32 a){const char*n=hd_j
 static void __attribute__((fastcall)) hob_c(u32 e,u32 x,u32 a){const char*n=hd_jm(e);if(s_ads>.35f&&ob_zac(n,"sight_weapon_")&&!ob_ma2(n,"zoom"))return;if(!hd_zap()){tt_hob(e,a);return;}int v=*(int*)(e+0x1b8);hd_log(n,v);
   if(seq(n,"weapon_icons")){hd_zachyt(HD_ZBR);hd_n.zbr=v;}else if(seq(n,"journal_has_unread_pages"))hd_zachyt(HD_DEN);else if(ob_zac(n,"sight_weapon_")&&!ob_ma2(n,"zoom"))hd_zachyt(HD_ZAM);
   else if(seq(n,"hero_icons")||seq(n,"__icon_health")||seq(n,"__armor_icon")||seq(n,"__ammo")||seq(n,"__ammo_icons"))hd_zachyt(0);else tt_hob(e,a);}
-static int hd_ma(int k){for(int i=0;i<(int)(sizeof(hf_)/sizeof(*hf_));i++)if(hf_[i].k==k)return 1;return 0;}
+static int hd_ma(int k){for(int i=0;i<(int)(sizeof(hf_)/sizeof(*hf_));i++)if(hf_[i].k==k)return 1;return jp_ma(k);}
 /* "Hra byla ulozena" apod.; kdyz nase pismo nejaky znak nema (rustina), necha se puvodni */
 
 /* text prvku: siroke znaky, ale s hodnotami kodovani 1250 */

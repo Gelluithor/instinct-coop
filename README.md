@@ -21,6 +21,8 @@ The original game on the left, the *Better graphics* and *Modern HUD* mods on th
 ![Laboratory before and after](docs/compare-lab.jpg)
 ![Storage before and after](docs/compare-storage.jpg)
 
+**Japanese / 日本語:** pick 日本語 in the launcher and the whole game is in Japanese: menu, subtitles, comics and missions. The voices stay as they are in your copy. It is an unofficial fan translation, corrections are welcome in the issues ([`launcher/assets/ja.txt`](launcher/assets/ja.txt)).
+
 The sharper menu works with the English and Czech versions of the game, other languages keep the original menu:
 
 ![Menu before and after](docs/compare-menu.jpg)
@@ -43,7 +45,7 @@ Everyone needs the same version of the launcher. No account, no port forwarding.
 - **Windows:** the program is not signed, so SmartScreen may warn you: *More info → Run anyway*. Confirm the prompts for DirectPlay and OpenAL.
 - **Linux:** you need Proton 11.0 (Steam → Library → Tools), `curl` and `cabextract`.
 
-Full guide: [README.txt](README.txt) (English), [NAVOD.txt](NAVOD.txt) (Czech). Something does not work? Open an issue and attach `coop.log` from the `Instinct Coop` folder.
+Full guide: [README.txt](README.txt) (English), [NAVOD.txt](NAVOD.txt) (Czech), [README.ja.txt](README.ja.txt) (日本語). Something does not work? Open an issue and attach `coop.log` from the `Instinct Coop` folder.
 
 ![Launcher](docs/launcher.png)
 
@@ -74,7 +76,7 @@ The original installation is never modified.
 - `launcher/` – the launcher in Rust: preparing the game, peer-to-peer tunnel (iroh), settings
 - `src/*.c` – the mod, loaded as a replacement of `ogg.dll` that forwards to the original
 - `src/lua/instinct/` – our game scripts
-- `src/gen*.py` – generators of fonts, menu lettering, subtitle timing and patches
+- `src/gen*.py` – generators of fonts, menu lettering (the Japanese one needs `MPLUSRounded1c-Bold.ttf` in `toolchain/pisma/`), subtitle timing and patches
 - `tst/` – a selection of the tests; they run in an invisible gamescope
 
 Code comments and some file names are in Czech.
@@ -94,4 +96,4 @@ Our code is licensed under the [GNU General Public License v3.0](LICENSE): you m
 ## Credits
 
 Instinct and all its content belong to their owners. This is a fan project with no connection to them. The screenshots show the game and are not covered by our license.
-Third-party parts: [stb_image](https://github.com/nothings/stb) (public domain), glyphs of the Oswald and Cantarell fonts ([SIL OFL](launcher/assets/OFL.txt)) and DejaVu. FFmpeg, Mesa, OpenAL and winetricks are downloaded from their own sites when needed.
+Third-party parts: [stb_image](https://github.com/nothings/stb) (public domain), glyphs of the Oswald and Cantarell fonts ([SIL OFL](launcher/assets/OFL.txt)), a subset of M PLUS 1p and lettering in M PLUS Rounded 1c ([SIL OFL](launcher/assets/OFL-MPLUS.txt)) and DejaVu. FFmpeg, Mesa, OpenAL and winetricks are downloaded from their own sites when needed.

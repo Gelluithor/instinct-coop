@@ -5,7 +5,7 @@ use iroh::{endpoint::{presets, Connection}, Endpoint, EndpointId, SecretKey};
 use std::{net::{Ipv4Addr, SocketAddr}, sync::{atomic::{AtomicU64, Ordering}, Arc, Mutex}, time::Duration};
 use tokio::{io::{AsyncReadExt, AsyncWriteExt}, net::{TcpListener, TcpStream, UdpSocket}};
 
-const ALPN: &[u8] = b"instinct-coop/13";
+const ALPN: &[u8] = b"instinct-coop/14";
 pub const MAX_PLAYERS: usize = 4;
 
 /// Adresa sitove karty tohoto pocitace. DirectPlay na 127.0.0.1 neposloucha a sam si ji prepise na tuhle.
@@ -19,7 +19,7 @@ fn is_own(ip: std::net::IpAddr) -> bool { std::net::UdpSocket::bind((ip, 0)).is_
 pub async fn endpoint(key: SecretKey) -> Result<Endpoint> {
     let mut b = Endpoint::builder(presets::N0).secret_key(key).alpns(vec![ALPN.to_vec()]);
     if std::env::var_os("INSTINCT_RELAY").is_some() { b = b.clear_ip_transports(); } // zkouska: jen pres preposilaci server
-    b.bind().await.map_err(|e| anyhow!("{}", t!("network: {e}", "síť: {e}")))
+    b.bind().await.map_err(|e| anyhow!("{}", t!("network: {e}", "síť: {e}", "ネットワーク：{e}")))
 }
 
 /// Zkusebni zhorseni site: INSTINCT_LAG = zpozdeni jednim smerem v ms, INSTINCT_LOSS = ztrata v promile.
@@ -107,7 +107,7 @@ async fn stats(conn: Connection, sh: Shared, id: usize, bytes: Arc<AtomicU64>) {
     let mut last = None;
     loop {
         let (direct, rtt) = describe(&conn);
-        if rtt > 0 && last != Some(direct) { last = Some(direct); sh.log(if direct { t!("Direct connection, ping {rtt} ms", "Přímé spojení, odezva {rtt} ms") } else { t!("Connected through a relay server, ping {rtt} ms", "Spojení přes přeposílací server, odezva {rtt} ms") }); }
+        if rtt > 0 && last != Some(direct) { last = Some(direct); sh.log(if direct { t!("Direct connection, ping {rtt} ms", "Přímé spojení, odezva {rtt} ms", "直接接続、応答 {rtt} ms") } else { t!("Connected through a relay server, ping {rtt} ms", "Spojení přes přeposílací server, odezva {rtt} ms", "中継サーバー経由で接続、応答 {rtt} ms") }); }
         sh.with(|s| if let Some(p) = s.peers.iter_mut().find(|p| p.id == id) { p.direct = direct; p.rtt = rtt; p.bytes = bytes.load(Ordering::Relaxed); });
         tokio::time::sleep(Duration::from_secs(1)).await;
     }
@@ -132,7 +132,7 @@ pub async fn host(ep: Endpoint, sh: Shared, game_port: u16, pool: Pool) -> Resul
                 // kontrola a zapis najednou, jinak by se pri soucasnem pripojeni vesel i paty hrac
                 let full = sh.with(|s| { let f = s.peers.len() + 1 >= MAX_PLAYERS; if !f { s.peers.push(Peer { id, name: name.clone(), direct: false, rtt: 0, bytes: 0 }); } f });
                 if full { tx.write_all(b"F").await?; tx.finish()?; conn.closed().await; return Ok(()) }
-                sh.log(t!("{name} joined", "Připojil se {name}"));
+                sh.log(t!("{name} joined", "Připojil se {name}", "{name} が参加しました"));
                 while !sh.with(|s| s.ready) { tx.write_all(b"W").await?; tokio::time::sleep(Duration::from_millis(500)).await; }
                 tx.write_all(b"R").await?;
                 let ip = local_ip();
@@ -141,8 +141,8 @@ pub async fn host(ep: Endpoint, sh: Shared, game_port: u16, pool: Pool) -> Resul
                 tokio::select! { _ = stats(conn.clone(), sh.clone(), id, bytes.clone()) => {}, _ = pump(conn.clone(), sock, Some((ip, game_port).into()), bytes.clone()) => {}, _ = fast_host(conn.clone(), pool, bytes) => {} }
                 Ok(())
             }.await;
-            if let Err(e) = r { sh.log(t!("Connection closed: {e}", "Spojení skončilo: {e}")); }
-            sh.with(|s| if let Some(i) = s.peers.iter().position(|p| p.id == id) { let p = s.peers.remove(i); s.log.push(format!("Odpojil se {}", p.name)); });
+            if let Err(e) = r { sh.log(t!("Connection closed: {e}", "Spojení skončilo: {e}", "接続が終了しました：{e}")); }
+            sh.with(|s| if let Some(i) = s.peers.iter().position(|p| p.id == id) { let p = s.peers.remove(i); { let n = &p.name; s.log.push(t!("{n} left", "Odpojil se {n}", "{n} が退出しました")) }; });
         });
     }
     Ok(())
@@ -150,27 +150,27 @@ pub async fn host(ep: Endpoint, sh: Shared, game_port: u16, pool: Pool) -> Resul
 
 /// Hrac: pripoji se k hostiteli, pocka na spusteni levelu, zavola `start` a prenasi data.
 pub async fn join(ep: Endpoint, sh: Shared, code: &str, name: &str, port: u16, fast: TcpListener, start: impl FnOnce(Ipv4Addr) -> Result<()>) -> Result<()> {
-    let id: EndpointId = code.trim().parse().map_err(|_| anyhow!("{}", t!("The code is not valid. Copy the whole code from the host.", "Kód není platný. Zkopíruj ho od hostitele celý.")))?;
-    sh.log(t!("Looking for the host…", "Hledám hostitele…"));
+    let id: EndpointId = code.trim().parse().map_err(|_| anyhow!("{}", t!("The code is not valid. Copy the whole code from the host.", "Kód není platný. Zkopíruj ho od hostitele celý.", "コードが正しくありません。ホストのコードを全部コピーしてください。")))?;
+    sh.log(t!("Looking for the host…", "Hledám hostitele…", "ホストを探しています…"));
     let conn = tokio::time::timeout(Duration::from_secs(40), ep.connect(id, ALPN)).await
-        .map_err(|_| anyhow!("{}", t!("The host does not answer. Are they hosting right now?", "Hostitel neodpovídá. Má spuštěné hostování?")))?.map_err(|e| anyhow!("{}", t!("Cannot connect to the host. Does one of you have an older version of the launcher? ({e})", "Nejde se připojit k hostiteli. Nemá někdo z vás starší verzi launcheru? ({e})")))?;
+        .map_err(|_| anyhow!("{}", t!("The host does not answer. Are they hosting right now?", "Hostitel neodpovídá. Má spuštěné hostování?", "ホストが応答しません。相手は今ホスト中ですか？")))?.map_err(|e| anyhow!("{}", t!("Cannot connect to the host. Does one of you have an older version of the launcher? ({e})", "Nejde se připojit k hostiteli. Nemá někdo z vás starší verzi launcheru? ({e})", "ホストに接続できません。どちらかのランチャーが古いバージョンではありませんか？（{e}）")))?;
     let (mut tx, mut rx) = conn.open_bi().await?;
     let nm: Vec<u8> = name.chars().take(24).collect::<String>().into_bytes();
     tx.write_all(&[nm.len() as u8]).await?; tx.write_all(&nm).await?;
-    sh.log(t!("Connected. Waiting for the host to start the game…", "Spojeno. Čekám, až hostitel spustí hru…"));
+    sh.log(t!("Connected. Waiting for the host to start the game…", "Spojeno. Čekám, až hostitel spustí hru…", "接続しました。ホストがゲームを始めるのを待っています…"));
     let mut b = [0u8; 1];
     loop {
-        rx.read_exact(&mut b).await.map_err(|_| anyhow!("{}", t!("The host closed the connection.", "Hostitel ukončil spojení.")))?;
-        match b[0] { b'R' => break, b'F' => { conn.close(0u32.into(), b""); return Err(anyhow!("{}", t!("The game is full ({MAX_PLAYERS} players at most).", "Hra je plná (nejvýš {MAX_PLAYERS} hráči)."))) } _ => {} }
+        rx.read_exact(&mut b).await.map_err(|_| anyhow!("{}", t!("The host closed the connection.", "Hostitel ukončil spojení.", "ホストが接続を終了しました。")))?;
+        match b[0] { b'R' => break, b'F' => { conn.close(0u32.into(), b""); return Err(anyhow!("{}", t!("The game is full ({MAX_PLAYERS} players at most).", "Hra je plná (nejvýš {MAX_PLAYERS} hráči).", "満員です（最大{MAX_PLAYERS}人）。"))) } _ => {} }
     }
     let ip = local_ip();
-    let sock = Arc::new(UdpSocket::bind((ip, port)).await.map_err(|e| anyhow!("{}", t!("Port {port} is in use. Is the game already running? ({e})", "Port {port} je obsazený, neběží už hra? ({e})")))?);
+    let sock = Arc::new(UdpSocket::bind((ip, port)).await.map_err(|e| anyhow!("{}", t!("Port {port} is in use. Is the game already running? ({e})", "Port {port} je obsazený, neběží už hra? ({e})", "ポート{port}は使用中です。ゲームがすでに起動していませんか？（{e}）")))?);
     start(ip)?;
     sh.with(|s| s.peers.push(Peer { id: 0, name: "hostitel".into(), direct: false, rtt: 0, bytes: 0 }));
     let bytes = Arc::new(AtomicU64::new(0));
     tokio::select! { _ = stats(conn.clone(), sh.clone(), 0, bytes.clone()) => {}, _ = pump(conn.clone(), sock, None, bytes.clone()) => {}, _ = fast_join(conn.clone(), fast, bytes) => {} }
     sh.with(|s| s.peers.clear());
-    Err(anyhow!("{}", t!("The connection to the host has ended.", "Spojení s hostitelem skončilo.")))
+    Err(anyhow!("{}", t!("The connection to the host has ended.", "Spojení s hostitelem skončilo.", "ホストとの接続が終了しました。")))
 }
 
 #[cfg(test)]

@@ -1,6 +1,7 @@
 INSTINCT CO-OP - the campaign for up to 4 players over the internet
 ===================================================================
-(Česky: NAVOD.txt. The language is switched at the top right of the launcher.)
+(Česky: NAVOD.txt, 日本語: README.ja.txt. The language is switched at the top right of the launcher.
+Japanese also translates the game itself: menu, subtitles, comics and missions.)
 
 Every player needs:
   - the game Instinct installed from Steam (started at least once),
@@ -61,5 +62,5 @@ If something does not work, look into coop.log in the "Instinct Coop" folder.
 
 License: GNU GPL v3 (LICENSE.txt). Source code: https://github.com/Gelluithor/instinct-coop
 This is an unofficial fan project. Instinct and all its content belong to their owners.
-Components: iroh, tokio, egui, stb_image, Oswald and Cantarell fonts (SIL OFL), DejaVu.
+Components: iroh, tokio, egui, stb_image, Oswald, Cantarell and M PLUS fonts (SIL OFL), DejaVu.
 Downloaded only when needed: FFmpeg, Mesa, OpenAL, winetricks.

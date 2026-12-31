@@ -31,7 +31,7 @@ local DRUHY = {
 local MODELY = { item_medikit = "item_medkit", item_armor_light = "Item_armor", ammo_ak47 = "Ammo_ak47", ammo_hk = "Ammo_HK", ammo_m16 = "Ammo_m16", ammo_shotgun = "Ammo_shotgun", ammo_beretta = "Ammo_beretta", ammo_vintorez = "Ammo_762", weapon_grenade = "grenade",
 	weapon_shotgun = "Weapon_Shotgun", weapon_hk = "Weapon_M16", weapon_ak47 = "Weapon_AK", weapon_m16 = "Weapon_M16", weapon_vintorez = "Weapon_Vintorez" }
 -- nove zbrane: po ktere vlne, jmeno na obrazovku
-local ZBRANE = { [1] = { "weapon_shotgun", "{SHOTGUN|BROKOVNICE}" }, [3] = { "weapon_hk", "HK G36" }, [5] = { "weapon_ak47", "AK-47" }, [7] = { "weapon_m16", "M4A1" }, [9] = { "weapon_vintorez", "VINTOREZ" } }
+local ZBRANE = { [1] = { "weapon_shotgun", "{SHOTGUN|BROKOVNICE|ショットガン}" }, [3] = { "weapon_hk", "HK G36" }, [5] = { "weapon_ak47", "AK-47" }, [7] = { "weapon_m16", "M4A1" }, [9] = { "weapon_vintorez", "VINTOREZ" } }
 local NABOJE = { { 1, "ammo_beretta" }, { 1, "ammo_shotgun" }, { 3, "ammo_hk" }, { 5, "ammo_ak47" }, { 7, "ammo_m16" }, { 9, "ammo_vintorez" } }
 local PAUZA, PRVNI = 22000, 12000
 
@@ -136,7 +136,7 @@ local function zacni(self, m)
 		S.vlna = self.io.m_coop_vlna - 1; S.skore = self.io.m_coop_skore or 0
 		for i, e in pairs(engine.get_entities_by_name("$ai_controlled_actors") or {}) do if e.is_dead and e ~= self and not mrtvy(e) then engine.destroy_entity(e) end end
 	else zasoby(m, 0, table.getn(coop_players())) end
-	vypis(0, 60, "{SURVIVAL|PŘEŽITÍ}\n{Grab supplies, the first wave is coming|Seber zásoby, první vlna je za chvíli}")
+	vypis(0, 60, "{SURVIVAL|PŘEŽITÍ|サバイバル}\n{Grab supplies, the first wave is coming|Seber zásoby, první vlna je za chvíli|物資を集めろ。まもなく最初の波が来る}")
 	coop_log("preziti: start, vlna " .. S.vlna)
 end
 
@@ -156,7 +156,7 @@ local function krok(self)
 	if table.getn(stoji) == 0 then return end
 	if S.faze == "pauza" then
 		local zb = math.ceil((S.do_ - now) / 1000)
-		if zb ~= S.zb then S.zb = zb; if zb > 0 then vypis(1, 15, "{NEXT WAVE IN|DALŠÍ VLNA ZA} " .. zb .. "     {SCORE|SKÓRE} " .. S.skore) end end
+		if zb ~= S.zb then S.zb = zb; if zb > 0 then vypis(1, 15, "{NEXT WAVE IN|DALŠÍ VLNA ZA|次の波まで} " .. zb .. "     {SCORE|SKÓRE|スコア} " .. S.skore) end end
 		if now >= S.do_ then
 			S.vlna = S.vlna + 1; S.faze = "boj"
 			for i, p in ipairs(ps) do p.io.m_coop_vlna = S.vlna; p.io.m_coop_skore = S.skore end
@@ -164,7 +164,7 @@ local function krok(self)
 			S.fronta = math.floor((4 + 2 * S.vlna) * (0.65 + 0.35 * n) * (coop_stupen and ({ 1, 1.15, 1.35 })[coop_stupen()] or 1))
 			S.max = math.min(5 + math.floor(S.vlna / 2) + n, 11)
 			S.pristi = now + 1200; S.ukaz = nil
-			vypis(0, 35, "{WAVE|VLNA} " .. S.vlna .. (S.boss and "\n{This one is not just anybody|Tohle nebude jen tak někdo}" or ""))
+			vypis(0, 35, "{WAVE|VLNA|ウェーブ} " .. S.vlna .. (S.boss and "\n{This one is not just anybody|Tohle nebude jen tak někdo|今度の相手は手強いぞ}" or ""))
 			coop_log("preziti: vlna " .. S.vlna .. " nepratel " .. S.fronta)
 			if S.boss then coop_try("boss", pridej, m, stoji, true) end
 		end
@@ -212,13 +212,13 @@ local function krok(self)
 		local r = rekord()
 		S.faze = "pauza"; S.do_ = now + PAUZA; S.zb = nil
 		local nova = zasoby(m, S.vlna, n)
-		vypis(0, 45, "{WAVE|VLNA} " .. S.vlna .. " {SURVIVED|PŘEŽITA}\n" .. (nova and ("{New weapon|Nová zbraň}: " .. nova) or "{Supplies are at the markers|Zásoby jsou na značkách}"))
-		if coop_c_stattab then coop_c_stattab(engine.get_level_name(), 0, "{SURVIVAL|PŘEŽITÍ}") end
+		vypis(0, 45, "{WAVE|VLNA|ウェーブ} " .. S.vlna .. " {SURVIVED|PŘEŽITA|突破}\n" .. (nova and ("{New weapon|Nová zbraň|新しい武器}: " .. nova) or "{Supplies are at the markers|Zásoby jsou na značkách|物資はマーカーの場所にある}"))
+		if coop_c_stattab then coop_c_stattab(engine.get_level_name(), 0, "{SURVIVAL|PŘEŽITÍ|サバイバル}") end
 		for i, p in ipairs(ps) do p.io.m_coop_skore = S.skore end
 		coop_log("preziti: vlna " .. S.vlna .. " hotova, skore " .. S.skore)
 		return
 	end
-	local u = "{WAVE|VLNA} " .. S.vlna .. "     {LEFT|ZBÝVÁ} " .. zb .. "     {SCORE|SKÓRE} " .. S.skore
+	local u = "{WAVE|VLNA|ウェーブ} " .. S.vlna .. "     {LEFT|ZBÝVÁ|残り} " .. zb .. "     {SCORE|SKÓRE|スコア} " .. S.skore
 	if u ~= S.ukaz or now > (S.ukaz_t or 0) then S.ukaz = u; S.ukaz_t = now + 3000; vypis(1, 60, u) end
 end
 
@@ -245,8 +245,8 @@ for i, c in ipairs({ "sv_actor_player", "sv_actor_player_male1", "sv_actor_playe
 				coop_try("preziti konec", function()
 					local r = rekord()
 					ticho()
-					vypis(0, 120, "{GAME OVER|KONEC}\n{Wave|Vlna} " .. S.vlna .. "   {Score|Skóre} " .. S.skore .. "   {Best|Rekord} " .. r)
-					if coop_c_stattab then coop_c_stattab(engine.get_level_name(), 160, "{SURVIVAL|PŘEŽITÍ}") end
+					vypis(0, 120, "{GAME OVER|KONEC|ゲームオーバー}\n{Wave|Vlna|ウェーブ} " .. S.vlna .. "   {Score|Skóre|スコア} " .. S.skore .. "   {Best|Rekord|最高記録} " .. r)
+					if coop_c_stattab then coop_c_stattab(engine.get_level_name(), 160, "{SURVIVAL|PŘEŽITÍ|サバイバル}") end
 					coop_log("preziti: konec, vlna " .. S.vlna .. " skore " .. S.skore .. " rekord " .. r)
 				end)
 			end
