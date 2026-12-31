@@ -38,7 +38,7 @@ Nastavení (platí jen u tebe)
   Citlivost při míření .. zvlášť pro míření přes mířidla.
   Přímý pohyb myši ...... hra nepoužije zrychlení ukazatele ze systému.
   Titulky ............... rozhovory během hry, tři velikosti nebo vypnuté.
-  Dabing a rozlišení .... český nebo ruský dabing, rozlišení obrazu.
+  Dabing a rozlišení .... dabing podle jazyka hry nebo ruský, rozlišení obrazu.
 Klávesy: klikni na akci a zmáčkni novou klávesu. Když ji už používá hra, launcher to napíše.
 Obtížnost (lehká, normální, těžká) vybírá hostitel vedle kapitoly a platí pro všechny.
 

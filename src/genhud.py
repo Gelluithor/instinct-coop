@@ -14,7 +14,7 @@ def pismo(f,v,znaky,z):
         im=Image.new('L',(w,h));ImageDraw.Draw(im).text((1-b[0],1-b[1]),c,font=F,fill=255,anchor='ls');vloz(z+ord(c),im,b[0]-1,b[1]-1,F.getlength(c))
     return H
 h1=pismo('SemiBold',72,'0123456789/-',0x1000)
-h2=pismo('Medium',34,' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/.:ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽabcdefghijklmnopqrstuvwxyzáčďéěíňóřšťúůýž,()…!?+%"',0)
+h2=pismo('Medium',34,' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/.:ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽabcdefghijklmnopqrstuvwxyzáčďéěíňóřšťúůýž,()…!?+%"\'«»;&ąćęłńśźżĄĆĘŁŃŚŹŻ',0)
 def ikona(k,fn,n=48):
     im=Image.new('L',(n*8,n*8));fn(ImageDraw.Draw(im),n*8);vloz(k,im.resize((n,n),Image.LANCZOS),0,0,n)
 def kriz(d,n): a=n*.36;b=n*.64;m=n*.06;r=n*.04;d.rounded_rectangle((a,m,b,n-m),r,fill=255);d.rounded_rectangle((m,a,n-m,b),r,fill=255)

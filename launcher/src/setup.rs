@@ -25,6 +25,7 @@ const LUA: &[(&str, &[u8])] = &[
 const MADE: &str = "1";
 /// Zaostrene menu a pismo; jen kdyz ma hra cesky obrazek menu, protoze texty tlacitek jsou soucasti obrazku.
 const MENU_CZ: &str = "94c5e5741c982960aa6ce7b12e78ff77f1c28a6a5328873977b1c0b943268faa";
+const MENU_EN: &str = "51e41780121f34e42399428fd585ba20b73fc1b4721fa3a9eea4915a0e6e6822";
 const MENU_TEX: &str = "ui/ui_01.dds";
 const FONTS: &[(&str, &[u8])] = &[
     ("font/pmuzok.dds", include_bytes!("../assets/pmuzok.dds.gz")), ("font/arial.dds", include_bytes!("../assets/pmuzok.dds.gz")), ("font/pmuzok_big.dds", include_bytes!("../assets/pmuzok_big.dds.gz")),
@@ -237,23 +238,32 @@ pub fn resolution() -> Option<(u32, u32)> {
     let s = std::env::var("INSTINCT_RES").ok().or_else(|| fs::read_to_string(data_dir().join("rozliseni.txt")).ok())?;
     let (w, h) = s.trim().split_once('x')?; Some((w.parse().ok()?, h.parse().ok()?)).filter(|r: &(u32, u32)| r.0 >= 640 && r.1 >= 480)
 }
+/// Anglicka verze hry (Steam ma pro kazdy jazyk jiny balicek); podle ni se vybira casovani titulku.
+fn english(game: &Path) -> bool { fs::read(game.join("gameres/localization/scripts/instinct/ui_strings.lang")).is_ok_and(|b| b.windows(10).any(|w| w == b"\"NEW GAME\"")) }
+/// Zaostrene menu mame jen pro ceskou (false) a anglickou (true) verzi hry.
+fn menu_lang(game: &Path) -> Option<bool> {
+    if !mods().iter().zip(MODS).any(|(on, m)| *on && m.0 == "hud") { return None }
+    match sha(&game.join("gameres/localization/textures").join(MENU_TEX)).ok()?.as_str() { MENU_CZ => Some(false), MENU_EN => Some(true), _ => None }
+}
 /// Rusky dabing je v loc_sounds.pak, cesky ve volnych souborech vedle; hra dava prednost baliku.
 pub fn russian() -> bool { std::env::var("INSTINCT_DABING").ok().or_else(|| fs::read_to_string(data_dir().join("dabing.txt")).ok()).is_some_and(|s| s.trim() == "rusky") }
 /// Tri casy v uvodnich titulcich nesedi s vybuchem ve 4:23. Meni se jen presne tyhle hodnoty, v ruske verzi se nenajdou.
 fn times(game: &Path, dir: &Path) -> Result<()> {
     let f = "gameres/localization/scripts/instinct/ui_strings.lang"; let Ok(mut b) = fs::read(game.join(f)) else { return Ok(()) };
     if mods().iter().zip(MODS).any(|(on, m)| *on && m.0 == "dodelana") { fix_times(&mut b); }
+    // anglicka verze ma u jednoho tlacitka "OK" azbukou, nase pismo ji nema
+    if menu_lang(game) == Some(true) { if let Some(i) = b.windows(4).position(|w| w == b"\"\xce\xca\"") { b[i + 1..i + 3].copy_from_slice(b"OK"); } }
     b.extend_from_slice(if cs() { b"\r\nSTR_MAP_NAME_PREZITI_GEN\t\t\"P\xf8e\x9eit\xed\"\r\n" } else { b"\r\nSTR_MAP_NAME_PREZITI_GEN\t\t\"Survival\"\r\n" }); // cp1250
     replace(&dir.join(f), &b)
 }
 /// Pri vypnutem HUDu (nebo jine jazykove verzi) se vrati puvodni soubory. Obrazek menu se vyrobi z textury hry a schova pro priste.
 fn menu(game: &Path, dir: &Path, sh: &Shared) -> Result<()> {
     let tex = Path::new("gameres/localization/textures"); let lua = "gameres/scripts/instinct/ui/ui_material_presets.lua"; let pak = game.join(tex).join("loc_textures.pak");
-    let mut on = mods().iter().zip(MODS).any(|(on, m)| *on && m.0 == "hud") && sha(&game.join(tex).join(MENU_TEX)).is_ok_and(|h| h == MENU_CZ);
-    let store = data_dir().join(format!("menu-{MADE}.dds"));
+    let lang = menu_lang(game); let (mut on, en) = (lang.is_some(), lang == Some(true));
+    let store = data_dir().join(format!("menu-{MADE}{}.dds", if en { "-en" } else { "" }));
     if on && !store.is_file() {
         sh.with(|s| s.busy = t!("Sharpening the menu from your copy of the game…", "Zaostřuji menu z tvojí kopie hry…"));
-        match crate::menu::make(&pak) { Ok(d) => replace(&store, &d)?, Err(e) => { on = false; sh.log(t!("The menu stays original: {e:#}", "Menu zůstává původní: {e:#}")); } }
+        match crate::menu::make(&pak, en) { Ok(d) => replace(&store, &d)?, Err(e) => { on = false; sh.log(t!("The menu stays original: {e:#}", "Menu zůstává původní: {e:#}")); } }
     }
     let part = |f: &str, d: Vec<u8>| replace(&dir.join(tex).join(f), &d);
     if on {
@@ -276,10 +286,10 @@ fn made(game: &Path, dir: &Path, sh: &Shared) -> Result<()> {
     for (f, d) in LUA { replace(&dir.join(ins).join(f).with_extension("lua"), d)?; }
     let mut id = format!("{MADE}\n"); let mut l: Vec<PathBuf> = fs::read_dir(game.join("gameres/maps"))?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("pak"))).collect(); l.push(game.join(ins).join("scripts_instinct.pak")); l.sort();
     for p in l { let m = fs::metadata(&p)?; id += &format!("{} {} {}\n", p.file_name().unwrap_or_default().to_string_lossy(), m.len(), m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |t| t.as_secs())); }
-    let mark = dir.join("coop_data.txt"); let files = [format!("{ins}/coop_cile.lua"), format!("{ins}/coop_titulky.lua"), "gameres/coop_cesty.bin".into(), "gameres/coop_lampy.bin".into()];
+    let en = english(game); if en { id += "en\n"; } let mark = dir.join("coop_data.txt"); let files = [format!("{ins}/coop_cile.lua"), format!("{ins}/coop_titulky.lua"), "gameres/coop_cesty.bin".into(), "gameres/coop_lampy.bin".into()];
     if fs::read_to_string(&mark).is_ok_and(|s| s == id) && files.iter().all(|f| dir.join(f).is_file()) { return Ok(()) }
     sh.with(|s| s.busy = t!("Reading maps from your copy of the game…", "Čtu mapy z tvojí kopie hry…"));
-    let m = data::make(&game.join("gameres")); let mut all = true;
+    let m = data::make(&game.join("gameres"), en); let mut all = true;
     let mut bad = |what: String, e: anyhow::Error| { all = false; sh.log(t!("{what} will not work: {e:#}", "{what} nebude fungovat: {e:#}")); };
     let (net, goals) = m.paths.unwrap_or_else(|e| { bad(t!("The way to the goal", "Cesta k cíli"), e); (vec![], data::NO_PATHS.to_vec()) });
     let lamps = m.lamps.unwrap_or_else(|e| { bad(t!("Lamp light on smoke", "Světlo lamp v kouři"), e); vec![] });
@@ -300,7 +310,7 @@ fn dubbing(dir: &Path, sh: &Shared) -> Result<()> {
     let s = dir.join("gameres/localization/sounds"); let pak = s.join("loc_sounds.pak");
     if russian() || !pak.exists() { return Ok(()) }
     let n = ["dialogs", "comicses"].iter().filter_map(|d| fs::read_dir(s.join(d)).ok()).map(|r| r.count()).sum::<usize>();
-    if n < 84 { sh.log(t!("This installation has no Czech dubbing, keeping the original.", "Český dabing v téhle instalaci hry není, zůstává původní.")); return Ok(()) }
+    if n < 84 { sh.log(t!("This installation has no dubbing in your language, keeping the original.", "Dabing v jazyce hry v téhle instalaci není, zůstává původní.")); return Ok(()) }
     fs::remove_file(pak)?; Ok(()) // jen v co-op slozce; pro rusky dabing se pri dalsi priprave zase vrati
 }
 /// Ovladac AMD pro Windows (atioglxx.dll) na teto hre pada; Mesa kresli pres Vulkan a obejde ho. Lezi jen v co-op slozce.

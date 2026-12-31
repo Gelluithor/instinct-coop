@@ -187,8 +187,9 @@ fn find(d: &[u8], k: &[u8]) -> Option<usize> { let mut o = 0; while let Some(i) 
 
 // ---- titulky ----
 /// Nase casy (assets/titulky.txt) + poradi mluvcich a klice textu ze skriptu hry.
-fn subtitles(pak: &Path) -> Result<Vec<u8>> {
+fn subtitles(pak: &Path, en: bool) -> Result<Vec<u8>> {
     let f: Vec<String> = from_pak(pak, &["ui_dialogs.lua".into(), "coroutines_definitions.lua".into()])?.iter().map(|d| String::from_utf8_lossy(d).replace('\r', "")).collect();
+    let times = if en { include_str!("../assets/titulky_en.txt") } else { include_str!("../assets/titulky.txt") };
     let mut dia: HashMap<&str, Vec<(&str, &str)>> = HashMap::new(); let (mut now, mut who) = ("", "");
     for l in f[0].lines().map(str::trim) {
         if let Some(n) = l.split('=').next().map(str::trim).filter(|n| n.starts_with("dialog_") && l.contains('=')) { now = n; who = ""; }
@@ -197,7 +198,7 @@ fn subtitles(pak: &Path) -> Result<Vec<u8>> {
     let mut o = String::from("-- made by the launcher from the player's own scripts: recording -> { speaker, text, start ms, length ms }\r\nCOOP_TITULKY = {\r\n"); let mut n = 0;
     for l in f[1].lines().filter(|l| l.starts_with("COROUTINE_DIALOG(")) {
         let q: Vec<&str> = l.split('"').collect(); if q.len() < 4 { continue }
-        let Some(t) = include_str!("../assets/titulky.txt").lines().find_map(|x| x.split_once(' ').filter(|x| x.0 == q[1])) else { continue };
+        let Some(t) = times.lines().find_map(|x| x.split_once(' ').filter(|x| x.0 == q[1])) else { continue };
         let t: Vec<&str> = t.1.split(' ').collect(); let Some(d) = dia.get(q[3]).filter(|d| d.len() == t.len()) else { continue };
         o += &format!("\t[\"{}\"] = {{{}}},\r\n", q[1], d.iter().zip(t).map(|((w, s), t)| format!("{{\"{w}\", \"{s}\", {}}}", t.replace(':', ", "))).collect::<Vec<_>>().join(", ")); n += 1;
     }
@@ -206,9 +207,9 @@ fn subtitles(pak: &Path) -> Result<Vec<u8>> {
 
 pub struct Made { pub paths: Result<(Vec<u8>, Vec<u8>)>, pub lamps: Result<Vec<u8>>, pub subs: Result<Vec<u8>> }
 pub const NO_PATHS: &[u8] = b"COOP_CILE = {}\r\n"; pub const NO_SUBS: &[u8] = b"COOP_TITULKY = {}\r\n";
-pub fn make(gameres: &Path) -> Made {
+pub fn make(gameres: &Path, en: bool) -> Made {
     let m = || Maps::open(&gameres.join("maps"));
-    Made { paths: m().and_then(|mut m| paths(&mut m)), lamps: m().and_then(|mut m| lamps(&mut m)), subs: subtitles(&gameres.join("scripts/instinct/scripts_instinct.pak")) }
+    Made { paths: m().and_then(|mut m| paths(&mut m)), lamps: m().and_then(|mut m| lamps(&mut m)), subs: subtitles(&gameres.join("scripts/instinct/scripts_instinct.pak"), en) }
 }
 
 #[cfg(test)]
@@ -222,7 +223,7 @@ mod tests {
     /// INSTINCT_DIR = hra, INSTINCT_VZOR = slozka s vysledky prototypu v Pythonu
     #[test] fn stejne_jako_prototyp() {
         let (Some(g), Some(v)) = (std::env::var_os("INSTINCT_DIR"), std::env::var_os("INSTINCT_VZOR")) else { return };
-        let v = Path::new(&v); let m = make(&Path::new(&g).join("gameres")); let (b, l) = m.paths.unwrap(); std::fs::write(v.join("nase.lua"), &l).unwrap(); std::fs::write(v.join("nase.bin"), &b).unwrap(); std::fs::write(v.join("nase-t.lua"), m.subs.as_ref().unwrap()).unwrap();
+        let v = Path::new(&v); let m = make(&Path::new(&g).join("gameres"), false); let (b, l) = m.paths.unwrap(); std::fs::write(v.join("nase.lua"), &l).unwrap(); std::fs::write(v.join("nase.bin"), &b).unwrap(); std::fs::write(v.join("nase-t.lua"), m.subs.as_ref().unwrap()).unwrap();
         let skip = |d: Vec<u8>| { let i = d.iter().position(|c| *c == b'\n').unwrap(); d[i..].to_vec() }; let r = |n: &str| std::fs::read(v.join(n)).unwrap();
         assert!(b == r("coop_cesty.bin")); assert!(skip(l) == skip(r("coop_cile.lua"))); assert!(skip(m.subs.unwrap()) == skip(r("coop_titulky.lua"))); assert!(m.lamps.unwrap() == r("coop_lampy.bin"));
     }

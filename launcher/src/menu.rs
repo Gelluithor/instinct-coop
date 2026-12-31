@@ -146,9 +146,9 @@ fn dds(mut p: Vec<u8>, mut s: usize) -> Vec<u8> {
     }
 }
 /// Hotova textura ui_01.dds z baliku textur hry.
-pub fn make(pak: &Path) -> Result<Vec<u8>> { let t = crate::ruce::from_pak(pak, &["ui_01.tga".into()])?; Ok(dds(paint(&t[0], &layer()?)?, 2048)) }
-fn layer() -> Result<Vec<u8>> {
-    let mut l = vec![]; flate2::read::GzDecoder::new(&include_bytes!("../assets/menu_vrstva.bin.gz")[..]).read_to_end(&mut l)?;
+pub fn make(pak: &Path, en: bool) -> Result<Vec<u8>> { let t = crate::ruce::from_pak(pak, &["ui_01.tga".into()])?; Ok(dds(paint(&t[0], &layer(en)?)?, 2048)) }
+fn layer(en: bool) -> Result<Vec<u8>> {
+    let mut l = vec![]; flate2::read::GzDecoder::new(if en { &include_bytes!("../assets/menu_vrstva_en.bin.gz")[..] } else { &include_bytes!("../assets/menu_vrstva.bin.gz")[..] }).read_to_end(&mut l)?;
     for c in l.chunks_mut(2048 * 2048) { for i in 2048..c.len() { c[i] = c[i].wrapping_add(c[i - 2048]); } } Ok(l)
 }
 #[cfg(test)]
@@ -156,6 +156,6 @@ mod tests {
     /// INSTINCT_DIR = hra, INSTINCT_VZOR = slozka, kam se ulozi vysledek k prohlednuti
     #[test] fn menu() {
         let (Some(g), Some(v)) = (std::env::var_os("INSTINCT_DIR"), std::env::var_os("INSTINCT_VZOR")) else { return };
-        let t = std::time::Instant::now(); let d = super::make(&std::path::Path::new(&g).join("gameres/localization/textures/loc_textures.pak")).unwrap(); println!("menu {:?}", t.elapsed()); assert_eq!(d.len(), 5592560); std::fs::write(std::path::Path::new(&v).join("ui_01.dds"), d).unwrap();
+        let t = std::time::Instant::now(); let d = super::make(&std::path::Path::new(&g).join("gameres/localization/textures/loc_textures.pak"), false).unwrap(); println!("menu {:?}", t.elapsed()); assert_eq!(d.len(), 5592560); std::fs::write(std::path::Path::new(&v).join("ui_01.dds"), d).unwrap();
     }
 }

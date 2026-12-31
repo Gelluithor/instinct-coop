@@ -1,7 +1,8 @@
 # gentitulky.py: casovani titulku -> launcher/assets/titulky.txt (nahravka a zacatek:delka radku v ms podle ticha; texty si launcher bere ze hry hrace)
-import re,subprocess,os,glob
-T='/mnt/nvme0n1p1/instinct-coop/';P=T+'rozbor/pak/scripts_instinct/';S=T+'host/gameres/localization/sounds/'
-lang=open(T+'host/gameres/localization/scripts/instinct/ui_strings.lang','rb').read().decode('cp1250','replace')
+import re,subprocess,os,glob,sys
+EN=sys.argv[2:] and sys.argv[1]=='en' # python3 src/gentitulky.py en <slozka anglicke hry> -> titulky_en.txt
+T='/mnt/nvme0n1p1/instinct-coop/';P=T+'rozbor/pak/scripts_instinct/';H=(sys.argv[2].rstrip('/')+'/' if EN else T+'host/')+'gameres/localization/';S=H+'sounds/'
+lang=open(H+'scripts/instinct/ui_strings.lang','rb').read().decode('cp1250','replace')
 TX={m[1]:re.sub('<[^>]*>','',m[2]) for m in re.finditer(r'^(STR_DIALOG_\S*)\s+"([^"]*)"',lang,re.M)}
 ui=open(P+'ui/ui_dialogs.lua').read();D={}
 for m in re.finditer(r'\n\s*(dialog_\w+)\s*=\s*\{(.*?)\n\s*\},',ui,re.S):
@@ -47,4 +48,4 @@ for zv,di in re.findall(r'^COROUTINE_DIALOG\(\w+,\s*\w+,\s*"([^"]*)",\s*"([^"]*)
         else:B=exp
     od=[z0]+B;do=B+[dur]
     o.append(zv+' '+' '.join('%d:%d'%(x*1000,max(700,(y-x)*1000)) for x,y in zip(od,do)))
-open(T+'launcher/assets/titulky.txt','w').write('\n'.join(o)+'\n');print('nahravek',len(o),'bez textu/zvuku',bez)
+open(T+'launcher/assets/titulky'+'_en'*bool(EN)+'.txt','w').write('\n'.join(o)+'\n');print('nahravek',len(o),'bez textu/zvuku',bez)

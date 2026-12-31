@@ -17,7 +17,7 @@ The original game on the left, the *Better graphics* and *Modern HUD* mods on th
 ![Laboratory before and after](docs/compare-lab.jpg)
 ![Storage before and after](docs/compare-storage.jpg)
 
-The sharper menu works with the Czech version of the game for now, other languages keep the original menu:
+The sharper menu works with the English and Czech versions of the game, other languages keep the original menu:
 
 ![Menu before and after](docs/compare-menu.jpg)
 
@@ -49,7 +49,7 @@ Full guide: [README.txt](README.txt) (English), [NAVOD.txt](NAVOD.txt) (Czech). 
 
 </details>
 
-**Tested** on Linux with two players. Real Windows and 3–4 players have had less testing, so reports are welcome.
+**Tested** on Linux with two players, with the English and the Czech version of the game (also mixed in one session). The Russian and Polish versions are untested. Real Windows and 3–4 players have had less testing, so reports are welcome.
 
 ## How it works without shipping game files
 

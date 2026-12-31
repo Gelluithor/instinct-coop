@@ -1,8 +1,11 @@
 # napisy, logo a ovladaci prvky menu (vlastni kresba) a pisma -> launcher/assets/. Podklad (mapa, okna, pruhy) tu neni:
 # ten si launcher zaostri z textury ve hre hrace (launcher/src/menu.rs) a tuhle vrstvu na nej polozi.
 # Pismo polozek je tahove podle loga (v puvodni verzi hry ho menu melo, cesky preklad mel Arial).
-import os,re,gzip,subprocess,numpy as np
+import os,re,sys,gzip,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
+EN=sys.argv[1:]==['en'] # python3 src/genmenu.py [en]: nápisy pro anglickou verzi hry
+WD={'NOVÁ HRA':'NEW GAME','NAČÍST':'LOAD','NASTAVENÍ':'SETTINGS','AUTOŘI':'CREDITS','POKRAČOVAT':'CONTINUE','ULOŽIT':'SAVE','UKONČIT':'FINISH','KONEC':'EXIT','DÁLE':'NEXT','PŘESKOČIT':'SKIP','PŘEHRÁT':'REPLAY'}
+pre=lambda t,tl=0:t if not EN else 'FINISH' if tl and t=='POKRAČOVAT' else WD[t]
 O='src/build/menu/';os.makedirs(O,exist_ok=True);Q=4;R=np.random.default_rng(7)
 BI=(238,238,232);SE=(172,172,168);CV=(238,44,34);CE=(0,0,0)
 fa=lambda a:Image.fromarray(np.asarray(a,np.float32));ar=lambda i:np.asarray(i,np.float32)
@@ -35,7 +38,9 @@ F={'I':(.0,[[(0,.02),(0,1)]]),'N':(.62,[[(0,1),(0,0),(1,1),(1,.02)]]),'O':(.62,[
 'P':(.60,[[(0,1),(0,0),(.55,0)],'~',[(.55,0),(.9,.09),(1,.29),(.9,.49),(.55,.58)],[(.55,.58),(0,.58)]]),'C':(.62,['~',[(1,.22),(.82,.05),(.5,0),(.14,.12),(0,.36),(0,.64),(.14,.88),(.5,1),(.82,.95),(1,.78)]]),
 'S':(.60,['~',[(1,.2),(.82,.04),(.48,0),(.1,.08),(0,.26),(.14,.42),(.5,.5),(.88,.59),(1,.77),(.88,.94),(.48,1),(.14,.95),(0,.79)]]),'T':(.66,[[(0,0),(1,0)],[(.5,0),(.5,1)]]),
 'E':(.54,[[(1,0),(0,0),(0,1),(1,1)],[(0,.5),(.86,.5)]]),'U':(.62,['~',[(0,0),(0,.35),(0,.68),(.14,.9),(.5,1),(.86,.9),(1,.68),(1,.35),(1,.02)]]),'K':(.60,[[(0,0),(0,1)],[(1,0),(0,.6)],[(.34,.4),(1,1)]]),
-'Z':(.60,[[(0,0),(1,0),(0,1),(1,1)]]),'D':(.62,[[(0,0),(0,1),(.4,1)],'~',[(.4,1),(.82,.88),(1,.62),(1,.38),(.82,.12),(.4,0)],[(.4,0),(0,0)]]),'L':(.52,[[(0,0),(0,1),(1,1)]])}
+'Z':(.60,[[(0,0),(1,0),(0,1),(1,1)]]),'D':(.62,[[(0,0),(0,1),(.4,1)],'~',[(.4,1),(.82,.88),(1,.62),(1,.38),(.82,.12),(.4,0)],[(.4,0),(0,0)]]),'L':(.52,[[(0,0),(0,1),(1,1)]]),
+'W':(.92,[[(0,0),(.25,1),(.5,.22),(.75,1),(1,.02)]]),'G':(.64,['~',[(1,.2),(.82,.04),(.5,0),(.14,.12),(0,.36),(0,.64),(.14,.88),(.5,1),(.84,.93),(1,.76)],[(1,.76),(1,.53),(.6,.53)]]),
+'M':(.74,[[(0,1),(0,0),(.5,.62),(1,0),(1,1)]]),'F':(.54,[[(1,0),(0,0),(0,1)],[(0,.5),(.84,.5)]]),'X':(.62,[[(0,0),(1,1)],[(1,.02),(0,1)]]),'Y':(.64,[[(0,0),(.5,.5),(1,.02)],[(.5,.5),(.5,1)]])}
 DI=dict(zip('ÁČÉĚÍŇÓŘŠŤÚÝŽ',('A´','Cˇ','E´','Eˇ','I´','Nˇ','O´','Rˇ','Sˇ','Tˇ','U´','Y´','Zˇ')))
 def napis(s,x,y,h,c,a=1,stred=0,sil=.155,mez=.40,uz=1.0,opot=.0): # y = ucari
     W=sum((F[DI.get(k,k)[0]][0]*h*uz+mez*h) if k!=' ' else .45*h for k in s)-mez*h
@@ -87,7 +92,7 @@ def polozka(t,n,h,z):
         if k:tvar(x+8,y+7,3,30,lambda d,W,H:d.rectangle((0,0,W,H),fill=255),CV,.95 if k==2 else .8)
         if not k:napis(t,x+25,y+31.8,17.2,CE,.6,uz=.84,mez=.33)
         napis(t,x+24,y+31,17.2,(SE,BI,CV)[k],1,opot=.28,uz=.84,mez=.33)
-for t,a,b,c in(('NOVÁ HRA',(559,13),(559,57),(559,762)),('NAČÍST',(559,100),(559,144),(559,806)),('NASTAVENÍ',(559,188),(559,232),(559,850)),('AUTOŘI',(559,276),(559,320),(559,894)),('POKRAČOVAT',(559,542),(559,586),(287,850)),('ULOŽIT',(559,454),(559,498),(287,806)),('UKONČIT',(559,630),(559,674),(287,894)),('KONEC',(559,364),(559,408),(559,938))):polozka(t,a,b,c)
+for t,a,b,c in(('NOVÁ HRA',(559,13),(559,57),(559,762)),('NAČÍST',(559,100),(559,144),(559,806)),('NASTAVENÍ',(559,188),(559,232),(559,850)),('AUTOŘI',(559,276),(559,320),(559,894)),('POKRAČOVAT',(559,542),(559,586),(287,850)),('ULOŽIT',(559,454),(559,498),(287,806)),('UKONČIT',(559,630),(559,674),(287,894)),('KONEC',(559,364),(559,408),(559,938))):polozka(pre(t),a,b,c)
 def hruby(x,y,w,h,c,a=1,t=1.1,vypln=None,nep=.7): # rucne tazeny ramecek
     if vypln is not None:tvar(x,y,w,h,lambda d,W,H:d.rectangle((3,3,W-4,H-4),fill=255),CE,vypln)
     def f(d,W,H):
@@ -99,7 +104,7 @@ def hruby(x,y,w,h,c,a=1,t=1.1,vypln=None,nep=.7): # rucne tazeny ramecek
     tvar(x,y,w,h,f,c,a)
 for t,r in(('DÁLE',((896,0),(896,64),(896,128))),('PŘESKOČIT',((896,192),(896,256),(896,320))),('POKRAČOVAT',((896,384),(896,448),(896,512))),('PŘEHRÁT',((361,411),(296,954),(426,954)))):
     for k,(x,y) in enumerate(r):
-        hruby(x+5,y+7,118,50,(SE,BI,CV)[k],(.35,.75,.9)[k]);napis(t,x+64,y+39,11.5,(SE,BI,CV)[k],1,1,mez=.36,uz=.94,opot=.2)
+        hruby(x+5,y+7,118,50,(SE,BI,CV)[k],(.35,.75,.9)[k]);napis(pre(t,1),x+64,y+39,11.5,(SE,BI,CV)[k],1,1,mez=.36,uz=.94,opot=.2)
 hruby(385,111,165,23,SE,.85,1,.30);hruby(332,89,21,157,SE,.55,1,.25)
 SI=lambda b:(lambda d,W,H:d.polygon([(X*W,Y*H) for X,Y in b],fill=255))
 for y,c in((153,SE),(182,CV),(211,BI)):
@@ -113,8 +118,9 @@ for y in(413,447,482):
     hruby(331,y+.5,20,23,BI if y!=413 else SE,.9,1.3,.42)
     if y==482:tvar(329,y-1,25,25,lambda d,W,H:(tah(d,krivka([(26,30),(48,52),(74,76)]),9),tah(d,krivka([(76,24),(50,50),(25,78)]),8)),CV)
 # --- vrstva: 2048x2048 RGBA nasobene pruhlednosti, po kanalech a radky jako rozdil (lepe se zabali)
-K=np.stack([ar(fa(C[...,i]).resize((2048,2048),Image.BOX)) for i in range(4)],2);k=(np.clip(K,0,1)*255+.5).astype(np.uint8);Image.fromarray(k).save(O+'vrstva.png')
-z=k.transpose(2,0,1).copy();z[:,1:]-=k.transpose(2,0,1)[:,:-1];open('launcher/assets/menu_vrstva.bin.gz','wb').write(gzip.compress(z.tobytes(),9,mtime=0))
+K=np.stack([ar(fa(C[...,i]).resize((2048,2048),Image.BOX)) for i in range(4)],2);k=(np.clip(K,0,1)*255+.5).astype(np.uint8);Image.fromarray(k).save(O+('vrstva_en.png' if EN else 'vrstva.png'))
+z=k.transpose(2,0,1).copy();z[:,1:]-=k.transpose(2,0,1)[:,:-1];open('launcher/assets/menu_vrstva'+'_en'*EN+'.bin.gz','wb').write(gzip.compress(z.tobytes(),9,mtime=0))
+if EN:sys.exit() # pisma jsou spolecna
 # --- pisma: 16x16 policek, kod 1250, sirky v .size
 def font(n,vaha,cap,uc,h,uz):
     B_=128;f=ImageFont.truetype(FN,400);f.set_variation_by_axes([vaha]);z=ImageFont.truetype('/usr/share/fonts/TTF/DejaVuSans.ttf',400);nic=bytes(f.getmask('\uffff'));cp=-f.getbbox('H',anchor='ls')[1];m=cap*B_/32/cp;A=np.zeros((16*B_,16*B_),np.float32);S=[]
