@@ -4,6 +4,25 @@ An unofficial co-op mod and launcher for the 2007 shooter **Instinct**. It adds 
 
 **You need your own copy of Instinct from Steam.** This repository and the launcher contain no files from the game.
 
+## Before and after
+
+The original game on the left, the *Better graphics* and *Modern HUD* mods on the right. Both are optional. Taken in the game at 1920x1080 with the same field of view; click a picture for full size.
+
+![Corridor before and after](docs/compare-corridor.jpg)
+![Railway tunnel before and after](docs/compare-railway.jpg)
+![Depot before and after](docs/compare-depot.jpg)
+
+<details><summary>More pictures</summary>
+
+![Laboratory before and after](docs/compare-lab.jpg)
+![Storage before and after](docs/compare-storage.jpg)
+
+The sharper menu works with the Czech version of the game for now, other languages keep the original menu:
+
+![Menu before and after](docs/compare-menu.jpg)
+
+</details>
+
 ## Download
 
 | System | File |
@@ -70,5 +89,5 @@ Our code is licensed under the [GNU General Public License v3.0](LICENSE): you m
 
 ## Credits
 
-Instinct and all its content belong to their owners. This is a fan project with no connection to them.
+Instinct and all its content belong to their owners. This is a fan project with no connection to them. The screenshots show the game and are not covered by our license.
 Third-party parts: [stb_image](https://github.com/nothings/stb) (public domain), glyphs of the Oswald and Cantarell fonts ([SIL OFL](launcher/assets/OFL.txt)) and DejaVu. FFmpeg, Mesa, OpenAL and winetricks are downloaded from their own sites when needed.

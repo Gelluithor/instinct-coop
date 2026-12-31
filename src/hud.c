@@ -5,7 +5,11 @@ static float s_ads; /* 0..1: jak moc se prave miri pres miridla */
 enum{HD_ZDR=1,HD_VES=2,HD_NAB=4,HD_VSE=8,HD_ZBR=16,HD_ZAM=32,HD_DEN=64};
 static struct{int zdr,ves,nab,vse,zbr;u32 m;}hd_n,hd_p;static int hd_hotovo;static u32 hd_tex,hd_t0;static float hd_dz=100,hd_dv=100;static int hd_oz=-1;static u32 hd_zt;
 static int hd_zpms; /* 1 = zprava doprostred */ static char hd_zpr[96];static u32 hd_z0,hd_z1; /* hlaska hry, od kdy a naposledy kdy ji hra kreslila */
+#ifdef TEST_FOTO /* obraz.txt = 9: pro srovnavaci fotky i puvodni HUD */
+static int hd_zap(void){static int v=-1;if(v<0)v=opt("hud");return v&&ob_dbg!=9;}
+#else
 static int hd_zap(void){static int v=-1;if(v<0)v=opt("hud");return v;}
+#endif
 static void(SC*hC)(float,float,float,float),(SC*hT)(float,float),(SC*hV)(float,float),(SC*hB)(u32),(SC*hE)(void);
 static float hS; /* 1 = jeden bod pri vysce 1080 */
 static void hd_q(float x,float y,float w,float h){float t=(511.5f)/512;hT(t,t);hV(x,y);hT(t,t);hV(x+w,y);hT(t,t);hV(x+w,y+h);hT(t,t);hV(x,y+h);}
@@ -57,6 +61,9 @@ static void hd_log(const char*n,int v){static char z[24][24];static int c;for(in
 #define hd_log(n,v)
 #endif
 static void __attribute__((fastcall)) hci_c(u32 e,u32 x,u32 a){const char*n=hd_jm(e);int v=*(int*)(e+0x1b4);hd_log(n,v);
+#ifdef TEST_FOTO
+  if(ob_dbg==9){tt_hci(e,a);return;}
+#endif
   if(seq(n,"health")){hd_zachyt(HD_ZDR);hd_n.zdr=v;}else if(seq(n,"armor")){hd_zachyt(HD_VES);hd_n.ves=v;}else if(seq(n,"loaded")){hd_zachyt(HD_NAB);hd_n.nab=v;}else if(seq(n,"all")){hd_zachyt(HD_VSE);hd_n.vse=v;}else tt_hci(e,a);}
 static void __attribute__((fastcall)) hob_c(u32 e,u32 x,u32 a){const char*n=hd_jm(e);if(s_ads>.35f&&ob_zac(n,"sight_weapon_")&&!ob_ma2(n,"zoom"))return;if(!hd_zap()){tt_hob(e,a);return;}int v=*(int*)(e+0x1b8);hd_log(n,v);
   if(seq(n,"weapon_icons")){hd_zachyt(HD_ZBR);hd_n.zbr=v;}else if(seq(n,"journal_has_unread_pages"))hd_zachyt(HD_DEN);else if(ob_zac(n,"sight_weapon_")&&!ob_ma2(n,"zoom"))hd_zachyt(HD_ZAM);
@@ -65,7 +72,11 @@ static int hd_ma(int k){for(int i=0;i<(int)(sizeof(hf_)/sizeof(*hf_));i++)if(hf_
 /* "Hra byla ulozena" apod.; kdyz nase pismo nejaky znak nema (rustina), necha se puvodni */
 
 /* text prvku: siroke znaky, ale s hodnotami kodovani 1250 */
-static int hd_zprava(u32 e,int ms){static int(SC*mb)(u32,u32,const char*,int,unsigned short*,int);if(!mb)mb=(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"),"MultiByteToWideChar");
+static int hd_zprava(u32 e,int ms){
+#ifdef TEST_FOTO
+  if(ob_dbg==9)return 0;
+#endif
+  static int(SC*mb)(u32,u32,const char*,int,unsigned short*,int);if(!mb)mb=(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"),"MultiByteToWideChar");
   u32*q=(u32*)(e+0x1b0),n=q[6];const unsigned short*w=q[7]>=8?(const unsigned short*)q[2]:(const unsigned short*)(q+2);if(!n||n>60||!w)return 0;char b[96];int j=0;
   for(u32 i=0;i<n&&w[i]&&j<92;i++){int k=w[i];if(k=='\n'||k=='\r')k=' ';if(k>=0x80&&k<0x100){char c=k;unsigned short v=0;mb(1250,0,&c,1,&v,1);k=v;}if(!hd_ma(k))return 0;if(k<0x80)b[j++]=k;else if(k<0x800){b[j++]=0xc0|k>>6;b[j++]=0x80|(k&63);}else{b[j++]=0xe0|k>>12;b[j++]=0x80|(k>>6&63);b[j++]=0x80|(k&63);}}b[j]=0;if(!j)return 0;
   u32 t=GetTickCount();if(!seq(hd_zpr,b)||t-hd_z1>400){hd_z0=t;for(int i=0;i<=j;i++)hd_zpr[i]=b[i];}hd_z1=t;hd_zpms=ms;hd_zachyt(0);return 1;}
