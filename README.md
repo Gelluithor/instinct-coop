@@ -1,6 +1,10 @@
+<p align="center"><img src="docs/banner.svg" alt="Instinct Co-op: light remaster, new mechanics, online co-op" width="100%"></p>
+
+<p align="center"><a href="#download"><b>Download</b></a> · <a href="#before-and-after">Before and after</a> · <a href="README.txt">Guide</a> · <a href="NAVOD.txt">Česky</a></p>
+
 # Instinct Co-op
 
-An unofficial co-op mod and launcher for the 2007 shooter **Instinct**. It adds the whole campaign for up to 4 players over the internet, a survival mode and a set of optional mods (graphics, HUD, gunplay, slow motion, dual wield, leaning, smarter enemies and more). Works on Windows and on Linux through Proton.
+An unofficial light remaster, co-op mod and launcher for the 2007 shooter **Instinct**. It adds the whole campaign for up to 4 players over the internet, a survival mode and a set of optional mods (graphics, HUD, gunplay, slow motion, dual wield, leaning, smarter enemies and more). Works on Windows and on Linux through Proton.
 
 **You need your own copy of Instinct from Steam.** This repository and the launcher contain no files from the game.
 
