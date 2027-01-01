@@ -52,7 +52,7 @@ static const char ob_fi[]=OB_POS "uniform float T,K;uniform vec4 S;uniform int G
  "float z=lin(u);vec4 o=vec4(0.);float w=0.;for(int i=0;i<4;i++){vec2 t=u+(vec2(i==1||i==3?1.:-1.,i>1?1.:-1.))*px;float q=1e-3+max(0.,1.-abs(lin(t)-z)/(2.+z*.02));o+=texture2D(A,t)*q;w+=q;}o/=w;\n"
  "float bz=smoothstep(26.,60.,z)*(1.-smoothstep(1200.,3000.,z)),l=lu(c);o.a=mix(1.,o.a,bz*(1.-.75*smoothstep(.55,.95,l)));o.rgb*=bz;\n"
  "if(G==1){gl_FragColor=vec4(vec3(o.a),1.);return;}if(G==2){gl_FragColor=vec4(o.rgb*3.,1.);return;}if(G==3){gl_FragColor=vec4(nor(pos(u))*.5+.5,1.);return;}if(G==4){gl_FragColor=vec4(vec3(z/800.),1.);return;}\n"
- "vec4 od=texture2D(R,u)*K;od.rgb/=1.+1.8*lu(od.rgb);if(G==6){gl_FragColor=vec4(od.rgb,1.);return;}\n"
+ "vec4 od=K>0.?texture2D(R,u)*K:vec4(0.);od.rgb/=1.+1.8*lu(od.rgb);if(G==6){gl_FragColor=vec4(od.rgb,1.);return;}\n"
  "float l0=l,fl;vec3 al=(c+.03)/(l+.22);c=c*o.a*(1.-od.a*.35)+al*o.rgb*.6;c+=od.rgb*(.35+.65*smoothstep(.02,.4,l));float lf=lu(c);\n"
  /* zablesk vystrelu: opravdove bodove svetlo v miste hlavne */
  "if(S.w>0.&&z<1500.){vec3 p=pos(u),n=nor(p),L=S.xyz-p;float r=length(L),q=max(0.,1.-r/620.);c+=al*vec3(1.,.72,.40)*S.w*q*q*(.25+.75*max(0.,dot(n,L/r)))*smoothstep(8.,40.,z);}\n"
@@ -86,7 +86,9 @@ static void ob_wh(int i,int*w,int*h){int d=i<2?1:i<4||i>7?2:i<6?4:16;*w=(ob_W+d-
 static int ob_vel(int W,int H_){if(W==ob_W&&H_==ob_H)return 1;if(ob_t[0]){gDeleteTextures(12,ob_t);gDeleteFramebuffers(12,ob_f);}ob_W=W;ob_H=H_;gGenTextures(12,ob_t);gGenFramebuffers(12,ob_f);
   for(int i=0;i<12;i++){int w,h;ob_wh(i,&w,&h);gBindTexture(0xde1,ob_t[i]);int fl=i==1?0x2600:0x2601;gTexParameteri(0xde1,0x2801,fl);gTexParameteri(0xde1,0x2800,fl);gTexParameteri(0xde1,0x2802,0x812f);gTexParameteri(0xde1,0x2803,0x812f);
     if(i==1)gTexImage2D(0xde1,0,0x81a6,w,h,0,0x1902,0x1405,0);else gTexImage2D(0xde1,0,i?0x881a:0x8058,w,h,0,0x1908,i?0x1406:0x1401,0);
-    if(i>1){gBindFramebuffer(0x8d40,ob_f[i]);gFramebufferTexture2D(0x8d40,0x8ce0,0xde1,ob_t[i],0);if(gCheckFramebufferStatus(0x8d40)!=0x8cd5){ob_nejde("framebuffer");return 0;}}}
+    if(i>1){gBindFramebuffer(0x8d40,ob_f[i]);gFramebufferTexture2D(0x8d40,0x8ce0,0xde1,ob_t[i],0);if(gCheckFramebufferStatus(0x8d40)!=0x8cd5){ob_nejde("framebuffer");return 0;}
+      /* nova textura ma nahodny obsah; odlesky se v nekterych kapitolach nekresli, ale shader z nich cte -> bez vycisteni obcas cernobily obraz */
+      float cb[4];gGetFloatv(0xc22,cb);((void(SC*)(float,float,float,float))glp("glClearColor"))(0,0,0,0);gColorMask(1,1,1,1);gDisable(0xc11);((void(SC*)(u32))glp("glClear"))(0x4000);((void(SC*)(float,float,float,float))glp("glClearColor"))(cb[0],cb[1],cb[2],cb[3]);}}
   L("OBRAZ velikost %d x %d",W,H_);return 1;}
 static int ob_u(u32 p,const char*n){return gGetUniformLocation(p,n);}
 static void ob_bt(int j,int t){gActiveTexture(0x84c0+j);gBindTexture(0xde1,ob_t[t]);}

@@ -1,7 +1,7 @@
 /* Mody "uder", "znacky", "vyklon", "statistiky" a texty pro preziti.
    Hrac -> hostitel {EC,18,co,hodnota}: 1 uder, 2 znacka, 3 naklon (0 nic, 1 vlevo, 2 vpravo).
    Hostitel -> hraci {EC,19} znacka na misto nebo na postavu, {EC,20} text, {EC,21} tabulka, {EC,22} naklon hrace (uz zkraceny o zed). */
-static int na_prijem(const u8*,u32);static int na_vidi(void);static void na_kresli(float,float,float);static void na_reset(void);
+static int na_prijem(const u8*,u32);static int na_vidi(void);static void na_kresli(float,float,float);static void na_reset(void);static int pre(const char*,const char*);
 static int ak_vk[6]={0x46,0x04,1,1,0x09,0x48}; /* uder, znacka, naklon vlevo/vpravo (1 = klavesa vlevo dole podle polohy), tabulka */
 static struct{u32 d;int ud,zn,na,ce;}aq[8];
 static int aq_i(u32 d){for(int i=0;i<8;i++)if(aq[i].d==d)return i;for(int i=0;i<8;i++)if(!aq[i].d){memset(&aq[i],0,sizeof aq[i]);aq[i].d=d;return i;}memset(aq,0,sizeof aq);aq[0].d=d;return 0;}
@@ -90,7 +90,7 @@ static void ak_kos(float x,float y,float r,float a,const float*c){float t=511.5f
 static void ak_kresli(float W,float Hh){if(!ak_vidi())return;if(!hC){hC=glp("glColor4f");hT=glp("glTexCoord2f");hV=glp("glVertex2f");hB=glp("glBegin");hE=glp("glEnd");}hS=Hh/1080.f;if(hS<.62f)hS=.62f;float s=hS;u32 n=GetTickCount();
   ((void(SC*)(u32))glp("glEnable"))(0xde1);((void(SC*)(u32,u32,int))glp("glTexEnvi"))(0x2300,0x2200,0x2100);if(!hd_tex)hd_atlas();((void(SC*)(u32,u32))glp("glBindTexture"))(0xde1,hd_tex);hB(7);
   static const float bi[3]={.96f,.97f,.95f},se[3]={.72f,.75f,.76f},cv[3]={.95f,.28f,.22f},hr[4][3]={{1,.82f,.35f},{.45f,.85f,1},{.6f,1,.5f},{1,.6f,.75f}};
-  na_kresli(W,Hh,s);for(int i=0;i<5;i++){u32 a=n-zk_[i].t;if(!zk_[i].typ||a>=7000)continue;if(zk_[i].typ==2&&zk_[i].ent){u32 e=cl_ent(zk_[i].ent);if(!e){zk_[i].typ=0;continue;}zk_[i].p[0]=*(float*)(e+0x1c4);zk_[i].p[1]=*(float*)(e+0x1d4);zk_[i].p[2]=*(float*)(e+0x1e4)+92;}
+  na_kresli(W,Hh,s);if(ti_jen){hE();return;}for(int i=0;i<5;i++){u32 a=n-zk_[i].t;if(!zk_[i].typ||a>=7000)continue;if(zk_[i].typ==2&&zk_[i].ent){u32 e=cl_ent(zk_[i].ent);if(!e){zk_[i].typ=0;continue;}zk_[i].p[0]=*(float*)(e+0x1c4);zk_[i].p[1]=*(float*)(e+0x1d4);zk_[i].p[2]=*(float*)(e+0x1e4)+92;}
     float*p=zk_[i].p,v[4],c[4];for(int r=0;r<4;r++)v[r]=mV[r]*p[0]+mV[4+r]*p[1]+mV[8+r]*p[2]+mV[12+r];for(int r=0;r<4;r++)c[r]=mP[r]*v[0]+mP[4+r]*v[1]+mP[8+r]*v[2]+mP[12+r]*v[3];
     float d=l_odm(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])/64,w=c[3],x,y;int ven=0;if(w<1){w=w<0?-w:1;if(w<1)w=1;c[1]=-w;ven=1;}x=c[0]/w;y=c[1]/w;if(x>.93f){x=.93f;ven=1;}if(x<-.93f){x=-.93f;ven=1;}if(y>.86f)y=.86f;if(y<-.6f){y=-.6f;ven=1;}
     x=(x*.5f+.5f)*W;y=(.5f-y*.5f)*Hh;float al=a>6000?(7000-a)/1000.f:1,k=a<180?1+(180-a)/110.f:1;static const float cb[3]={.55f,.95f,.85f};const float*b=zk_[i].typ==2?cv:i==4?cb:hr[i];if(i==4)d=(float)zk_[i].ent;static const float cr[3]={0,0,0};ak_kos(x,y,9.5f*s*k,al*.6f,cr);ak_kos(x,y,7.5f*s*k,al*.95f,b);ak_kos(x,y,3*s*k,al*.7f,cr);

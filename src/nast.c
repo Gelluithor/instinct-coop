@@ -92,13 +92,25 @@ static int ti_text(const char*kl,char*o,int max){if(!lg_cti())return 0;int kn=l_
   for(u8*p=lg_,*e=lg_+lg_l;p+kn<e;){int i=0;while(i<kn&&p[i]==(u8)kl[i])i++;if(i==kn&&(p[i]==' '||p[i]=='\t')){p+=kn;while(p<e&&*p!='"'&&*p!='\n')p++;if(*p!='"')return 0;p++;int j=0,tg=0;for(;p<e&&*p!='"'&&*p!='\r'&&*p!='\n'&&j<max-4;p++){u32 c=*p;if(c=='<'){tg=1;continue;}if(tg){if(c=='>')tg=0;continue;}if(c=='\\'&&p[1]=='n'){p++;if(jz()==2)continue;c=' ';}if(c>=128&&jz()==2){o[j++]=c;continue;}c=kod(c);if(c==0x2013||c==0x2014)c='-';if(c==0x201e||c==0x201c||c==0x201d)c='"';if(c==0x2018||c==0x2019)c='\'';if(c==0xa0)c=' ';if(!c)continue;if(c<128)o[j++]=c;else if(c<0x800){o[j++]=0xc0|c>>6;o[j++]=0x80|(c&63);}else{o[j++]=0xe0|c>>12;o[j++]=0x80|(c>>6&63);o[j++]=0x80|(c&63);}}o[j]=0;return j;}
     while(p<e&&*p!='\n')p++;p++;}
   return 0;}
-/* coop_c_titulek(klic mluvciho, klic textu, ms) */
-static int l_titulek(LS*l){const char*a=lstr(l,1),*t=lstr(l,2);if(!a||!t)return 0;int ms=(int)lnum(l,3)/100,n=l_delka(a),m=l_delka(t);u8 b[140]={0xEC,23,(u8)ms,(u8)(ms>>8)};memcpy(b+4,a,n);b[4+n]='\t';memcpy(b+5+n,t,m);ak_vsem(b,5+n+m);ak_prijem(b,5+n+m);return 0;}
+/* coop_c_titulek(klic mluvciho, klic textu, ms, za kolik ms od zacatku nahravky, 1 = prvni radek rozhovoru)
+   Cely rozpis odejde hned se zvukem a kazdy pocitac si ho odmeruje sam: pri uvodni obrazovce kapitoly cas hry stoji, ale zvuk uz hraje */
+static int l_titulek(LS*l){const char*a=lstr(l,1),*t=lstr(l,2);if(!a||!t)return 0;int ms=(int)lnum(l,3)/10,za=(int)lnum(l,4)/10,n=l_delka(a),m=l_delka(t);if(n+m>120)return 0;u8 b[140]={0xEC,23,(u8)ms,(u8)(ms>>8),(u8)za,(u8)(za>>8),(u8)(int)lnum(l,5)};memcpy(b+7,a,n);b[7+n]='\t';memcpy(b+8+n,t,m);ak_vsem(b,8+n+m);ak_prijem(b,8+n+m);return 0;}
+static struct{char k[124];u32 za,ms;}tf_[48];static int tf_n,tf_i;static float tf_c;
+static int ti_ukaz(char*b,u32 ms){char*t=b;while(*t&&*t!='\t')t++;if(!*t)return 1;*t++=0;static char x[900];if(!ti_text(t,x,sizeof x)){L("TITULKY: chybi %s",t);return 1;}
+    char w[64];w[0]=0;ti_text(b,w,sizeof w);char*q=w;while(*q=='-'||*q==' ')q++;int i=0;while(q[i]&&i<62){ti_.kdo[i]=q[i];i++;}ti_.kdo[i]=0;memcpy(ti_.t,x,sizeof x);ti_.od=GetTickCount();ti_.ms=ms;
+#ifdef TEST_FOTO
+    L("TITULEK %d ms: %s",(int)tf_c,t);
+#endif
+    return 1;}
+static void ti_zrus(void){tf_n=tf_i=0;ti_.ms=0;}
+/* komiks s vlastnim textem (konec kapitoly, titulky hry): rozhovor tim skoncil; uvodni obrazovky s datem ne */
+static void ti_komiks(const char*n){for(const char*c=n;c&&*c;c++)if(pre(c,"intro")||pre(c,"black"))return;ti_zrus();}
+static void na_snimek(void){static u32 t0;static float g0;u32 t=GetTickCount();float r=(float)(t-t0),g=cl?cl_now():0,d=g-g0;t0=t;g0=g;if(tf_i>=tf_n)return;if(z_leta())d=r;else if(d<0)d=0;else if(d>r+250)d=r;tf_c+=d;
+  while(tf_i<tf_n&&tf_c>=tf_[tf_i].za){int i=tf_i++;if(tf_c<tf_[i].za+tf_[i].ms)ti_ukaz(tf_[i].k,tf_[i].ms-(u32)(tf_c-tf_[i].za));}}
 static int na_prijem(const u8*d,u32 n){if(d[1]==24&&n==16){float p[3];memcpy(p,d+4,12);int j=0;u32 t=GetTickCount();for(int i=0;i<4;i++){float x=zs_[i].p[0]-p[0],y=zs_[i].p[1]-p[1];if(zs_[i].t&&t-zs_[i].t<1500&&x*x+y*y<200*200){j=i;break;}if(zs_[i].t<zs_[j].t)j=i;}memcpy(zs_[j].p,p,12);zs_[j].t=t;zs_[j].s=.45f+d[2]*.02f;if(zs_[j].s>1)zs_[j].s=1;return 1;}
-  if(d[1]==23&&n>6&&n<140){int v=optn("titulky",2);if(!v)return 1;char b[140],*t=b;memcpy(b,d+4,n-4);b[n-4]=0;while(*t&&*t!='\t')t++;if(!*t)return 1;*t++=0;static char x[900];if(!ti_text(t,x,sizeof x)){L("TITULKY: chybi %s",t);return 1;}
-    char w[64];w[0]=0;ti_text(b,w,sizeof w);char*q=w;while(*q=='-'||*q==' ')q++;int i=0;while(q[i]&&i<62){ti_.kdo[i]=q[i];i++;}ti_.kdo[i]=0;memcpy(ti_.t,x,sizeof x);ti_.od=GetTickCount();ti_.ms=(d[2]|d[3]<<8)*100;return 1;}
+  if(d[1]==23&&n>8&&n<131){if(!optn("titulky",2))return 1;if(d[6]){tf_n=tf_i=0;tf_c=0;ti_.ms=0;}if(tf_n>=48)return 1;memcpy(tf_[tf_n].k,d+7,n-7);tf_[tf_n].k[n-7]=0;tf_[tf_n].ms=(d[2]|d[3]<<8)*10;tf_[tf_n].za=(d[4]|d[5]<<8)*10;tf_n++;return 1;}
   return 0;}
-static void na_reset(void){memset(zs_,0,sizeof zs_);ti_.ms=0;}
+static void na_reset(void){memset(zs_,0,sizeof zs_);}
 static int ti_on(void){return ti_.ms&&GetTickCount()-ti_.od<ti_.ms;}
 static int na_vidi(void){u32 n=GetTickCount();if(ti_.ms&&n-ti_.od<ti_.ms)return 1;for(int i=0;i<4;i++)if(zs_[i].t&&n-zs_[i].t<1400)return 1;return 0;}
 /* delka kousku, ktery se nesmi roztrhnout: slovo, nebo jeden japonsky znak s interpunkci, ktera nesmi zacinat radek (a s uvozovkou, ktera nesmi koncit) */
@@ -107,7 +119,7 @@ static int ti_kus(const char*q0){const u8*q=(const u8*)q0,*p=q;static const u16_
   if(!ti_cj(p)){while(*p&&*p!=' '&&!ti_cj(p))p++;if(p-q>90)return 90;}else{while(ti_cj(p)==0x300c||ti_cj(p)==0xff08)p+=3;if(ti_cj(p))p+=3;}
   for(;;){int c=ti_cj(p),j=0;for(int i=0;i<(int)(sizeof ne/sizeof*ne);i++)j|=ne[i]==c;if(c&&j)p+=3;else if(p[0]==0xe2&&p[1]==0x80&&p[2]==0xa6)p+=3;else break;}return(int)(p-q);}
 static void na_kresli(float W,float Hh,float s){u32 n=GetTickCount();
-  if(opt("smer"))for(int i=0;i<4;i++){u32 a=n-zs_[i].t;if(!zs_[i].t||a>=1400)continue;float*p=zs_[i].p,x=mV[0]*p[0]+mV[4]*p[1]+mV[8]*p[2]+mV[12],z=mV[2]*p[0]+mV[6]*p[1]+mV[10]*p[2]+mV[14],l=l_odm(x*x+z*z);if(l<1)continue;x/=l;z/=l; /* dopredu = nahoru na obrazovce */
+  if(opt("smer")&&!ti_jen)for(int i=0;i<4;i++){u32 a=n-zs_[i].t;if(!zs_[i].t||a>=1400)continue;float*p=zs_[i].p,x=mV[0]*p[0]+mV[4]*p[1]+mV[8]*p[2]+mV[12],z=mV[2]*p[0]+mV[6]*p[1]+mV[10]*p[2]+mV[14],l=l_odm(x*x+z*z);if(l<1)continue;x/=l;z/=l; /* dopredu = nahoru na obrazovce */
     float al=(a<900?1:(1400-a)/500.f)*zs_[i].s,r0=128*s,t=511.5f/512;for(int v=0;v<2;v++){float r1=r0-(v?0:2)*s,r2=r0+(v?9:11)*s;hC(v?.95f:0,v?.22f:0,v?.16f:0,al*(v?.9f:.4f));for(int j=-5;j<5;j++){float u0=j*.075f,u1=(j+1)*.075f,k0=1-s_abs((float)j)/5.5f,k1=1-s_abs((float)(j+1))/5.5f,c0=s_sin(u0+1.5707963f),s0=s_sin(u0),c1=s_sin(u1+1.5707963f),s1=s_sin(u1);
       float ax=x*c0-z*s0,ay=x*s0+z*c0,bx=x*c1-z*s1,by=x*s1+z*c1,q0=r1+(r2-r1)*(.25f+.75f*k0),q1=r1+(r2-r1)*(.25f+.75f*k1);hT(t,t);hV(W/2+ax*r1,Hh/2+ay*r1);hT(t,t);hV(W/2+bx*r1,Hh/2+by*r1);hT(t,t);hV(W/2+bx*q1,Hh/2+by*q1);hT(t,t);hV(W/2+ax*q0,Hh/2+ay*q0);}}}
   if(ti_.ms&&n-ti_.od<ti_.ms){u32 a=n-ti_.od;float al=zf(a/150.f,0,1)*zf((ti_.ms-a)/200.f,0,1);int vel=optn("titulky",2);float v=(vel==1?17:vel==3?29:22)*s,mez=.5f*s,mx=W*.66f<1150*s?W*.66f:1150*s;static char r[14][200];int nr=0,j=0;const char*q=ti_.t;

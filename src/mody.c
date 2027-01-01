@@ -150,8 +150,10 @@ static int z_kr;static void z_podklad(void){z_kr=1;void*dc=((void*(SC*)(void))Ge
   mm(0x1702);pm();li();mm(0x1701);pm();li();orth(0,W,Hh,0,-1,1);mm(0x1700);pm();li();vp(0,0,rc[2],rc[3]);en(0xbe2);bl(0x302,0x303);ob_obraz(rc[2],rc[3]);if(z_now<1)z_obraz(rc[2],rc[3]);
   mm(0x1700);ppm();mm(0x1701);ppm();mm(0x1702);ppm();cpop();pop();}
 static void*tt_r2b;static void __cdecl tl_r2b(u32 e,u32*a){if(have_cam&&!z_kr&&(z_now<1||ob_ma()))z_podklad();}
-static void overlay(void*dc){static u32 td;int cam=have_cam;have_cam=0;if(!cam||!cl)return;u32 g=*(u32*)(cl+0x103fec);if(!g)return;u32 me=*(u32*)(g+0x664);static int od=100;if(dech!=od){od=dech;td=GetTickCount();}
-  int zen=100,zs=z_stav(&zen);if(lw[0]!=16&&zs<0)zs=0;int bar=opt("sprint")||dech<100;if(bar&&dech>=100&&GetTickCount()-td>1200)bar=0;int lt=lw[0];if(lt>=8&&GetTickCount()-lw_t>(lt==16?6000:lt>12?900:lt>9?5000:2200))lt=lw[0]=0;int any=opt("jmenovky")&&ntag>0;if(!any&&!bar&&!lt&&!zs&&!s_zn()&&!ak_vidi())return;
+/* uvodni obrazovka kapitoly (bez 3D sceny): kresli se jen titulky */
+static int ti_jen;static int ti_on(void);static int z_leta(void);
+static void overlay(void*dc){static u32 td;int cam=have_cam;have_cam=0;ti_jen=!cam&&z_leta()&&ti_on();if((!cam&&!ti_jen)||!cl)return;u32 g=*(u32*)(cl+0x103fec);if(!g)return;u32 me=*(u32*)(g+0x664);static int od=100;if(dech!=od){od=dech;td=GetTickCount();}
+  int zen=100,zs=z_stav(&zen);if(lw[0]!=16&&zs<0)zs=0;int bar=opt("sprint")||dech<100;if(bar&&dech>=100&&GetTickCount()-td>1200)bar=0;int lt=lw[0];if(lt>=8&&GetTickCount()-lw_t>(lt==16?6000:lt>12?900:lt>9?5000:2200))lt=lw[0]=0;int any=opt("jmenovky")&&ntag>0;if(ti_jen)any=bar=lt=zs=0;if(!any&&!bar&&!lt&&!zs&&!s_zn()&&!ak_vidi())return;
   int rc[4]={0};H u=GetModuleHandleA("user32.dll");void*w=((void*(SC*)(void*))GetProcAddress(u,"WindowFromDC"))(dc);if(!w)return;((int(SC*)(void*,int*))GetProcAddress(u,"GetClientRect"))(w,rc);float W=rc[2],Hh=rc[3];if(W<100||Hh<100)return;
   static void(SC*en)(u32),(SC*dis)(u32),(SC*push)(u32),(SC*pop)(void),(SC*cpush)(u32),(SC*cpop)(void),(SC*mm)(u32),(SC*pm)(void),(SC*ppm)(void),(SC*li)(void),(SC*orth)(double,double,double,double,double,double),(SC*vp)(int,int,int,int),(SC*col)(float,float,float,float),(SC*bl)(u32,u32),(SC*te)(u32,u32,int),(SC*bt_)(u32,u32),(SC*at)(u32),(SC*cm)(u8,u8,u8,u8),(SC*pgm)(u32),(SC*pmode)(u32,u32),(SC*bb)(u32,u32);
   if(!en){en=glp("glEnable");dis=glp("glDisable");push=glp("glPushAttrib");pop=glp("glPopAttrib");cpush=glp("glPushClientAttrib");cpop=glp("glPopClientAttrib");mm=glp("glMatrixMode");pm=glp("glPushMatrix");ppm=glp("glPopMatrix");li=glp("glLoadIdentity");orth=glp("glOrtho");vp=glp("glViewport");col=glp("glColor4f");bl=glp("glBlendFunc");te=glp("glTexEnvi");bt_=glp("glBindTexture");at=glp("glActiveTextureARB");cm=glp("glColorMask");pgm=glp("glUseProgramObjectARB");pmode=glp("glPolygonMode");bb=glp("glBindBufferARB");}
@@ -170,7 +172,7 @@ static void overlay(void*dc){static u32 td;int cam=have_cam;have_cam=0;if(!cam||
     int i=text_tex(t);if(i>=0){en(0xde1);te(0x2300,0x2200,0x2100);bt_(0xde1,tx[i].tex);float h=Hh/24.f,wd=h*tx[i].w/TH,uu=(float)tx[i].w/TW,x=lt>=8?(W-wd)/2:W*.985f-wd,y=lt>=8?Hh*.72f:Hh*.185f;if(hd_zap()&&hd_tex){hd_hlaska(t,lt<8,W,Hh);y=Hh*.77f;h=Hh/80.f;}else{col(0,0,0,.8f);quad(x+1,y+1,wd,h,uu,1);col(.92f,.92f,.88f,.95f);quad(x,y,wd,h,uu,1);}dis(0xde1);if(lt>12&&lw[1]){float bw=hd_zap()?Hh*.2f:W*.2f,bh=Hh/(hd_zap()?230.f:90.f),bx=(W-bw)/2,by=y+h*1.3f;col(0,0,0,.5f);quad(bx-2,by-2,bw+4,bh+4,1,1);col(.45f,.85f,.4f,.9f);quad(bx,by,bw*lw[1]/100.f,bh,1,1);}}}
   if(bar){float bw=hd_zap()?Hh*.17f:W*.16f,bh=Hh/(hd_zap()?270.f:110.f),x=(W-bw)/2,y=Hh*.955f;col(0,0,0,.45f);quad(x-2,y-2,bw+4,bh+4,1,1);if(dech<25)col(.95f,.35f,.2f,.85f);else col(.85f,.85f,.8f,.75f);quad(x,y,bw*dech/100.f,bh,1,1);}
   if(zs){float bw=hd_zap()?Hh*.17f:W*.16f,bh=Hh/(hd_zap()?270.f:110.f),x=(W-bw)/2,y=Hh*.935f;col(0,0,0,.45f);quad(x-2,y-2,bw+4,bh+4,1,1);if(zen<12&&z_now>=1)col(.45f,.5f,.6f,.8f);else col(.35f,.72f,1,.9f);quad(x,y,bw*zen/100.f,bh,1,1);}
-  s_kresli(W,Hh);ak_kresli(W,Hh);
+  if(!ti_jen)s_kresli(W,Hh);ak_kresli(W,Hh);
   mm(0x1700);ppm();mm(0x1701);ppm();mm(0x1702);ppm();cpop();pop();}
 static int(SC*o_swap2)(void*);static int SC swap_c(void*dc){
 #ifdef TEST_FOTO

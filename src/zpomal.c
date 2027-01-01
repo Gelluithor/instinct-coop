@@ -19,7 +19,8 @@ static u8*z_man(void){u8*gr=sv?*(u8**)(sv+0x170030):0;return gr?gr+0x4f8:0;}
 static float*z_srv(void){return (float*)(k+0xbab30+0x1fc);}
 static void z_send(int fl){u8*s=nsrv();if(!s[0xc])return;lk();u32*p=*(u32**)(s+0x1c),*e=*(u32**)(s+0x20);u8 b[12]={0xEC,13,fl,(u8)(int)z_en};*(float*)(b+4)=z_sc;*(float*)(b+8)=*(float*)(k+0xbab30+0x1f8);if(p)for(p+=4;p<e;p+=4)dpsend(s,p[1],b,12,8);ulk();}
 /* start kapitoly, nacteni hry: hned zpatky na normalni cas */
-static void z_reset(void){if(z_own&&z_man())*z_srv()=1;z_on=z_own=0;z_sc=1;z_en=100;zreq=0;z_scena=0;z_skok=sk_n=0;z_fin=0;}
+static void ti_zrus(void);
+static void z_reset(void){ti_zrus();if(z_own&&z_man())*z_srv()=1;z_on=z_own=0;z_sc=1;z_en=100;zreq=0;z_scena=0;z_skok=sk_n=0;z_fin=0;}
 static void zk_reset(void){ak_reset();zk_sc=1;zk_on=0;kl_sc=1;zd_n=0;zd_ok=0;zd_err=0;zd_was=0;}
 static int z_leta(void){return ui_comics&&((u8*)ui_comics)[0x59];}
 static void z_host(u32 dt){static u32 sent;static float last=1;u32 now=GetTickCount();u8*m=z_man();if(!m||!net)return;int st=*(int*)(m+0x1c),pz=waiting||z_leta()||z_scena||*z_srv()<=0;

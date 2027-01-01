@@ -146,7 +146,7 @@ static void __cdecl tl_lost(u32 c,u32*a){L("spojeni ztraceno: vzdalene %d, map %
 static int back; static void reconn_tick(void){static u32 t,t1;u8*E=(u8*)(k+0xb3d00);if(!reconn)return;u32 n=GetTickCount();
   if(reconn==1){reconn=2;t=t1=n;L("FIX36 odpojuji se a budu se vracet");((void TC(*)(void*))(k+0xcc00))(E);chm_n=play_n=rdy_sent=own_actor=conn_scr=0;go_n=endk=0;remote_cl=0;t=GetTickCount();return;}
   {u8 b[4]={15,0,0,0};lw_set(b);}if(n-t<1500)return;conn_ok=0;self_disc=0;((void TC(*)(void*,const char*))(k+0xcd30))(E,conn_host);t=GetTickCount();if(conn_ok){L("FIX36 zpatky u hostitele po %d ms",t-t1);reconn=0;reconn_max=120000;back=1;}else if(t-t1>reconn_max){L("FIX36 hostitel se nevratil");reconn=0;reconn_max=120000;}}
-static void game_shown(void); static void*tt_loop; static void __cdecl loop_c(void){beat++;foto_init();draw_init();reconn_tick();names_tick();z_tick();ob_klavesa();oa_snimek();test_pos();game_shown();comics_keys();
+static void game_shown(void); static void*tt_loop; static void __cdecl loop_c(void){beat++;foto_init();draw_init();reconn_tick();names_tick();z_tick();ob_klavesa();oa_snimek();na_snimek();test_pos();game_shown();comics_keys();
 #ifdef TEST_FOTO
   if(!remote_seen&&go_req!=99)zatez();
 #endif
@@ -297,7 +297,7 @@ static void*tt_anim; static int __cdecl anim_c(u8*o,u32 i){u8*a=*(u8**)(o+0x18),
 __attribute__((naked)) static void st_anim(void){__asm__ volatile("pushal\n pushl 36(%esp)\n pushl %ecx\n call _anim_c\n addl $8,%esp\n testl %eax,%eax\n popal\n jnz 1f\n jmp *_tt_anim\n1: ret $16\n");}
 __attribute__((used)) static void*keep11[]={(void*)anim_c,&tt_anim};
 void*tt_uistop; static void __cdecl tl_uistop(u32 ecx,u32*a){L("[UI stop] c.%d",play_n);if(!remote_seen&&nclients>1)ctl_all(2,play_n);} STB(uistop) TRACE(uiskip,"UI skip")
-void*tt_uiplay; static void __cdecl tl_uiplay(u32 ecx,u32*a){ui_comics=(void*)ecx;play_n++;L("[UI play] %s ovladani=%d ret=%x c.%d",a[1],a[2]&255,a[0],play_n);}
+void*tt_uiplay; static void __cdecl tl_uiplay(u32 ecx,u32*a){ui_comics=(void*)ecx;play_n++;L("[UI play] %s ovladani=%d ret=%x c.%d",a[1],a[2]&255,a[0],play_n);ti_komiks((const char*)a[1]);}
 __attribute__((naked)) static void ts_uiplay(void){__asm__ volatile("pushal\n leal 32(%esp),%eax\n pushl %eax\n pushl %ecx\n call _tl_uiplay\n addl $8,%esp\n popal\n jmp *_tt_uiplay\n");}
 __attribute__((used)) static void*keep13[]={(void*)tl_uiplay,(void*)tl_svcom,(void*)tl_uistop,(void*)tl_uiskip};
 /* FIX 18: vzhled modelu mimo seznam (klient ho jeste nema) -> vychozi vzhled misto padu */

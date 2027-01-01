@@ -165,18 +165,11 @@ end
 ------------------------------------------------------------------------
 -- titulky: vola je rozhovor (coroutines_prototypes.lua) ve chvili, kdy pusti zvuk
 ------------------------------------------------------------------------
-local ti
 function coop_titulky(zvuk)
 	local t = COOP_TITULKY[zvuk]
 	if not t or not coop_c_titulek then return end
-	ti = { t = t, od = engine.get_game_time(), i = 1 }
+	for i, r in ipairs(t) do coop_c_titulek(r[1], r[2], r[4], r[3], i == 1 and 1 or 0) end
 	coop_log("titulky " .. zvuk)
-end
-local function titulky(now)
-	if not ti then return end
-	local r = ti.t[ti.i]
-	if not r or now < ti.od - 100 or now > ti.od + 300000 then ti = nil; return end
-	if now >= ti.od + r[3] then coop_c_titulek(r[1], r[2], r[4]); ti.i = ti.i + 1 end
 end
 
 ------------------------------------------------------------------------
@@ -201,7 +194,7 @@ local function krok(self)
 	if not self.m_coop_pr_hot then coop_try("start", pristani, self, now) end
 	if now == krok_t then return end
 	krok_t = now
-	coop_try("titulky", titulky, now)
+	
 	if now < vter_t and vter_t - now < 2000 then return end
 	vter_t = now + 1000
 	coop_try("obtiznost", obtiznost)
