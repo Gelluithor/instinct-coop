@@ -5,12 +5,12 @@ use sha2::{Digest, Sha256};
 use std::{fs, io::Read, path::{Path, PathBuf}, process::{Child, Command, Stdio}};
 
 const OGG: &[u8] = include_bytes!("../assets/ogg.dll");
-/// Upravene skripty hry: balik, soubor v nem a nase zaplata.
-const PATCHES: &[(&str, &str, &[u8])] = &[
-    ("scripts_engine.pak", "prototypes/actors/actor_player.lua", include_bytes!("../assets/zaplaty/actor_player.txt")),
-    ("scripts_engine.pak", "prototypes/weapons/weapon_basic.lua", include_bytes!("../assets/zaplaty/weapon_basic.txt")),
-    ("scripts_engine.pak", "prototypes/coroutines/coroutines_common.lua", include_bytes!("../assets/zaplaty/coroutines_common.txt")),
-    ("scripts_engine_patch_0.pak", "prototypes/coroutines/coroutines_prototypes.lua", include_bytes!("../assets/zaplaty/coroutines_prototypes.txt")),
+/// Upravene skripty hry a nase zaplaty. Na jeden skript jich muze byt vic, pouzije se ta, ktera sedi na verzi v hracove kopii.
+const PATCHES: &[(&str, &[&[u8]])] = &[
+    ("prototypes/actors/actor_player.lua", &[include_bytes!("../assets/zaplaty/actor_player.txt")]),
+    ("prototypes/weapons/weapon_basic.lua", &[include_bytes!("../assets/zaplaty/weapon_basic.txt")]),
+    ("prototypes/coroutines/coroutines_common.lua", &[include_bytes!("../assets/zaplaty/coroutines_common.txt")]),
+    ("prototypes/coroutines/coroutines_prototypes.lua", &[include_bytes!("../assets/zaplaty/coroutines_prototypes.txt"), include_bytes!("../assets/zaplaty/coroutines_prototypes_pak.txt")]),
 ];
 const LUA: &[(&str, &[u8])] = &[
     ("scripts_for_concrete_game", include_bytes!("../../src/lua/instinct/scripts_for_concrete_game.lua")),
@@ -22,7 +22,7 @@ const LUA: &[(&str, &[u8])] = &[
     ("coop_pohodli", include_bytes!("../../src/lua/instinct/coop_pohodli.lua")),
 ];
 /// Zmenit, kdyz se zmeni zpusob vyroby dat ze souboru hry (data.rs, menu.rs).
-const MADE: &str = "1";
+const MADE: &str = "2";
 /// Zaostrene menu a pismo; jen kdyz ma hra cesky obrazek menu, protoze texty tlacitek jsou soucasti obrazku.
 const MENU_CZ: &str = "94c5e5741c982960aa6ce7b12e78ff77f1c28a6a5328873977b1c0b943268faa";
 const MENU_EN: &str = "51e41780121f34e42399428fd585ba20b73fc1b4721fa3a9eea4915a0e6e6822";
@@ -304,12 +304,13 @@ fn fonts(game: &Path, dir: &Path, tex: &Path, sh: &Shared) -> Result<()> {
 /// Skripty, cesty, lampy a titulky z hracovy kopie hry. Hotove se znovu nedela, dokud se nezmeni hra nebo launcher.
 fn made(game: &Path, dir: &Path, sh: &Shared) -> Result<()> {
     let eng = "gameres/scripts/engine"; let ins = "gameres/scripts/instinct";
-    for (pak, f, p) in PATCHES {
+    let mut src = crate::poradi::Files::open(&game.join(eng))?;
+    for (f, ps) in PATCHES {
         let err = || t!("Cannot patch the game script {f}. Try Verify integrity of game files in Steam.", "Skript hry {f} nejde upravit. Zkus ve Steamu Ověřit integritu souborů.", "ゲームのスクリプト {f} を変更できません。Steamで「ゲームファイルの整合性を確認」を試してください。");
-        let o = crate::ruce::from_pak(&game.join(eng).join(pak), &[f.to_string()]).with_context(err)?; replace(&dir.join(eng).join(f), &data::patch(&o[0], p).with_context(err)?)?;
+        let o = src.read(f).with_context(err)?; let n = ps.iter().find_map(|p| data::patch(&o, p).ok()).with_context(err)?; replace(&dir.join(eng).join(f), &n)?;
     }
     for (f, d) in LUA { replace(&dir.join(ins).join(f).with_extension("lua"), d)?; }
-    let mut id = format!("{MADE}\n"); let mut l: Vec<PathBuf> = fs::read_dir(game.join("gameres/maps"))?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("pak"))).collect(); l.push(game.join(ins).join("scripts_instinct.pak")); l.sort();
+    let mut id = format!("{MADE}\n"); let mut l: Vec<PathBuf> = fs::read_dir(game.join("gameres/maps"))?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("pak"))).collect(); l.push(game.join(ins).join("scripts_instinct.pak")); l.push(game.join(ins).join("ui/ui_dialogs.lua")); l.push(game.join(ins).join("coroutines/coroutines_definitions.lua")); l.retain(|p| p.is_file()); l.sort();
     for p in l { let m = fs::metadata(&p)?; id += &format!("{} {} {}\n", p.file_name().unwrap_or_default().to_string_lossy(), m.len(), m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |t| t.as_secs())); }
     let en = english(game); if en { id += "en\n"; } let mark = dir.join("coop_data.txt"); let files = [format!("{ins}/coop_cile.lua"), format!("{ins}/coop_titulky.lua"), "gameres/coop_cesty.bin".into(), "gameres/coop_lampy.bin".into()];
     if fs::read_to_string(&mark).is_ok_and(|s| s == id) && files.iter().all(|f| dir.join(f).is_file()) { return Ok(()) }
@@ -437,6 +438,7 @@ pub fn prepare(sh: &Shared) -> Result<PathBuf> {
     menu(&game, &dir, sh)?;
     graphics(&dir, sh)?;
     videos(&dir, sh)?;
+    crate::poradi::fix(&game, &dir, russian()).with_context(|| t!("Cannot sort out the versions of the game files.", "Nejde srovnat verze souborů hry.", "ゲームファイルのバージョンを整理できません。"))?;
     system(sh, &dir)?;
     sh.with(|s| s.busy.clear());
     Ok(dir)

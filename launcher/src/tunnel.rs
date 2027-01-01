@@ -5,7 +5,7 @@ use iroh::{endpoint::{presets, Connection}, Endpoint, EndpointId, SecretKey};
 use std::{net::{Ipv4Addr, SocketAddr}, sync::{atomic::{AtomicU64, Ordering}, Arc, Mutex}, time::Duration};
 use tokio::{io::{AsyncReadExt, AsyncWriteExt}, net::{TcpListener, TcpStream, UdpSocket}};
 
-const ALPN: &[u8] = b"instinct-coop/14";
+const ALPN: &[u8] = b"instinct-coop/15";
 pub const MAX_PLAYERS: usize = 4;
 
 /// Adresa sitove karty tohoto pocitace. DirectPlay na 127.0.0.1 neposloucha a sam si ji prepise na tuhle.

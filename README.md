@@ -55,7 +55,7 @@ Full guide: [README.txt](README.txt) (English), [NAVOD.txt](NAVOD.txt) (Czech), 
 
 </details>
 
-**Tested** on Linux with two players, with the English and the Czech version of the game (also mixed in one session). The Russian and Polish versions are untested. Real Windows and 3–4 players have had less testing, so reports are welcome.
+**Tested** on Linux with two players, with the English and the Czech version of the game (also mixed in one session). The Russian and Polish versions are untested (Cyrillic subtitles were only tried with test texts). Real Windows and 3–4 players have had less testing, so reports are welcome.
 
 ## How it works without shipping game files
 

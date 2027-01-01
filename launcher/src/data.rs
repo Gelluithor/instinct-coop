@@ -1,5 +1,5 @@
 //! Co mod potrebuje z vlastnich souboru hry: upravene skripty, sit cest, lampy a titulky. Vse vznika az u hrace z jeho kopie, nic z hry se nesiri.
-use crate::ruce::from_pak;
+use crate::poradi::Files;
 use anyhow::{bail, Context, Result};
 use sha2::{Digest, Sha256};
 use std::{cmp::Ordering, collections::{BTreeSet, HashMap, VecDeque}, path::Path};
@@ -113,17 +113,8 @@ fn bridges(c: &[P3], e: Edges, ladders: &[[f64; 3]]) -> Edges {
 }
 /// Kapitola a jeji navigacni sit.
 const MAPS: &[(&str, &str)] = &[("dark_genroom_full", "dark_genroom"), ("dark_kitchen_full", "dark_kitchen"), ("elev_full", "elev"), ("elev_part2", "elev"), ("gen_room_part_01", "gen_room"), ("gen_room_part_02", "gen_room"), ("kitchen_full", "kitchen"), ("lab_01_part_01", "lab_01"), ("lab_01_part_02", "lab_01"), ("lab_02_full", "lab_02"), ("level_domnin_female_full", "level_domnin"), ("level_domnin_full", "level_domnin"), ("out", "out"), ("out_part2", "out"), ("silo_full", "silo"), ("silo_full_part2", "silo"), ("storage", "storage"), ("tunnels", "tunnels"), ("urban_full", "urban"), ("urban_part2", "urban"), ("vivarium_female_full", "vivarium_female"), ("vivarium_full", "vivarium")];
-/// Soubory z baliku s mapami; pozdejsi balik ma prednost.
-struct Maps(Vec<crate::ruce::Pak>);
-impl Maps {
-    fn open(dir: &Path) -> Result<Maps> {
-        let mut f: Vec<_> = std::fs::read_dir(dir)?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("pak"))).collect(); f.sort();
-        Ok(Maps(f.iter().map(|p| crate::ruce::Pak::open(p)).collect::<Result<_>>()?))
-    }
-    fn read(&mut self, n: &str) -> Result<Vec<u8>> { let p = self.0.iter_mut().rev().find(|p| p.has(n)).with_context(|| n.to_string())?; p.read(n) }
-}
 /// (coop_cesty.bin, coop_cile.lua): sit pro mod a k ni vychody kapitol, cim se odemykaji dvere a ktere byvaji zamcene.
-fn paths(m: &mut Maps) -> Result<(Vec<u8>, Vec<u8>)> {
+fn paths(m: &mut Files) -> Result<(Vec<u8>, Vec<u8>)> {
     let mut e = HashMap::new(); for (n, _) in MAPS { let t: String = m.read(&format!("{n}.ds2edf"))?.iter().map(|b| *b as char).filter(|c| *c != '\r').collect(); e.insert(*n, entities(&t)); }
     let nets: BTreeSet<&str> = MAPS.iter().map(|m| m.1).collect(); let mut aim = vec![];
     for b in nets { let l: Vec<[f64; 3]> = MAPS.iter().filter(|x| x.1 == b).flat_map(|x| &e[x.0]).filter(|e| e.class == "Ladder").map(|e| e.pos).collect(); aim.push((b, m.read(&format!("{b}.ds2aim"))?, l)); }
@@ -156,9 +147,9 @@ fn paths(m: &mut Maps) -> Result<(Vec<u8>, Vec<u8>)> {
 
 // ---- lampy ----
 /// Lampy z map pro odlesky a kourove paprsky (coop_lampy.bin): "LAM1", pocty, mapy (jmeno 28, prvni, pocet), lampy po 24 bajtech.
-fn lamps(m: &mut Maps) -> Result<Vec<u8>> {
+fn lamps(m: &mut Files) -> Result<Vec<u8>> {
     let mut maps = std::collections::BTreeMap::new();
-    for p in &mut m.0 { for n in p.names(".ds2") {
+    for p in &mut m.paks { for n in p.names(".ds2") {
         let d = p.read(&n)?; let k = b"DS2Chunk_begin\x06\0lights"; let Some(i) = find(&d, k) else { continue }; let i = i + k.len();
         let g = |o: usize| -> Option<[u8; 4]> { d.get(o..o + 4)?.try_into().ok() }; let c = u32::from_le_bytes(g(i).context("lights")?) as usize; let mut v: Vec<(u32, [f64; 16])> = vec![];
         for q in 0..c.min(20000) {
@@ -187,8 +178,8 @@ fn find(d: &[u8], k: &[u8]) -> Option<usize> { let mut o = 0; while let Some(i) 
 
 // ---- titulky ----
 /// Nase casy (assets/titulky.txt) + poradi mluvcich a klice textu ze skriptu hry.
-fn subtitles(pak: &Path, en: bool) -> Result<Vec<u8>> {
-    let f: Vec<String> = from_pak(pak, &["ui_dialogs.lua".into(), "coroutines_definitions.lua".into()])?.iter().map(|d| String::from_utf8_lossy(d).replace('\r', "")).collect();
+fn subtitles(gameres: &Path, en: bool) -> Result<Vec<u8>> {
+    let f: Vec<String> = { let mut p = Files::open(&gameres.join("scripts/instinct"))?; ["ui_dialogs.lua", "coroutines_definitions.lua"].iter().map(|n| Ok(String::from_utf8_lossy(&p.read(n)?).replace('\r', ""))).collect::<Result<_>>()? };
     let times = if en { include_str!("../assets/titulky_en.txt") } else { include_str!("../assets/titulky.txt") };
     let mut dia: HashMap<&str, Vec<(&str, &str)>> = HashMap::new(); let (mut now, mut who) = ("", "");
     for l in f[0].lines().map(str::trim) {
@@ -202,19 +193,35 @@ fn subtitles(pak: &Path, en: bool) -> Result<Vec<u8>> {
         let t: Vec<&str> = t.1.split(' ').collect(); let Some(d) = dia.get(q[3]).filter(|d| d.len() == t.len()) else { continue };
         o += &format!("\t[\"{}\"] = {{{}}},\r\n", q[1], d.iter().zip(t).map(|((w, s), t)| format!("{{\"{w}\", \"{s}\", {}}}", t.replace(':', ", "))).collect::<Vec<_>>().join(", ")); n += 1;
     }
+    if let Ok(p) = Files::open(&gameres.join("localization/scripts/instinct/subtitles")) { for (name, p) in p.loose("sub_", ".lua") { let l = scene(&String::from_utf8_lossy(&std::fs::read(p)?)); if !l.is_empty() { o += &format!("\t[\"{name}\"] = {{{l}}},\r\n"); } } }
     if n == 0 { bail!("ui_dialogs.lua") } o += "}\r\n"; Ok(o.into_bytes())
+}
+
+/// Titulky filmove sceny (subtitles/sub_*.lua): u kazdeho okna zacatek a konec, mluvci a text.
+fn scene(t: &str) -> String {
+    let (mut a, mut z, mut who, mut o) = (0, 0, "", vec![]);
+    for l in t.lines().map(str::trim) {
+        let ms = || l.rsplit('+').next().filter(|_| l.contains('+')).and_then(|x| x.trim_matches([' ', ',', '\t']).parse::<i32>().ok()).unwrap_or(0);
+        if l.starts_with("display_start_time") { (a, z) = (ms(), 0) } else if l.starts_with("display_end_time") { z = ms() }
+        else if let Some(s) = l.find("string").and_then(|i| quoted(&l[i..], "\"")).filter(|s| s.starts_with("STR_") && z > a) { if s.bytes().any(|c| c.is_ascii_digit()) { o.push(format!("{{\"{who}\", \"{s}\", {a}, {}}}", z - a)); } else { who = s; } }
+    }
+    o.join(", ")
 }
 
 pub struct Made { pub paths: Result<(Vec<u8>, Vec<u8>)>, pub lamps: Result<Vec<u8>>, pub subs: Result<Vec<u8>> }
 pub const NO_PATHS: &[u8] = b"COOP_CILE = {}\r\n"; pub const NO_SUBS: &[u8] = b"COOP_TITULKY = {}\r\n";
 pub fn make(gameres: &Path, en: bool) -> Made {
-    let m = || Maps::open(&gameres.join("maps"));
-    Made { paths: m().and_then(|mut m| paths(&mut m)), lamps: m().and_then(|mut m| lamps(&mut m)), subs: subtitles(&gameres.join("scripts/instinct/scripts_instinct.pak"), en) }
+    let m = || Files::open(&gameres.join("maps"));
+    Made { paths: m().and_then(|mut m| paths(&mut m)), lamps: m().and_then(|mut m| lamps(&mut m)), subs: subtitles(gameres, en) }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test] fn scene_subtitles() {
+        let t = "display_start_time = comics_start_time,\r\ndisplay_end_time = comics_start_time + 3668,\r\n{string = \"STR_DIALOG_EIGHT\", },\r\n{string = \"STR_DIALOG_22_0__1\",},\r\ndisplay_start_time = comics_start_time + 4093,\r\ndisplay_end_time = comics_start_time + 6665,\r\n{string = \"STR_DIALOG_WHITE\", },\r\n{string = \"STR_DIALOG_22_0__2\",},\r\ndisplay_start_time = comics_start_time + 7000,\r\n";
+        assert_eq!(scene(t), "{\"STR_DIALOG_EIGHT\", \"STR_DIALOG_22_0__1\", 0, 3668}, {\"STR_DIALOG_WHITE\", \"STR_DIALOG_22_0__2\", 4093, 2572}");
+    }
     #[test] fn patches_and_windows() {
         let h: String = Sha256::digest(b"a\nb\nc").iter().map(|b| format!("{b:02x}")).collect();
         assert_eq!(patch(b"a\nb\nc", format!("# {h}\n@1 1\n+X\n+Y\n@3 0\n+Z\n").as_bytes()).unwrap(), b"a\nX\nY\nc\nZ"); assert!(patch(b"jine", format!("# {h}\n").as_bytes()).is_err());

@@ -19,7 +19,7 @@ static float hd_zn(int k,float x,float y,float m,int kr){if(k<0x2e80)for(int i=0
 static float hd_text(const char*s,int vel,float x,float y,float v,float mez,int zar,const float*c,float a){float m=v/(vel?HF_V:HF_M),w=0;for(int f=zar?0:1;f<3;f++){float p=x;if(f==1){hC(0,0,0,a*.55f);p+=1.6f*hS;}if(f==2)hC(c[0],c[1],c[2],a);
     for(const u8*q=(const u8*)s;*q;){int k=*q++;if(k>=0xe0&&*q&&q[1]){k=(k&15)<<12|(*q&63)<<6|(q[1]&63);q+=2;}else if(k>=0xc0&&*q)k=(k&31)<<6|(*q++&63);p+=hd_zn(k+(vel?0x1000:0),p,y+(f==1?1.6f*hS:0),m,f>0)+mez;}if(!f){w=p-x-mez;x-=w;}else w=p-x-mez;}return w;}
 static void hd_cis(char*b,int n){char t[8];int k=0,j=0;if(n<0)n=0;do t[k++]='0'+n%10;while((n/=10)&&k<7);while(k)b[j++]=t[--k];b[j]=0;}
-static void hd_atlas(void){static u8 a[512*512];int j=0;for(int i=0;i<(int)sizeof(hf_d)&&j<512*384;){if(hf_d[i]==0){int n=hf_d[i+1];i+=2;while(n--&&j<512*384)a[j++]=0;}else a[j++]=hf_d[i++];}
+static void hd_atlas(void){static u8 a[512*512];int j=0;for(int i=0;i<(int)sizeof(hf_d)&&j<512*504;){if(hf_d[i]==0){int n=hf_d[i+1];i+=2;while(n--&&j<512*504)a[j++]=0;}else a[j++]=hf_d[i++];}
   for(int y=508;y<512;y++)for(int x=508;x<512;x++)a[y*512+x]=255; /* plny bod pro obdelniky */
   void(SC*tp)(u32,u32,int)=glp("glTexParameteri");void(SC*pi)(u32,int)=glp("glPixelStorei");((void(SC*)(int,u32*))glp("glGenTextures"))(1,&hd_tex);((void(SC*)(u32,u32))glp("glBindTexture"))(0xde1,hd_tex);
   pi(0xcf5,1);pi(0xcf2,0);pi(0xcf3,0);pi(0xcf4,0);tp(0xde1,0x2801,0x2703);tp(0xde1,0x2800,0x2601);tp(0xde1,0x2802,0x812f);tp(0xde1,0x2803,0x812f);tp(0xde1,0x813d,3);tp(0xde1,0x8191,1);
@@ -69,16 +69,16 @@ static void __attribute__((fastcall)) hob_c(u32 e,u32 x,u32 a){const char*n=hd_j
   if(seq(n,"weapon_icons")){hd_zachyt(HD_ZBR);hd_n.zbr=v;}else if(seq(n,"journal_has_unread_pages"))hd_zachyt(HD_DEN);else if(ob_zac(n,"sight_weapon_")&&!ob_ma2(n,"zoom"))hd_zachyt(HD_ZAM);
   else if(seq(n,"hero_icons")||seq(n,"__icon_health")||seq(n,"__armor_icon")||seq(n,"__ammo")||seq(n,"__ammo_icons"))hd_zachyt(0);else tt_hob(e,a);}
 static int hd_ma(int k){for(int i=0;i<(int)(sizeof(hf_)/sizeof(*hf_));i++)if(hf_[i].k==k)return 1;return jp_ma(k);}
-/* "Hra byla ulozena" apod.; kdyz nase pismo nejaky znak nema (rustina), necha se puvodni */
+/* "Hra byla ulozena" apod.; kdyz nase pismo nejaky znak nema, necha se puvodni */
 
-/* text prvku: siroke znaky, ale s hodnotami kodovani 1250 */
+static u32 kod(u8 c); /* nast.c */
+/* text prvku: siroke znaky, ale s hodnotami kodovani jazyka hry */
 static int hd_zprava(u32 e,int ms){
 #ifdef TEST_FOTO
   if(ob_dbg==9)return 0;
 #endif
-  static int(SC*mb)(u32,u32,const char*,int,unsigned short*,int);if(!mb)mb=(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"),"MultiByteToWideChar");
   u32*q=(u32*)(e+0x1b0),n=q[6];const unsigned short*w=q[7]>=8?(const unsigned short*)q[2]:(const unsigned short*)(q+2);if(!n||n>60||!w)return 0;char b[96];int j=0;
-  for(u32 i=0;i<n&&w[i]&&j<92;i++){int k=w[i];if(k=='\n'||k=='\r')k=' ';if(k>=0x80&&k<0x100){char c=k;unsigned short v=0;mb(1250,0,&c,1,&v,1);k=v;}if(!hd_ma(k))return 0;if(k<0x80)b[j++]=k;else if(k<0x800){b[j++]=0xc0|k>>6;b[j++]=0x80|(k&63);}else{b[j++]=0xe0|k>>12;b[j++]=0x80|(k>>6&63);b[j++]=0x80|(k&63);}}b[j]=0;if(!j)return 0;
+  for(u32 i=0;i<n&&w[i]&&j<92;i++){int k=w[i];if(k=='\n'||k=='\r')k=' ';if(k>=0x80&&k<0x100)k=kod(k);if(!hd_ma(k))return 0;if(k<0x80)b[j++]=k;else if(k<0x800){b[j++]=0xc0|k>>6;b[j++]=0x80|(k&63);}else{b[j++]=0xe0|k>>12;b[j++]=0x80|(k>>6&63);b[j++]=0x80|(k&63);}}b[j]=0;if(!j)return 0;
   u32 t=GetTickCount();if(!seq(hd_zpr,b)||t-hd_z1>400){hd_z0=t;for(int i=0;i<=j;i++)hd_zpr[i]=b[i];}hd_z1=t;hd_zpms=ms;hd_zachyt(0);return 1;}
 static void(TC*tt_est)(u32,u32);
 static void __attribute__((fastcall)) est_c(u32 e,u32 x,u32 a){if(ob_ma2(hd_jm(e),"InfoMessage")){int p[2]={0,0},*q=((int*TC(*)(u32,int*))VT(e,0x40))(e,p);if(hd_zprava(e,q&&q[0]>200))return;}tt_est(e,a);}

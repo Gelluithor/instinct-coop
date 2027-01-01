@@ -24,6 +24,7 @@ static u32 ts_e;static struct{int us;float t,gt,c[3],m[3][3],b[3][3];}ts_r[1500]
 #include "mody.c"
 #include "nacteni.c"
 #include "zpomal.c"
+#include "oblasti.c"
 #include "obraz.c"
 #include "ja.c"
 #include "hud.c"
@@ -145,7 +146,7 @@ static void __cdecl tl_lost(u32 c,u32*a){L("spojeni ztraceno: vzdalene %d, map %
 static int back; static void reconn_tick(void){static u32 t,t1;u8*E=(u8*)(k+0xb3d00);if(!reconn)return;u32 n=GetTickCount();
   if(reconn==1){reconn=2;t=t1=n;L("FIX36 odpojuji se a budu se vracet");((void TC(*)(void*))(k+0xcc00))(E);chm_n=play_n=rdy_sent=own_actor=conn_scr=0;go_n=endk=0;remote_cl=0;t=GetTickCount();return;}
   {u8 b[4]={15,0,0,0};lw_set(b);}if(n-t<1500)return;conn_ok=0;self_disc=0;((void TC(*)(void*,const char*))(k+0xcd30))(E,conn_host);t=GetTickCount();if(conn_ok){L("FIX36 zpatky u hostitele po %d ms",t-t1);reconn=0;reconn_max=120000;back=1;}else if(t-t1>reconn_max){L("FIX36 hostitel se nevratil");reconn=0;reconn_max=120000;}}
-static void game_shown(void); static void*tt_loop; static void __cdecl loop_c(void){beat++;foto_init();draw_init();reconn_tick();names_tick();z_tick();ob_klavesa();test_pos();game_shown();comics_keys();
+static void game_shown(void); static void*tt_loop; static void __cdecl loop_c(void){beat++;foto_init();draw_init();reconn_tick();names_tick();z_tick();ob_klavesa();oa_snimek();test_pos();game_shown();comics_keys();
 #ifdef TEST_FOTO
   if(!remote_seen&&go_req!=99)zatez();
 #endif
@@ -339,12 +340,7 @@ static void fix_hide(void){if(*(u32*)(cl+0x303c0)==0x08245489){patch((void*)(cl+
 static float cl_now(void){u8*i=((u8*TC(*)(void*,int))(cl+0xa6a00))(((void*(*)(void))(cl+0xa7150))(),1);return (*(float(**)(void))(i+0x18))();}
 static void*tt_scn,*tt_scp; static void __cdecl tl_scn(u32 e,u32*a){if(!remote_seen)return;static u32 ob[32];static float mine[32];static int w;float*st=(float*)(e+0x3f0);if(*st<0)return;int i;for(i=0;i<32&&ob[i]!=e;i++);
   if(i<32&&*(u32*)&mine[i]==*(u32*)st)return;if(i==32){i=w++&31;ob[i]=e;}float n=cl_now();if(n<0)n=0;L("FIX25 scena: zacatek serveru %d ms, muj cas %d ms",(int)*st,(int)n);*st=mine[i]=n;}
-#ifdef TEST_FOTO
-#endif
 static void __cdecl tl_scp(u32 e,u32*a){
-#ifdef TEST_FOTO
- if(a[1]){ts_dump();ts_e=0;}else{ts_e=e;u32*v=*(u32**)(e+0x488);u32 o=v[2],vt=*(u32*)o;static const char*mn[]={"cl_game.dll","ds2render.dll","ds2kernel.dll","ds2physics.dll","ds2AnimationSystem.dll",0};for(int i=0;mn[i];i++)L("MODUL %s %x",mn[i],(u32)GetModuleHandleA(mn[i]));for(int i=0;i<60;i++)L("VT %x: %x",i*4,((u32*)vt)[i]);L("VT adr %x",vt);}
-#endif
 L("scena %x: %s",e,a[1]?"konec":"hraje");z_scena=!a[1];if(remote_seen&&!a[1])*(u8*)(e+0x3cc)=1;}
 STB(scn) STB(scp)
 static void fix_scene(void){if(*(u32*)(cl+0x7da70)!=0x0110ec81||*(unsigned short*)(cl+0x7dcd0)!=0x5553){L("FIX25 nesedi");return;}tt_scn=hook(cl+0x7da70,(void*)ts_scn,6);tt_scp=hook(cl+0x7dcd0,(void*)ts_scp,6);}

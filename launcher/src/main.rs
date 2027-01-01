@@ -1,6 +1,6 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 #[macro_use] mod lang;
-mod data; mod expect; mod gui; mod ja; mod menu; mod preziti; mod ruce;
+mod data; mod expect; mod gui; mod ja; mod menu; mod preziti; mod poradi; mod ruce;
 mod setup; mod shared; mod tunnel;
 use anyhow::Result;
 use iroh::SecretKey;

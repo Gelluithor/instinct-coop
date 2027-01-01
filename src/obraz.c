@@ -160,7 +160,7 @@ static void fix_kam(u32 r){static const u8 s[]={0xd9,0x44,0x24,8,0x83,0xec,0x54}
   H f=CreateFileA("anivyp.txt",0x80000000,7,0,3,0,0);if(f!=(H)-1)return;
 #endif
   tt_kam=hook(r+0xb430,(void*)kam_c,7);L("FIX44 hladka kamera ok");}
-static void ob_hooks(u32 r){fix_ani(r);fix_kam(r);pc_hooks(r);o_tpi=*(void**)(r+0x183238);iat(r+0x183238,(void*)tpi_c);}
+static void ob_hooks(u32 r){fix_ani(r);fix_kam(r);fix_oblasti(r);pc_hooks(r);o_tpi=*(void**)(r+0x183238);iat(r+0x183238,(void*)tpi_c);}
 /* F11 = porovnani s puvodnim obrazem */
 static void ob_klavesa(void){static int was;int now=(GetAsyncKeyState(0x7a)&0x8000)!=0;if(now&&!was&&opt("obraz")){u32 pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);if(pid==GetCurrentProcessId()){ob_on=!ob_on;L("OBRAZ %s",ob_on?"zapnut":"vypnut");}}was=now;
 #ifdef TEST_FOTO

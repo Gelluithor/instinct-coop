@@ -4,7 +4,8 @@ EN=sys.argv[2:] and sys.argv[1]=='en' # python3 src/gentitulky.py en <slozka ang
 T='/mnt/nvme0n1p1/instinct-coop/';P=T+'rozbor/pak/scripts_instinct/';H=(sys.argv[2].rstrip('/')+'/' if EN else T+'host/')+'gameres/localization/';S=H+'sounds/'
 lang=open(H+'scripts/instinct/ui_strings.lang','rb').read().decode('cp1250','replace')
 TX={m[1]:re.sub('<[^>]*>','',m[2]) for m in re.finditer(r'^(STR_DIALOG_\S*)\s+"([^"]*)"',lang,re.M)}
-ui=open(P+'ui/ui_dialogs.lua').read();D={}
+V=H+'../scripts/instinct/' # volne soubory jsou novejsi nez v baliku
+ui=open(V+'ui/ui_dialogs.lua',encoding='cp1251').read();D={}
 for m in re.finditer(r'\n\s*(dialog_\w+)\s*=\s*\{(.*?)\n\s*\},',ui,re.S):
     k=re.findall(r'string\s*=\s*"(STR_DIALOG_[^"]*)"',m[2]);l=[];kdo=''
     for s in k:
@@ -13,7 +14,7 @@ for m in re.finditer(r'\n\s*(dialog_\w+)\s*=\s*\{(.*?)\n\s*\},',ui,re.S):
     D[m[1]]=l
 soub={os.path.basename(f)[:-4].lower():f for f in glob.glob(S+'**/*.ogg',recursive=True)}
 o=[];bez=[]
-for zv,di in re.findall(r'^COROUTINE_DIALOG\(\w+,\s*\w+,\s*"([^"]*)",\s*"([^"]*)"',open(P+'coroutines/coroutines_definitions.lua').read(),re.M):
+for zv,di in re.findall(r'^COROUTINE_DIALOG\(\w+,\s*\w+,\s*"([^"]*)",\s*"([^"]*)"',open(V+'coroutines/coroutines_definitions.lua',encoding='cp1251').read(),re.M):
     l=[(a,b) for a,b in D.get(di,[]) if TX.get(b)]
     if not l:bez.append((zv,di));continue
     f=soub.get(zv.lower());w=[len(TX[b])+8 for a,b in l]

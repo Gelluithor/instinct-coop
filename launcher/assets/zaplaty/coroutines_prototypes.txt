@@ -1,3 +1,10 @@
-# a1d5e7daa1005a80f9661f5e8a5b4650c6f4afaa0647ee498f5c1064825af277
-@402 0
+# 002c4c40ea5de3aad8f99f57fcae66907c69e8c8df4a701bc44119d23f20382f
+@304 0
++	-- coop: titulky filmovych scen. Engine na Steamu neumi kreslit pres obraz (m_overlay), hru by zastavil a ukazal jen svuj obrazek
++	if self.m_overlay then
++		coop_try("titulky", coop_titulky, self.m_comics_filename)
++		if self.m_on_end_comics ~= nil then self.m_on_end_comics() end
++		return
++	end
+@403 0
 +		if coop_titulky then coop_try("titulky", coop_titulky, self.m_sound_filename) end
